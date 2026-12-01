@@ -139,5 +139,8 @@ page, n = re.subn(r'\s*<section>\s*<div class="yours">.*?</section>', '', page, 
 assert n == 1, n
 # The rendered text is checked in the browser test; here only confirm no team is still flagged.
 assert '"me": true' not in page and '"me":true' not in page
+# Display names that changed on Sleeper after the analyses were built
+RENAME = {'KDEMPSTER15': 'KoleDempster'}
+for a, b in RENAME.items(): page = page.replace(a, b)
 open(f'{S}/page3/dynasty-all.html', 'w').write(page)
 print('merged', len(page), 'bytes; ids in grades view:', m_ids)

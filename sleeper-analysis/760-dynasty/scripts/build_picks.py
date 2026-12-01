@@ -6,7 +6,7 @@ s = open(src).read()
 a, b = ("<p>14 picks after 7 came in, the most of any team, though mostly seconds and thirds.",
         "<p>7 picks came in, more than any other team, for 14 in all, though mostly seconds and thirds.")
 if a in s: s = s.replace(a, b)
-assert b in s or 'Restocked this week' in s
+assert b in s or 'Restocked' in s
 open(src, 'w').write(s)
 open(f'{S}/page4/picks.html', 'w').write(s.replace('__PICKS__', open(f'{S}/picks760.json').read()))
 

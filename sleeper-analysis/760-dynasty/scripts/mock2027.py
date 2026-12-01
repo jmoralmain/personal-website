@@ -27,14 +27,14 @@ pos_of = lambda pid: (P.get(pid) or {}).get('position')
 
 # 2026 season-to-date points and games
 pts, gp = collections.Counter(), collections.Counter()
-for w in range(1, 11):
+for w in range(1, 13):
     for pid, s in J(f'stats/2026_{w}.json').items():
         pts[pid] += sum(v * s.get(k, 0) for k, v in SC.items())
         if (s.get('gp') or 0) > 0: gp[pid] += 1
 repl = {}
 for p, n in REPL.items():
     vals = sorted((v for pid, v in pts.items() if pos_of(pid) == p), reverse=True)
-    repl[p] = vals[n - 1] / 10.0   # per-week replacement level
+    repl[p] = vals[n - 1] / 12.0   # per-week replacement level
 def par_pg(pid):
     p = pos_of(pid)
     if p not in REPL or not gp[pid]: return 0.0

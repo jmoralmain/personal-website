@@ -17,8 +17,8 @@ const CELL_ELEVATION = 0.002;
 // The territory layer is a TINT over the dark terrain, not a paint job.
 // docs/DESIGN.md: "Region hues are muted naturalistic earth tones that
 // identify, never shout" — the globe must stay the one dark object in the
-// white room. At 0.62 each region keeps a clear, legible color while the moss
-// grain still reads faintly through. (0.42 went too dark — regions collapsed
+// white room. At 0.62 each region keeps a clear, legible color while the dark
+// moss still reads faintly through. (0.42 went too dark — regions collapsed
 // into murk against the black terrain; 1.0 was an opaque pastel map. This is
 // the between, pushed brighter so the territories actually read as their hue.)
 const TINT_OPACITY = 0.62;

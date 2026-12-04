@@ -21,7 +21,6 @@ export function renderGallery(regions, photos) {
     shown += regionPhotos.length;
 
     const section = el('section', 'gallery-section');
-    section.id = region.id;
     section.append(el('h2', 'gallery-label', region.label));
     regionPhotos.forEach(photo => section.append(photoEl(photo)));
     mainEl.append(section);
@@ -33,20 +32,20 @@ export function renderGallery(regions, photos) {
     return;
   }
   statusEl.remove();
-
-  // A #region deep link arrives before its section exists — scroll now.
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 function photoEl(photo) {
   const img = el('img', 'gallery-photo');
-  img.alt      = photo.title ?? '';
+  img.alt      = photo.title;
   img.loading  = 'lazy';
   img.decoding = 'async';
-  // Displayed size from the index reserves the photo's space before it loads.
-  if (Number.isInteger(photo.w) && Number.isInteger(photo.h)) {
+  // Displayed size from the index reserves the photo's space before it loads
+  // (CSS sizes [width] photos from --ar), so the page doesn't jump and
+  // lazy-loading only fetches photos near the screen.
+  if (photo.w) {
     img.width  = photo.w;
     img.height = photo.h;
+    img.style.setProperty('--ar', photo.w / photo.h);
   }
 
   let attempt = 0;

@@ -11,7 +11,7 @@ index.json per folder listing the image files inside it. Any title/caption you
 HAVE written by hand in an existing index.json is preserved for files that still
 exist — so manual captions survive a refresh.
 
-Also generates a tiny "preview" field per image: a 24x18 blur-up thumbnail
+Also generates a tiny "preview" field per image: a 48x36 blur-up thumbnail
 (cover-cropped to 4:3, JPEG, base64 data URI) embedded directly in the index
 so the site can paint a preview before the full photo loads, plus the photo's
 displayed pixel size ("w"/"h", EXIF rotation applied) so the gallery page can
@@ -149,18 +149,6 @@ def fetch_image(client, bucket, folder, filename):
         return None
 
 
-def safely(fn, image_bytes, what, folder, filename):
-    """Run fn(image_bytes); a corrupt/unsupported image logs and yields None.
-
-    Never raises — a single unreadable image must not fail the whole run.
-    """
-    try:
-        return fn(image_bytes)
-    except Exception as exc:  # noqa: BLE001 - deliberately broad, see docstring
-        print(f"  WARNING: {what} failed for {folder}/{filename}: {exc}", file=sys.stderr)
-        return None
-
-
 def load_existing(folder):
     """Map filename -> existing entry, to preserve hand-written titles/captions."""
     path = INDEX_ROOT / folder / "index.json"
@@ -198,19 +186,22 @@ def write_index(client, bucket, folder, files, existing):
             entry["preview"]   = prev["preview"]
             entry["preview_v"] = prev["preview_v"]
         elif image_bytes:
-            preview = safely(make_preview, image_bytes, "preview", folder, f)
-            if preview:
-                entry["preview"]   = preview
+            # A corrupt/unsupported image must not fail the whole run.
+            try:
+                entry["preview"]   = make_preview(image_bytes)
                 entry["preview_v"] = PREVIEW_VERSION
+            except Exception as exc:  # noqa: BLE001 - deliberately broad
+                print(f"  WARNING: preview failed for {folder}/{f}: {exc}", file=sys.stderr)
 
         # Displayed pixel size — the gallery page reserves each photo's shape
         # from it before the photo loads (docs/GALLERY_PLAN.md).
         if has_size:
             entry["w"], entry["h"] = prev["w"], prev["h"]
         elif image_bytes:
-            size = safely(image_size, image_bytes, "size probe", folder, f)
-            if size:
-                entry["w"], entry["h"] = size
+            try:
+                entry["w"], entry["h"] = image_size(image_bytes)
+            except Exception as exc:  # noqa: BLE001 - deliberately broad
+                print(f"  WARNING: size probe failed for {folder}/{f}: {exc}", file=sys.stderr)
         out.append(entry)
 
     folder_dir = INDEX_ROOT / folder

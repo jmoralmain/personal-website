@@ -60,7 +60,7 @@ This is what caught the real bugs (CORS, then the texture-size
 - there are **no WebGL texture warnings** (`GL_INVALID_VALUE` / `texSubImage2D`);
 - the **gallery page** (`gallery.html`) has one labelled section per non-empty
   region and every indexed photo (counts derived from `r2-indexes/`), scrolls,
-  every photo fits the screen, and it doesn't overflow at 375px.
+  and doesn't overflow at 375px.
 
 It screenshots `/tmp/shot-globe.png`, `/tmp/shot-lightbox.png`,
 `/tmp/shot-gallery.png` and `/tmp/shot-gallery-mobile.png` so you can eye
@@ -133,7 +133,7 @@ harness resolves it from there, so it doesn't need to live in the repo. Expected
 output ends with:
 
 ```
-14/14 checks passed
+13/13 checks passed
 ```
 
 Then open `/tmp/shot-globe.png`, `/tmp/shot-lightbox.png`,

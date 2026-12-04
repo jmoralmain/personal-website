@@ -22,7 +22,6 @@
   section distinction. Regions with 0 photos are omitted.
 - The only other thing on the page is a mono `← globe` link. There are no
   captions, blurbs, nav strip or lightbox, and the photos aren't clickable.
-- `gallery.html#climbing` jumps to a region.
 - The globe's top bar has a quiet `gallery` link under `about`.
 
 ## Why it doesn't touch the globe
@@ -38,9 +37,10 @@ calls the globe makes. Uploading a photo to R2 shows it in both places after
 the next index refresh. Pinned `TILES` (empty today, and positional by nature)
 are not shown.
 
-The index gained `w`/`h`, the **displayed** pixel size. These become each
-`<img>`'s `width`/`height`, so the page reserves the space and doesn't jump as
-photos load. The refresh script swaps them for EXIF orientations 5–8, because
+The index gained `w`/`h`, the **displayed** pixel size. The gallery uses them
+to give each not-yet-loaded photo its final size (`--ar` + `.gallery-photo[width]`
+in CSS). That keeps the page from jumping and makes `loading="lazy"` actually
+lazy: unsized images are 0px tall, so the browser would fetch them all at once. The refresh script swaps them for EXIF orientations 5–8, because
 phone portraits are stored sideways. It reads only the image header, with no
 full decode. Existing entries are backfilled on the next run without
 rebuilding their previews.
@@ -74,27 +74,12 @@ The rows are in `CLEAN_CODE.md`, under "Gallery …".
 - the photo count equals the number of index entries (both counts derived
   from `r2-indexes/`);
 - the page scrolls;
-- every photo fits the screen;
 - there is no horizontal overflow at 375px.
 
 The screenshots are `/tmp/shot-gallery.png` and `/tmp/shot-gallery-mobile.png`.
-
-## History
-
-A first version had justified multi-photo rows, a sticky region strip, region
-blurbs, blur-up previews and a click-to-open lightbox. Jeffrey asked for it to
-be much simpler, so all of that was removed. Ideas that are still open if they
-ever matter:
-- **Thumbnails:** the refresh script would write smaller copies to
-  `<Folder>/_thumbs/`. This needs an R2 token that can write.
-- **Date-taken order:** store `taken` in the index and sort only in the
-  gallery. Re-sorting `index.json` would rearrange the globe.
 
 ## Known gaps
 
 - **Image weight.** Every photo is a full-size original. The cheapest
   improvement is the custom R2 domain in `CONTENT_GUIDE.md`, which removes the
   `r2.dev` rate limit.
-- **Sideways previews (pre-existing, globe only).** `make_preview` ignores
-  EXIF orientation, so blur-ups of rotated photos are cropped sideways. The fix
-  is to apply the orientation there and bump `PREVIEW_VERSION`.

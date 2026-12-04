@@ -685,7 +685,6 @@ body.gallery {
   background: var(--room-light);
   color: var(--ink);
   overflow: visible;
-  overscroll-behavior: auto;
   height: auto;
   min-height: 100dvh;
   width: auto;
@@ -720,6 +719,9 @@ body.gallery {
   margin: 0 auto var(--sp-6);
   background: var(--room-floor);
 }
+/* With a known size (w/h from the index), take the final width up front —
+   width:auto alone would leave an unloaded photo 0px tall. */
+.gallery-photo[width] { width: min(100%, calc(90vh * var(--ar))); }
 .gallery-unavailable { text-align: center; margin-bottom: var(--sp-6); }
 .gallery-status { margin-top: var(--sp-8); text-align: center; }
 

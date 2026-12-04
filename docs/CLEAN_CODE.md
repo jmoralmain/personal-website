@@ -88,13 +88,11 @@ bug, not a style choice.
 | Fewer than 3 region centers        | Branches only, no globe-spanning spine loop                           | `[path] not enough region centers for a spine loop — spine skipped` |
 | Trail network throws while building | Photos + territories still render; no trail drawn                     | `[path] trail network failed to build, continuing without it: …` |
 | Blaze markers throw while building  | Trail still drawn; no blazes, hover lights nothing (`setActiveBlaze` no-op) | `[blaze] trail markers failed to build, continuing without them: …` |
-| Gallery photo still loading         | Room-floor swatch in the photo's space (sized from `w`/`h`)            | — (expected; no log) |
+| Gallery photo still loading         | Room-floor swatch at the photo's final size (needs `w`/`h`)            | — (expected; no log) |
 | Gallery photo fails (after 2 retries) | Photo replaced by "image unavailable" in mono                       | `[gallery warn] photo failed: <src>` |
 | Gallery entry has no `w`/`h`        | No space reserved; the photo takes its space as it loads              | — (expected for older index entries)          |
 | Gallery: a region has 0 photos      | No section for that region                                            | — (expected; no log)                          |
-| Gallery: no photos at all           | "Photos couldn't load."                                               | `[gallery] no photos loaded`                  |
-| Gallery: photo loading throws       | Same as "no photos at all"                                            | `[gallery] failed to load photos: <error>`, then `[gallery] no photos loaded` |
-| Gallery: unknown `#hash`            | Page opens at the top                                                 | — (expected; no log)                          |
+| Gallery: no photos at all (or loading throws) | "Photos couldn't load."                                     | `[gallery] no photos loaded` (preceded by `[gallery] failed to load photos: <error>` if it threw) |
 
 **Implementation rule:** every `catch` block must (a) log with the prefix above,
 (b) produce the exact fallback in the table, and (c) never let the exception

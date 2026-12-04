@@ -252,8 +252,7 @@ gallery.js              → second entry (gallery.html): load index → render; 
 **Dependency direction:** `content`, `core/coords`, and `core/theme` depend on
 nothing; `tiles` depend on `core` + `content`; `interaction`/`ui` depend on
 `tiles`, and `ui` may also read `content` directly (`ui/about.js`,
-`ui/coords.js`, `ui/gallery.js` — `content` imports nothing, so this can't
-cycle); `main` and `gallery.js` (the two page entries) depend on whatever
+`ui/coords.js` — `content` imports nothing, so this can't cycle); `main` and `gallery.js` (the two page entries) depend on whatever
 they wire. No cycles.
 
 > `core/theme.js` and `core/coords.js` are **foundational leaves** (no project

@@ -226,7 +226,8 @@ The 3D scene *is* the design — these rules keep it coherent with the 2-D UI.
 - **Spacing scale** (INVERSA): 5, 7, 14, 18, 21, 29, 59, 86 px
   (`--sp-1 … --sp-10`).
 - **HUD layout:** wordmark top-left, with quiet mono `about` and `gallery`
-  links under it (`gallery` opens `/gallery/`); a location label top-right (mono, lime
+  links under it (`--sp-1` between links, a further `--sp-1` under the name;
+  `gallery` opens `/gallery/`); a location label top-right (mono, lime
   dot) that quietly names the region in view and fades over open ground;
   editorial hero bottom-left; region-jump bar bottom-right (bottom-docked
   scroll row on mobile). The HUD floats directly on the scene — no nav

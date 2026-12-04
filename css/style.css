@@ -209,7 +209,7 @@ canvas#globe:active { cursor: grabbing; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1px;
+  gap: var(--sp-1);       /* air between the stacked mono links */
   pointer-events: auto;   /* re-enable events for this subtree within the pointer-events:none nav */
 }
 
@@ -217,6 +217,7 @@ canvas#globe:active { cursor: grabbing; }
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink);
+  margin-bottom: var(--sp-1);   /* name sits a step apart from its links */
 }
 
 .about-trigger {

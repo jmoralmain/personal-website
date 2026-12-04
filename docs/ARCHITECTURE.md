@@ -224,12 +224,12 @@ content/manifest.js     → pure data (REGIONS, TILES)
 core/theme.js           → the WebGL color palette (leaf; mirrors :root tokens)
 core/coords.js          → latLonToVec3 + placement math (pure, testable)
 core/sceneSetup.js      → renderer, scene, camera, lights (golden-hour rig)
-core/sphere.js          → the globe group, terrain texture
+core/sphere.js          → the globe group, smooth matte terrain solid
 tiles/Tile.js           → builds one tile mesh from a manifest entry
 tiles/scatter.js        → trail placement: jittered Archimedean spiral per region
 tiles/path.js           → dashed "Survey Line" trail through each region's stops
 tiles/blaze.js          → upright blaze markers on the trail; hover lights one lime
-tiles/regionVis.js      → Voronoi cells + boundary lines covering the full globe
+tiles/regionVis.js      → weighted Voronoi territories, drawn per pixel in a shader
 tiles/loadTiles.js      → load → scatter → build tiles + paths + blazes + visuals
 tiles/registry.js       → maps type → { buildThumb, open } handlers
 tiles/types/image.js    → image handler         ┐

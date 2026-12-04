@@ -17,11 +17,11 @@ const CELL_ELEVATION = 0.002;
 // The territory layer is a TINT over the dark terrain, not a paint job.
 // docs/DESIGN.md: "Region hues are muted naturalistic earth tones that
 // identify, never shout" — the globe must stay the one dark object in the
-// white room. At 0.62 each region keeps a clear, legible color while the dark
-// moss still reads faintly through. (0.42 went too dark — regions collapsed
-// into murk against the black terrain; 1.0 was an opaque pastel map. This is
-// the between, pushed brighter so the territories actually read as their hue.)
-const TINT_OPACITY = 0.62;
+// white room. At 0.75 each region reads as a clean, crisp hue while the dark
+// moss still deepens it. (Before the texture was tagged sRGB, colors were
+// gamma-lifted to pastel and 0.62 read as khaki murk; 0.90 is poster-loud and
+// competes with the lime accent.)
+const TINT_OPACITY = 0.75;
 
 // Fraction of distance displaced by noise. Higher = more dramatic protrusions.
 // Coherent noise makes this safe to push high without dithering.
@@ -116,6 +116,9 @@ export function buildRegionVisuals(regionMap, regionCounts = {}) {
   ctx.putImageData(img, 0, 0);
 
   const texture = new THREE.CanvasTexture(canvas);
+  // sRGB like every other texture here — untagged, the region hues were
+  // treated as linear and came out lifted and washed to pastel.
+  texture.colorSpace = THREE.SRGBColorSpace;
   // Hug the terrain: the solid globe is SPHERE_R·0.97 (see core/sphere.js), so
   // the tint sits just above THAT surface. At SPHERE_R + elevation the shell
   // floated ~0.07 above the terrain and became the visible silhouette — the
@@ -131,6 +134,7 @@ export function buildRegionVisuals(regionMap, regionCounts = {}) {
     opacity:     TINT_OPACITY,
     depthWrite:  false,
     side:        THREE.FrontSide,
+    toneMapped:  false,  // flat tint: show the exact hue, not an ACES-flattened one
   });
 
   return [new THREE.Mesh(geo, mat)];

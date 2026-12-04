@@ -27,10 +27,7 @@ export const THEME = {
   // Kept dark on purpose: against the white studio it reads as one solid dark
   // object floating in the room, not a void.
   terrain: {
-    low:  '#2a3120',  // shadowed valleys
-    base: '#3a4529',  // moss ground — main globe tone
-    mid:  '#55663b',  // vegetated mid-tones
-    high: '#79904f',  // lit ridgelines
+    base: '#3a4529',  // moss ground — the globe's one flat tone
   },
 
   // Studio light rig — a soft warm key + a neutral room bounce, the way an

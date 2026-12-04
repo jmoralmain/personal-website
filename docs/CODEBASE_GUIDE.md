@@ -163,8 +163,8 @@ that region's accent color (see `DESIGN.md §4.1`).
 ### `core/sphere.js` — the globe body
 
 **What it is:** Exports `buildSphere()` and the constant `SPHERE_R`.
-Builds a `THREE.Group` containing the solid terrain sphere (procedural
-moss-and-earth grain texture). The terrain is bare — the survey graticule
+Builds a `THREE.Group` containing the solid terrain sphere (smooth matte
+moss, no texture map). The terrain is bare — the survey graticule
 was removed so photos and trails are the only marks on the ground.
 
 **What feeds into it:** `main.js` calls it with no arguments.

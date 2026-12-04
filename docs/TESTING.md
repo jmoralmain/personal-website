@@ -58,7 +58,7 @@ This is what caught the real bugs (CORS, then the texture-size
 - the **lightbox** opens on a photo, closes on `Esc`, and **shows the photo even
   with no title/caption**;
 - there are **no WebGL texture warnings** (`GL_INVALID_VALUE` / `texSubImage2D`);
-- the **gallery page** (`gallery.html`) has one labelled section per non-empty
+- the **gallery page** (`gallery/index.html` (URL `/gallery/`)) has one labelled section per non-empty
   region and every indexed photo (counts derived from `r2-indexes/`), scrolls,
   and doesn't overflow at 375px.
 

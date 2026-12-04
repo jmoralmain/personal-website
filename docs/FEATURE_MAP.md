@@ -135,7 +135,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done
 - [ ] Loading state + first-visit hint ("drag to explore") that fades on input
 - [ ] Reduced-motion + low-power fallbacks (respect `prefers-reduced-motion`)
 - [ ] Mobile pass: tap = hover-preview, second tap = open; pinch handling
-- [x] **Gallery page** — `gallery.html`: every photo in one column, one at a
+- [x] **Gallery page** — `gallery/index.html` (URL `/gallery/`): every photo in one column, one at a
       time, with a small label per region. Same data
       as the globe, no WebGL — also the small-screen / low-power path to all
       photos. See `docs/GALLERY_PLAN.md`; built in `js/gallery.js` +

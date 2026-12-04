@@ -134,7 +134,7 @@ run instead of being preserved.
 
 `w` / `h` are the photo's displayed pixel size (EXIF rotation applied, so a
 sideways-stored phone portrait records as tall), also auto-generated and
-preserved. The gallery page (`gallery.html`) uses them to reserve each photo's
+preserved. The gallery page (`gallery/index.html` (URL `/gallery/`)) uses them to reserve each photo's
 space before it loads, so the page doesn't jump. Entries written before this
 field existed are backfilled on the next refresh without regenerating their
 previews; until then those photos simply take their space as they load.

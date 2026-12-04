@@ -1,5 +1,5 @@
 // Gallery view — every photo, one at a time in a single column, grouped by
-// region in REGIONS order with a small label between regions (gallery.html).
+// region in REGIONS order with a small label between regions (gallery/index.html).
 // Reads the same entries the globe does, so a photo uploaded to R2 shows up
 // here with no extra authoring. Photos only — no per-type branching here.
 

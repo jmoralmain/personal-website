@@ -1,6 +1,6 @@
 # Gallery Page
 
-> Status: **built**. The page is `gallery.html`, the entry is `js/gallery.js`,
+> Status: **built**. The page is `gallery/index.html` (URL `/gallery/`), the entry is `js/gallery.js`,
 > the view is `js/ui/gallery.js`, and the styles are in the `Gallery` block of
 > `css/style.css`. The index generator (`scripts/refresh_r2_index.py`) records
 > `w`/`h`.
@@ -56,7 +56,7 @@ then replaced by "image unavailable".
 ## Module placement
 
 ```
-gallery.html     → own entry; no Three.js
+gallery/index.html → own entry; no Three.js
 js/gallery.js    → wiring only: REGIONS → loadFolderTiles → renderGallery
 js/ui/gallery.js → builds the sections + photos; load retry / failure
 ```
@@ -71,7 +71,7 @@ The rows are in `CLEAN_CODE.md`, under "Gallery …".
 
 ## Verification
 
-`verify/browser/smoke.mjs` loads `gallery.html` and checks that:
+`verify/browser/smoke.mjs` loads `/gallery/` and checks that:
 - there is one labelled section per non-empty region;
 - the photo count equals the number of index entries (both counts derived
   from `r2-indexes/`);

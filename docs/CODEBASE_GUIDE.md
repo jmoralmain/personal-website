@@ -95,7 +95,7 @@ ui/gallery.js                ← gallery page view (one column, label per region
        │
        ▼
 main.js                      ← globe entry: wires all of the above together
-gallery.js                   ← second entry (gallery.html): content → ui/gallery.js;
+gallery.js                   ← second entry (gallery/index.html): content → ui/gallery.js;
                                no Three.js, no tiles/ or interaction/
 ```
 

@@ -676,7 +676,7 @@ body.at-surface #orbit-btn {
   color: var(--accent);
 }
 
-/* ── Gallery page (gallery.html) ────────────────────────────────────────────── */
+/* ── Gallery page (gallery/index.html) ────────────────────────────────────────────── */
 /* Every photo, one column, one at a time (docs/GALLERY_PLAN.md). The globe
    page locks the body to one viewport and paints a bloom behind the sphere;
    the gallery undoes both: a normal scrolling document on the flat room. */

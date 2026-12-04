@@ -237,7 +237,8 @@ The 3D scene *is* the design — these rules keep it coherent with the 2-D UI.
   globe to sit behind). One centered column, one photo per screen (as large
   as fits, max `90vh`, never cropped, zero radius, no border). The only other
   things on the page are a mono `← globe` link and a small centered mono
-  region label with extra air above each region's photos.
+  region label with extra air above each region's photos (the first sits
+  just under `← globe`). Landscape comes first.
 - **Z-index ladder (single source of truth):**
 
   | Layer        | z-index | Contents                          |

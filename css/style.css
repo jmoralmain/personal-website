@@ -52,11 +52,11 @@
 
   /* Region accents — naturalistic earth family, muted so the lime stays the
      loudest note. Must match THEME.regions in theme.js and manifest colors. */
-  --region-climbing:     #e26b34;
-  --region-landscape:    #47b862;
-  --region-music:        #9a5fdb;
-  --region-portrait:     #e6a028;
-  --region-professional: #3aa2cf;
+  --region-climbing:     #c48468;
+  --region-landscape:    #7aaa7e;
+  --region-music:        #9e82ba;
+  --region-portrait:     #c4a46c;
+  --region-professional: #6aa0b4;
 
   /* Semantic */
   --warn:   #ffb84d;

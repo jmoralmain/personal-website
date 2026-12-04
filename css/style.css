@@ -707,6 +707,9 @@ body.gallery {
 
 /* The slight section distinction: a quiet label and extra air above it. */
 .gallery-section { margin-top: var(--sp-10); }
+/* The first section needs no break from the `← globe` link — just the
+   photo-to-photo gap, so the page doesn't open on empty space. */
+.gallery-section:first-of-type { margin-top: var(--sp-6); }
 .gallery-label { margin-bottom: var(--sp-3); text-align: center; }
 
 /* One photo per screen: as large as fits, never cropped, centered. */

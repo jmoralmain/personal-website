@@ -19,8 +19,9 @@
   so you see one at a time as you scroll. Photos are never cropped.
 - Landscape comes first, then the other regions in `REGIONS` order
   (`LEAD_REGION` in `js/ui/gallery.js`; the globe's order is unaffected).
-  Each starts with a small centered mono label (e.g. `Landscape`) with extra space above it. That label is the only
-  section distinction. Regions with 0 photos are omitted.
+  Each starts with a small centered mono label (e.g. `Landscape`) with extra
+  space above it (except the first, which sits just under `← globe`). That
+  label is the only section distinction. Regions with 0 photos are omitted.
 - The only other thing on the page is a mono `← globe` link. There are no
   captions, blurbs, nav strip or lightbox, and the photos aren't clickable.
 - The globe's top bar has a quiet `gallery` link under `about`.

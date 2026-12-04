@@ -5,7 +5,7 @@
 export const ABOUT = {
   name:     'Jeffrey Morales',
   location: 'San Francisco',    // e.g. 'Los Angeles, CA'
-  tagline:  "Ellie & Mack's Uncle",    // e.g. 'Climber. Photographer. Data engineer.'
+  tagline:  "Ellie's & Mack's Uncle",    // e.g. 'Climber. Photographer. Data engineer.'
 
   bio: [
     // Each string becomes one paragraph. Jeffrey writes these.
@@ -15,7 +15,7 @@ export const ABOUT = {
 
   craft: [
     // { label: 'climbing',          detail: 'trad, sport, multi-pitch' },
-     { label: 'photography',       detail: 'Nikonos V, Nikon FM2n' },
+     { label: 'photography',       detail: 'Nikon FM2n, Nikonos V' },
     // { label: 'data engineering',  detail: 'Spark, dbt, Airflow, GCP' },
   ],
 

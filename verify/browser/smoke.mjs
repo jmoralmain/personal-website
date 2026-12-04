@@ -145,6 +145,7 @@ await page.waitForTimeout(800);
 const gal = await page.evaluate(() => ({
   sections: document.querySelectorAll('.gallery-section').length,
   photos:   document.querySelectorAll('.gallery-photo').length,
+  first:    document.querySelector('.gallery-label')?.textContent,
   scrolls:  document.documentElement.scrollHeight > innerHeight
             && getComputedStyle(document.body).overflowY !== 'hidden',
 }));
@@ -153,6 +154,7 @@ record('Gallery: one labelled section per non-empty region', gal.sections === ex
 record('Gallery: every indexed photo shown', gal.photos === expectedPhotos,
   `found ${gal.photos}, expected ${expectedPhotos}`);
 record('Gallery: page scrolls', gal.scrolls);
+record('Gallery: Landscape section comes first', gal.first === 'Landscape', `first is ${gal.first}`);
 await page.screenshot({ path: '/tmp/shot-gallery.png' });
 
 await page.setViewportSize({ width: 375, height: 812 });

@@ -58,10 +58,9 @@ This is what caught the real bugs (CORS, then the texture-size
 - the **lightbox** opens on a photo, closes on `Esc`, and **shows the photo even
   with no title/caption**;
 - there are **no WebGL texture warnings** (`GL_INVALID_VALUE` / `texSubImage2D`);
-- the **gallery page** (`gallery.html`) has one section + jump link per
-  non-empty region and every indexed photo (counts derived from
-  `r2-indexes/`), scrolls, has no stretched last-row photo, opens the lightbox
-  on Enter and returns focus to the photo on Esc, and doesn't overflow at 375px.
+- the **gallery page** (`gallery.html`) has one labelled section per non-empty
+  region and every indexed photo (counts derived from `r2-indexes/`), scrolls,
+  every photo fits the screen, and it doesn't overflow at 375px.
 
 It screenshots `/tmp/shot-globe.png`, `/tmp/shot-lightbox.png`,
 `/tmp/shot-gallery.png` and `/tmp/shot-gallery-mobile.png` so you can eye
@@ -134,7 +133,7 @@ harness resolves it from there, so it doesn't need to live in the repo. Expected
 output ends with:
 
 ```
-16/16 checks passed
+14/14 checks passed
 ```
 
 Then open `/tmp/shot-globe.png`, `/tmp/shot-lightbox.png`,

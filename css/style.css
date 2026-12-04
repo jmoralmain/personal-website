@@ -485,17 +485,12 @@ body.at-surface #orbit-btn {
   padding: var(--sp-6);
   background: var(--backdrop);
   opacity: 1;
-  visibility: visible;
-  transition: opacity 0.35s cubic-bezier(.22,1,.36,1), visibility 0s;
+  transition: opacity 0.35s cubic-bezier(.22,1,.36,1);
   cursor: zoom-out;
 }
-/* visibility:hidden (after the fade) takes the closed lightbox's × out of the
-   tab order — otherwise keyboard users tab onto an invisible button. */
 #lightbox.hidden {
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.35s cubic-bezier(.22,1,.36,1), visibility 0s 0.35s;
 }
 
 #lightbox-img {
@@ -682,13 +677,10 @@ body.at-surface #orbit-btn {
 }
 
 /* ── Gallery page (gallery.html) ────────────────────────────────────────────── */
-/* The plain, scrolling view of every photo (docs/GALLERY_PLAN.md). The globe
+/* Every photo, one column, one at a time (docs/GALLERY_PLAN.md). The globe
    page locks the body to one viewport and paints a bloom behind the sphere;
    the gallery undoes both: a normal scrolling document on the flat room. */
-html.gallery-page {
-  overscroll-behavior: auto;
-  scroll-behavior: smooth;
-}
+html.gallery-page { overscroll-behavior: auto; }
 body.gallery {
   background: var(--room-light);
   color: var(--ink);
@@ -697,144 +689,45 @@ body.gallery {
   height: auto;
   min-height: 100dvh;
   width: auto;
-  padding: 0 var(--sp-6) var(--sp-10);
+  padding: var(--sp-5) var(--sp-4) var(--sp-10);
 }
 
-.gallery-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: var(--sp-5) 0;
-}
-.gallery-head .brand { text-decoration: none; }
-.gallery-back {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: normal;
-  color: var(--ink-dim);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.gallery-back:hover { color: var(--ink); }
-
-/* Region jump links — the globe's instrument strip (.region-jump), made
-   sticky so you can hop between sections from anywhere on the page. */
-#gallery-nav {
-  position: sticky;
-  top: var(--sp-3);
-  z-index: var(--z-hud);
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-  background: var(--ctrl-bg);
-  border: 1px solid var(--room-line);
-  border-radius: var(--r-pill);
-}
-#gallery-nav::-webkit-scrollbar { display: none; }
-#gallery-nav .region-jump { flex: 0 0 auto; text-decoration: none; }
-.gallery-photo:focus-visible,
-#gallery-nav .region-jump:focus-visible,
-.gallery-back:focus-visible,
-.gallery-head .brand:focus-visible,
-.gallery-status a:focus-visible { outline-color: var(--ink); }
-
-.gallery-section {
-  margin-top: var(--sp-8);
-  scroll-margin-top: var(--sp-8);   /* clear the sticky nav on a jump */
-}
-.gallery-title {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  font-size: var(--fs-h2);
-  font-weight: 400;
-  line-height: 1.06;
-}
-.gallery-title::before {
-  /* The region's color, as the same small round marker as the jump links. */
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--swatch, var(--ink-dim));
-  flex-shrink: 0;
-}
-.gallery-blurb {
-  max-width: 60ch;
-  margin: var(--sp-2) 0 var(--sp-5);
-  line-height: 1.62;
-  color: var(--ink-dim);
-}
-
-/* Justified rows, no cropping, no layout JS: every photo's flex-grow and
-   basis are proportional to its aspect ratio (--ar = w / h, set inline), so
-   the leftover width on each line is shared in a way that keeps all photos
-   on that line the same height. */
-.gallery-grid {
-  --row-h: 260px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--sp-2);
-}
-/* A spacer that soaks up the slack on the LAST line, so a lone final photo
-   keeps its row height instead of stretching to full width. */
-.gallery-grid::after {
-  content: '';
-  flex: 999999 1 0;
-}
-.gallery-photo {
-  --ar: 1.3333;   /* 4:3 until the index (or the loaded photo) says otherwise */
-  position: relative;
-  flex: var(--ar) 1 calc(var(--ar) * var(--row-h));
-  aspect-ratio: var(--ar);
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  overflow: hidden;
-  cursor: zoom-in;
-  background: var(--room-floor) center / cover no-repeat;
-}
-.gallery-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.35s cubic-bezier(.22,1,.36,1);
-}
-.gallery-photo.loaded img { opacity: 1; }
-.gallery-photo.failed { cursor: default; }
-.gallery-photo.failed img { display: none; }
-.gallery-unavailable {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: normal;
-  color: var(--ink-dim);
-}
-
+.gallery-back,
+.gallery-label,
+.gallery-unavailable,
 .gallery-status {
-  margin-top: var(--sp-8);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
+  font-weight: 400;
   letter-spacing: normal;
   color: var(--ink-dim);
 }
-.gallery-status a { color: var(--ink); }
+.gallery-back { text-decoration: none; }
+.gallery-back:hover { color: var(--ink); }
+.gallery-back:focus-visible { outline-color: var(--ink); }
+
+/* The slight section distinction: a quiet label and extra air above it. */
+.gallery-section { margin-top: var(--sp-10); }
+.gallery-label { margin-bottom: var(--sp-3); text-align: center; }
+
+/* One photo per screen: as large as fits, never cropped, centered. */
+.gallery-photo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 90vh;
+  margin: 0 auto var(--sp-6);
+  background: var(--room-floor);
+}
+.gallery-unavailable { text-align: center; margin-bottom: var(--sp-6); }
+.gallery-status { margin-top: var(--sp-8); text-align: center; }
 
 /* ── Reduced motion ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   #intro, #panel, #tooltip, #lightbox, #lightbox-img, #lightbox-caption,
   #orbit-btn, .region-jump, #about,
-  canvas#globe, #contact-shadow, .intro-status,
-  .gallery-photo img, .gallery-back { transition: none; }
-  html.gallery-page { scroll-behavior: auto; }
+  canvas#globe, #contact-shadow, .intro-status { transition: none; }
 }
 
 /* ── Mobile ─────────────────────────────────────────────────────────────────── */
@@ -895,7 +788,4 @@ body.gallery {
   #about-inner {
     padding: var(--sp-10) var(--sp-4) var(--sp-6);
   }
-
-  body.gallery { padding: 0 var(--sp-4) var(--sp-8); }
-  .gallery-grid { --row-h: 120px; }   /* two-up on a phone */
 }

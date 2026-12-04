@@ -91,7 +91,7 @@ ui/panel.js                  ← open/close the detail panel
 ui/lightbox.js               ← full-screen photo view
 ui/regionNav.js              ← region jump bar + return-to-orbit button
 ui/coords.js                 ← location label (names the region in view)
-ui/gallery.js                ← gallery page view (sections + justified rows)
+ui/gallery.js                ← gallery page view (one column, label per region)
        │
        ▼
 main.js                      ← globe entry: wires all of the above together

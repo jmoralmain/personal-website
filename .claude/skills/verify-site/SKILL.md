@@ -34,7 +34,7 @@ Port 8899 is the harness default (`BASE_URL` overrides).
 
 ```bash
 node verify/browser/structural.mjs   # suites from verify/checks/ — expect "ALL CHECKS PASSED"
-node verify/browser/smoke.mjs        # runtime smoke — expect "16/16 checks passed"
+node verify/browser/smoke.mjs        # runtime smoke — expect "14/14 checks passed"
 ```
 
 Both exit non-zero on any failure, so `&&`-chain them in scripts — but if

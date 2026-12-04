@@ -144,34 +144,20 @@ await page.goto(`${BASE_URL}/gallery.html`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);
 const gal = await page.evaluate(() => ({
   sections: document.querySelectorAll('.gallery-section').length,
-  links:    document.querySelectorAll('#gallery-nav .region-jump').length,
   photos:   document.querySelectorAll('.gallery-photo').length,
   scrolls:  document.documentElement.scrollHeight > innerHeight
             && getComputedStyle(document.body).overflowY !== 'hidden',
-  // Tallest photo vs the row height: a stretched lone last-row photo fails this.
-  maxH:     Math.max(...[...document.querySelectorAll('.gallery-photo')].map(p => p.offsetHeight)),
+  // One photo at a time: no loaded photo is taller than the viewport cap.
+  fits:     [...document.querySelectorAll('.gallery-photo')]
+              .every(p => p.offsetHeight <= innerHeight * 0.9 + 1),
 }));
-record('Gallery: one section + jump link per non-empty region',
-  gal.sections === expectedSections && gal.links === expectedSections,
-  `sections ${gal.sections}, links ${gal.links}, expected ${expectedSections}`);
+record('Gallery: one labelled section per non-empty region', gal.sections === expectedSections,
+  `sections ${gal.sections}, expected ${expectedSections}`);
 record('Gallery: every indexed photo shown', gal.photos === expectedPhotos,
   `found ${gal.photos}, expected ${expectedPhotos}`);
 record('Gallery: page scrolls', gal.scrolls);
-record('Gallery: no stretched photos (last-row spacer works)', gal.maxH <= 260 * 1.6,
-  `tallest photo ${gal.maxH}px`);
+record('Gallery: each photo fits the screen', gal.fits);
 await page.screenshot({ path: '/tmp/shot-gallery.png' });
-
-await page.focus('.gallery-photo');
-await page.keyboard.press('Enter');
-await page.waitForTimeout(600);
-record('Gallery: photo opens the lightbox', await page.evaluate(() =>
-  !document.getElementById('lightbox').classList.contains('hidden')
-  && document.getElementById('lightbox-img').naturalWidth > 0));
-await page.keyboard.press('Escape');
-await page.waitForTimeout(400);
-record('Gallery: Esc closes and focus returns to the photo', await page.evaluate(() =>
-  document.getElementById('lightbox').classList.contains('hidden')
-  && document.activeElement?.classList.contains('gallery-photo')));
 
 await page.setViewportSize({ width: 375, height: 812 });
 await page.waitForTimeout(300);

@@ -231,13 +231,12 @@ The 3D scene *is* the design — these rules keep it coherent with the 2-D UI.
   editorial hero bottom-left; region-jump bar bottom-right (bottom-docked
   scroll row on mobile). The HUD floats directly on the scene — no nav
   background, no border.
-- **Gallery page** (`gallery.html`, `docs/GALLERY_PLAN.md`): a normal scrolling
-  document on the flat `--room-light` (no bloom — there is no globe to sit
-  behind). Inter section headings with the region's round marker, mono
-  sentence-case links, and a sticky region strip that is deliberately the
-  globe's `.region-jump` instrument strip (so it has its hairline + chip
-  fill, unlike the free-floating HUD). Photos sit in justified rows: zero
-  radius, no border, never cropped; `--ink` focus rings.
+- **Gallery page** (`gallery.html`, `docs/GALLERY_PLAN.md`): no fluff — a
+  normal scrolling document on the flat `--room-light` (no bloom; there is no
+  globe to sit behind). One centered column, one photo per screen (as large
+  as fits, max `90vh`, never cropped, zero radius, no border). The only other
+  things on the page are a mono `← globe` link and a small centered mono
+  region label with extra air above each region's photos.
 - **Z-index ladder (single source of truth):**
 
   | Layer        | z-index | Contents                          |

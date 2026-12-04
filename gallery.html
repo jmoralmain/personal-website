@@ -10,26 +10,11 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="gallery">
-  <!-- The plain, scrolling view of every photo. Same data as the globe;
+  <!-- Every photo, one column, one at a time. Same data as the globe;
        no WebGL. See docs/GALLERY_PLAN.md. -->
-  <header class="gallery-head">
-    <a class="brand" href="index.html">Jeffrey Morales</a>
-    <a class="gallery-back" href="index.html">← back to globe</a>
-  </header>
-
-  <!-- Region jump links: generated from the manifest (ui/gallery.js) -->
-  <nav id="gallery-nav" aria-label="Jump to region"></nav>
-
+  <a class="gallery-back" href="index.html">← globe</a>
   <main id="gallery"></main>
   <p id="gallery-status" class="gallery-status">loading photos&hellip;</p>
-
-  <!-- Full-screen photo lightbox (shared with the globe: ui/lightbox.js) -->
-  <div id="lightbox" class="hidden">
-    <button id="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightbox-img" alt="" />
-    <div id="lightbox-caption"></div>
-  </div>
-
   <script type="module" src="js/gallery.js"></script>
 </body>
 </html>

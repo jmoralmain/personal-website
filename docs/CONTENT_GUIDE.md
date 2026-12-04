@@ -135,10 +135,9 @@ run instead of being preserved.
 `w` / `h` are the photo's displayed pixel size (EXIF rotation applied, so a
 sideways-stored phone portrait records as tall), also auto-generated and
 preserved. The gallery page (`gallery.html`) uses them to reserve each photo's
-shape before it loads, so the page doesn't jump. Entries written before this
+space before it loads, so the page doesn't jump. Entries written before this
 field existed are backfilled on the next refresh without regenerating their
-previews; until then the gallery shows them at 4:3 and corrects the shape
-once the photo loads.
+previews; until then those photos simply take their space as they load.
 
 ## To add a new region
 

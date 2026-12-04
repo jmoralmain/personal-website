@@ -88,11 +88,11 @@ bug, not a style choice.
 | Fewer than 3 region centers        | Branches only, no globe-spanning spine loop                           | `[path] not enough region centers for a spine loop — spine skipped` |
 | Trail network throws while building | Photos + territories still render; no trail drawn                     | `[path] trail network failed to build, continuing without it: …` |
 | Blaze markers throw while building  | Trail still drawn; no blazes, hover lights nothing (`setActiveBlaze` no-op) | `[blaze] trail markers failed to build, continuing without them: …` |
-| Gallery photo still loading         | Cell at its final shape showing the blur-up `preview` (room-floor swatch if none); photo fades in over ~350ms (instant if `prefers-reduced-motion`) | — (expected; no log) |
-| Gallery photo fails (after 2 retries) | Cell keeps its shape, room-floor swatch, "image unavailable" in mono; not clickable | `[gallery warn] photo failed: <src>` |
-| Gallery entry has no `w`/`h`        | Cell starts 4:3, takes the photo's real shape when it loads           | — (expected for older index entries)          |
-| Gallery: a region has 0 photos      | No section and no jump link for that region                           | — (expected; no log)                          |
-| Gallery: no photos at all           | "Photos couldn't load. Try the globe →"                               | `[gallery] no photos loaded`                  |
+| Gallery photo still loading         | Room-floor swatch in the photo's space (sized from `w`/`h`)            | — (expected; no log) |
+| Gallery photo fails (after 2 retries) | Photo replaced by "image unavailable" in mono                       | `[gallery warn] photo failed: <src>` |
+| Gallery entry has no `w`/`h`        | No space reserved; the photo takes its space as it loads              | — (expected for older index entries)          |
+| Gallery: a region has 0 photos      | No section for that region                                            | — (expected; no log)                          |
+| Gallery: no photos at all           | "Photos couldn't load."                                               | `[gallery] no photos loaded`                  |
 | Gallery: photo loading throws       | Same as "no photos at all"                                            | `[gallery] failed to load photos: <error>`, then `[gallery] no photos loaded` |
 | Gallery: unknown `#hash`            | Page opens at the top                                                 | — (expected; no log)                          |
 

@@ -291,6 +291,15 @@ is fine). See `docs/SURFACE_VIEW_PLAN.md` for the altitude model.
   hairline border — `pdf` document glyph, `substack` ✍︎, `link` ↗.
 - Keep icons line-weight, single-color, small. No filled/colored icons
   competing with the photos.
+- **Site icon** (browser tab, bookmarks, home screen): `JM` in a
+  Times-style serif (Liberation Serif Regular, kerned so the letters touch and
+  merge, outlined to paths so it looks
+  the same everywhere) in obsidian loam on plain white — a deliberate
+  exception to the warm near-white room, so it reads like a printed
+  monogram. `favicon.svg` is the source; `favicon.png` (32px, for browsers
+  without SVG icons) and `apple-touch-icon.png` (180px, full-bleed square
+  with more padding — iOS rounds the corners) are renders of it. Icon files
+  can't read CSS variables, so the hex values are written out there.
 
 ---
 

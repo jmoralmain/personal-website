@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- JM monogram, letters outlined from Liberation Serif (SIL OFL; metric match for Times New Roman), kerned tight so the letters touch and merge. Text color mirrors the obsidian-loam token in css/style.css; the background is plain white on purpose. -->
+  <rect width="48" height="48" rx="9" fill="#ffffff"/>
+  <path fill="#13140e" d="M9.32 12.83 6.12 12.34V11.36H15.71V12.34L12.88 12.83V28.24Q12.88 30.73 12.12 32.6Q11.36 34.47 9.81 35.55Q8.26 36.64 6.34 36.64Q3.97 36.64 2.5 36.08V31.55H3.73L4.28 34.13Q4.64 34.56 5.29 34.8Q5.94 35.04 6.72 35.04Q9.32 35.04 9.32 31.51ZM28.8 36.27H28.15L19.03 14.85V34.78L22.37 35.28V36.27H13.89V35.28L17.08 34.78V12.83L13.89 12.34V11.36H21.43L29.53 30.31L38.37 11.36H45.5V12.34L42.31 12.83V34.78L45.5 35.28V36.27H35.4V35.28L38.74 34.78V14.85Z"/>
+</svg>

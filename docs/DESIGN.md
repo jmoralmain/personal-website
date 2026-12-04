@@ -292,7 +292,8 @@ is fine). See `docs/SURFACE_VIEW_PLAN.md` for the altitude model.
 - Keep icons line-weight, single-color, small. No filled/colored icons
   competing with the photos.
 - **Site icon** (browser tab, bookmarks, home screen): `JAM` in a
-  Times-style serif (Liberation Serif Regular, outlined to paths so it looks
+  Times-style serif (Liberation Serif Regular, kerned so the letters touch and
+  merge, outlined to paths so it looks
   the same everywhere) in obsidian loam on plain white — a deliberate
   exception to the warm near-white room, so it reads like a printed
   monogram. `favicon.svg` is the source; `favicon.png` (32px, for browsers

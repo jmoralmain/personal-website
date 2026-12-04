@@ -1,10 +1,16 @@
-// Region territories — weighted canvas-texture Voronoi.
+// Region territories — weighted Voronoi, evaluated per pixel on the GPU.
 //
 // Borders are driven by spatially-coherent noise (bilinear-interpolated over a
 // coarse lat/lon grid) so the boundary wobbles in large smooth protrusions
 // rather than per-pixel flicker. Independent per-pixel hash noise creates a
 // dithered fuzzy zone that looks like a gradient at viewing distance —
 // coherent noise shifts the boundary cleanly as a whole.
+//
+// Computed in a fragment shader rather than baked into a canvas texture: a
+// 1024×512 bake was magnified ~4× on a retina globe, so every border read as
+// a soft, stair-stepped smear (worse on descend). Per-pixel evaluation keeps
+// borders razor-crisp at any zoom, costs nothing at load, and is anti-aliased
+// to exactly one screen pixel with fwidth().
 
 import * as THREE from 'three';
 import { SPHERE_R } from '../core/sphere.js';
@@ -37,14 +43,6 @@ const BOUNDARY_NOISE = 0.70;
 // because nothing else was near enough to claim it.)
 const WEIGHT_FLOOR = 0.45;
 
-const TEX_W = 1024;
-const TEX_H = 512;
-
-// Width of the cross-blend at a boundary, in degrees of arc. Wide enough to
-// anti-alias the staircase the 1024×512 texture would otherwise show at the
-// globe's on-screen size; narrow enough that borders still read as borders.
-const BORDER_DEG = 1.2;
-
 export function buildRegionVisuals(regionMap, regionCounts = {}) {
   const regions = Object.values(regionMap);
   if (regions.length === 0) return [];
@@ -52,7 +50,7 @@ export function buildRegionVisuals(regionMap, regionCounts = {}) {
   const RAD        = Math.PI / 180;
   const totalCount = Object.values(regionCounts).reduce((a, b) => a + b, 0);
 
-  const centers = regions.map((r, i) => {
+  const centers = regions.map(r => {
     // Photo share relative to an equal split: 1 = average, 0 = no photos.
     const share = totalCount > 0
       ? ((regionCounts[r.id] || 0) / totalCount) * regions.length
@@ -61,64 +59,28 @@ export function buildRegionVisuals(regionMap, regionCounts = {}) {
       sinLat: Math.sin(r.center.lat * RAD),
       cosLat: Math.cos(r.center.lat * RAD),
       lonR:   r.center.lon * RAD,
-      rgb:    hexToRgb(r.color),
-      idx:    i,
       w:      1 / (WEIGHT_FLOOR + (1 - WEIGHT_FLOOR) * share),
     };
   });
 
-  const canvas = document.createElement('canvas');
-  canvas.width  = TEX_W;
-  canvas.height = TEX_H;
-  const ctx  = canvas.getContext('2d');
-  const img  = ctx.createImageData(TEX_W, TEX_H);
-  const data = img.data;
+  const mat = new THREE.ShaderMaterial({
+    defines: {
+      N_REGIONS:      regions.length,
+      BOUNDARY_NOISE: BOUNDARY_NOISE.toFixed(4),   // GLSL needs a float literal
+    },
+    uniforms: {
+      uGeo:     { value: centers.map(c => new THREE.Vector4(c.sinLat, c.cosLat, c.lonR, c.w)) },
+      uColor:   { value: regions.map(r => new THREE.Color(r.color)) },  // linear, color-managed
+      uOpacity: { value: TINT_OPACITY },
+    },
+    vertexShader:   VERT,
+    fragmentShader: FRAG,
+    transparent:    true,
+    depthWrite:     false,
+    side:           THREE.FrontSide,
+    toneMapped:     false,  // flat tint: show the exact hue, not an ACES-flattened one
+  });
 
-  for (let y = 0; y < TEX_H; y++) {
-    const lat  = 90 - (y / TEX_H) * 180;
-    const latR = lat * RAD;
-    const sinL = Math.sin(latR);
-    const cosL = Math.cos(latR);
-
-    for (let x = 0; x < TEX_W; x++) {
-      const lon  = (x / TEX_W) * 360 - 180;
-      const lonR = lon * RAD;
-
-      let bestIdx = 0, secondIdx = 0, bestD = Infinity, secondD = Infinity;
-      for (const c of centers) {
-        const dot  = sinL * c.sinLat + cosL * c.cosLat * Math.cos(lonR - c.lonR);
-        const dist = Math.acos(Math.max(-1, Math.min(1, dot))) / RAD;
-        // Noise is damped by cos(lat): the lat/lon noise grid degenerates at
-        // the poles (longitude columns converge), which otherwise renders as a
-        // starburst of per-column winner flicker right at the pole.
-        const nd   = (dist + smoothNoise(lat, lon, c.idx) * dist * BOUNDARY_NOISE * cosL) * c.w;
-        if (nd < bestD) {
-          secondD = bestD; secondIdx = bestIdx;
-          bestD   = nd;    bestIdx   = c.idx;
-        } else if (nd < secondD) {
-          secondD = nd; secondIdx = c.idx;
-        }
-      }
-
-      const borderT = Math.max(0, 1 - (secondD - bestD) / BORDER_DEG);
-      const rgbA    = centers[bestIdx].rgb;
-      const rgbB    = centers[secondIdx].rgb;
-      const t       = borderT * 0.5;   // full 50/50 mix AT the seam → smooth AA'd edge
-
-      const i4 = (y * TEX_W + x) * 4;
-      data[i4]     = Math.round(rgbA.r * (1 - t) + rgbB.r * t);
-      data[i4 + 1] = Math.round(rgbA.g * (1 - t) + rgbB.g * t);
-      data[i4 + 2] = Math.round(rgbA.b * (1 - t) + rgbB.b * t);
-      data[i4 + 3] = 255;
-    }
-  }
-
-  ctx.putImageData(img, 0, 0);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  // sRGB like every other texture here — untagged, the region hues were
-  // treated as linear and came out lifted and washed to pastel.
-  texture.colorSpace = THREE.SRGBColorSpace;
   // Hug the terrain: the solid globe is SPHERE_R·0.97 (see core/sphere.js), so
   // the tint sits just above THAT surface. At SPHERE_R + elevation the shell
   // floated ~0.07 above the terrain and became the visible silhouette — the
@@ -127,49 +89,83 @@ export function buildRegionVisuals(regionMap, regionCounts = {}) {
   // shell sags further below the true sphere between vertices than the finer
   // terrain does, dipping under it mid-segment and rendering as dark latitude
   // bands across the globe.
-  const geo     = new THREE.SphereGeometry(SPHERE_R * 0.97 + CELL_ELEVATION, 64, 64);
-  const mat     = new THREE.MeshBasicMaterial({
-    map:         texture,
-    transparent: true,
-    opacity:     TINT_OPACITY,
-    depthWrite:  false,
-    side:        THREE.FrontSide,
-    toneMapped:  false,  // flat tint: show the exact hue, not an ACES-flattened one
-  });
-
+  const geo = new THREE.SphereGeometry(SPHERE_R * 0.97 + CELL_ELEVATION, 64, 64);
   return [new THREE.Mesh(geo, mat)];
 }
 
-// Spatially-coherent noise: bilinear interpolation over a coarse grid so
-// adjacent pixels get similar values. Two octaves — one at 14° scale for
-// large protrusions, one at 5° for medium detail.
-function smoothNoise(lat, lon, regionIdx) {
-  const n1 = bilinear(lat, lon, regionIdx,      14);
-  const n2 = bilinear(lat, lon, regionIdx + 53,  5);
-  return n1 * 0.65 + n2 * 0.35;
-}
+const VERT = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
 
-function bilinear(lat, lon, seed, scale) {
-  const lat0 = Math.floor(lat / scale) * scale;
-  const lon0 = Math.floor(lon / scale) * scale;
-  const tLat = smoothstep((lat - lat0) / scale);
-  const tLon = smoothstep((lon - lon0) / scale);
-  return lerp(
-    lerp(hash(lat0,        lon0,        seed), hash(lat0 + scale, lon0,        seed), tLat),
-    lerp(hash(lat0,        lon0 + scale, seed), hash(lat0 + scale, lon0 + scale, seed), tLat),
-    tLon,
-  );
-}
+// lat/lon come from the sphere's equirectangular UVs (u → lon −180..180,
+// v → lat −90..90), so territories land exactly where the region anchors are.
+const FRAG = /* glsl */ `
+  varying vec2 vUv;
+  uniform vec4  uGeo[N_REGIONS];     // sinLat, cosLat, lonRad, weight
+  uniform vec3  uColor[N_REGIONS];
+  uniform float uOpacity;
 
-function smoothstep(t) { return t * t * (3 - 2 * t); }
-function lerp(a, b, t) { return a + (b - a) * t; }
+  const float RAD = 0.017453292519943295;
 
-function hash(lat, lon, seed) {
-  const s = Math.sin(lat * 12.9898 + lon * 78.233 + seed * 39.346) * 43758.5453;
-  return (s - Math.floor(s)) * 2 - 1;
-}
+  // Hashed on integer cell indices, never on coordinates: with the large
+  // multiplier, float32 rounding of a shared grid corner computed from two
+  // neighbouring cells would hash differently on each side and tear the
+  // border into straight meridian seams.
+  float hash(float i, float j, float seed) {
+    return fract(sin(i * 12.9898 + j * 78.233 + seed * 39.346) * 43758.5453) * 2.0 - 1.0;
+  }
 
-function hexToRgb(hex) {
-  const n = parseInt(hex.replace('#', ''), 16);
-  return { r: (n >> 16) & 0xff, g: (n >> 8) & 0xff, b: n & 0xff };
-}
+  // Bilinear interpolation over a coarse grid so neighbouring pixels get
+  // similar values — the boundary moves as a whole instead of dithering.
+  // Longitude cells divide 360° evenly and wrap, so there is no seam at ±180°.
+  float bilinear(float lat, float lon, float seed, float scale) {
+    float nLon = floor(360.0 / scale + 0.5);
+    vec2  p    = vec2((lat + 90.0) / scale, (lon + 180.0) / (360.0 / nLon));
+    vec2  c    = floor(p);
+    vec2  f    = smoothstep(0.0, 1.0, p - c);
+    float j0   = mod(c.y,       nLon);
+    float j1   = mod(c.y + 1.0, nLon);
+    return mix(
+      mix(hash(c.x, j0, seed), hash(c.x + 1.0, j0, seed), f.x),
+      mix(hash(c.x, j1, seed), hash(c.x + 1.0, j1, seed), f.x),
+      f.y);
+  }
+
+  // Two octaves — 14° for large protrusions, 5° for medium detail.
+  float smoothNoise(float lat, float lon, float idx) {
+    return bilinear(lat, lon, idx, 14.0) * 0.65 + bilinear(lat, lon, idx + 53.0, 5.0) * 0.35;
+  }
+
+  void main() {
+    float lon  = vUv.x * 360.0 - 180.0;
+    float lat  = vUv.y * 180.0 - 90.0;
+    float sinL = sin(lat * RAD);
+    float cosL = cos(lat * RAD);
+    float lonR = lon * RAD;
+
+    float bestD = 1e9, secondD = 1e9;
+    vec3  bestC = uColor[0], secondC = uColor[0];
+    for (int i = 0; i < N_REGIONS; i++) {
+      vec4  g    = uGeo[i];
+      float dist = acos(clamp(sinL * g.x + cosL * g.y * cos(lonR - g.z), -1.0, 1.0)) / RAD;
+      // Noise is damped by cos(lat): the lat/lon noise grid degenerates at
+      // the poles (longitude columns converge), which otherwise renders as a
+      // starburst of per-column winner flicker right at the pole.
+      float nd   = (dist + smoothNoise(lat, lon, float(i)) * dist * BOUNDARY_NOISE * cosL) * g.w;
+      if (nd < bestD)        { secondD = bestD; secondC = bestC; bestD = nd; bestC = uColor[i]; }
+      else if (nd < secondD) { secondD = nd; secondC = uColor[i]; }
+    }
+
+    // One-screen-pixel anti-aliased seam: 50/50 mix exactly at the border,
+    // pure region color a single pixel away.
+    float gap = secondD - bestD;
+    float t   = 0.5 * (1.0 - smoothstep(0.0, fwidth(gap) * 1.5 + 1e-6, gap));
+
+    gl_FragColor = vec4(mix(bestC, secondC, t), uOpacity);
+    #include <colorspace_fragment>
+  }
+`;

@@ -230,6 +230,7 @@ canvas#globe:active { cursor: grabbing; }
   cursor: pointer;
   transition: color 0.2s;
   line-height: 1;
+  text-decoration: none;   /* the gallery link is an <a> in the same style */
 }
 .about-trigger:hover { color: var(--accent); }
 .about-trigger:focus-visible {
@@ -674,6 +675,69 @@ body.at-surface #orbit-btn {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* ── Gallery page (gallery.html) ────────────────────────────────────────────── */
+/* Every photo, one column, one at a time (docs/GALLERY_PLAN.md). The globe
+   page locks the body to one viewport and paints a bloom behind the sphere;
+   the gallery undoes both: a normal scrolling document on the flat room. */
+html.gallery-page { overscroll-behavior: auto; }
+body.gallery {
+  background: var(--room-light);
+  color: var(--ink);
+  overflow: visible;
+  height: auto;
+  min-height: 100dvh;
+  width: auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-10);
+}
+
+.gallery-back,
+.gallery-label,
+.gallery-unavailable,
+.gallery-status {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--ink-dim);
+}
+.gallery-back { text-decoration: none; }
+.gallery-back:hover { color: var(--ink); }
+.gallery-back:focus-visible { outline-color: var(--ink); }
+
+/* The slight section distinction: a quiet label and extra air above it. */
+.gallery-section { margin-top: var(--sp-10); }
+.gallery-label { margin-bottom: var(--sp-3); text-align: center; }
+
+/* One photo per screen: as large as fits, never cropped, centered. */
+.gallery-photo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 90vh;
+  margin: 0 auto var(--sp-6);
+  background: var(--room-floor);
+}
+/* With a known size (w/h from the index), take the final width up front —
+   width:auto alone would leave an unloaded photo 0px tall. */
+.gallery-photo[width] { width: min(100%, calc(90vh * var(--ar))); }
+/* svh = the viewport with mobile browser toolbars showing, so a photo never
+   overflows the visible screen on iOS. Browsers without svh keep the vh rules. */
+.gallery-photo         { max-height: 90svh; }
+.gallery-photo[width]  { width: min(100%, calc(90svh * var(--ar))); }
+
+/* Visually hidden, still read by screen readers (the gallery's page h1). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.gallery-unavailable { text-align: center; margin-bottom: var(--sp-6); }
+.gallery-status { margin-top: var(--sp-8); text-align: center; }
 
 /* ── Reduced motion ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

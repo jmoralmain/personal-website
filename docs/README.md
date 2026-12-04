@@ -26,6 +26,8 @@ Planning & reference docs for the interactive 3D portfolio. Read in this order:
 11. **[UPSKILLING.md](UPSKILLING.md)** — for Jeffrey, not agents: the reading
     list, the practice ladder on this repo, and the reframe for working
     AI-natively.
+12. **[GALLERY_PLAN.md](GALLERY_PLAN.md)** — the gallery page (plain scrolling
+    view of every photo): goals, what it does, decisions, known gaps.
 
 ## TL;DR of the plan
 

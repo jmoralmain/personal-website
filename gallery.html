@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" class="gallery-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Jeffrey Morales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Photo host — must match R2_BASE in js/content/manifest.js -->
+  <link rel="preconnect" href="https://pub-32f646c68df74615a84d9be9717511f2.r2.dev" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="gallery">
+  <!-- Every photo, one column, one at a time. Same data as the globe;
+       no WebGL. See docs/GALLERY_PLAN.md. -->
+  <nav><a class="gallery-back" href="index.html">← globe</a></nav>
+  <main id="gallery">
+    <h1 class="sr-only">Gallery — Jeffrey Morales</h1>
+  </main>
+  <p id="gallery-status" class="gallery-status" role="status">loading photos&hellip;</p>
+  <noscript><p class="gallery-status">The gallery needs JavaScript.</p></noscript>
+  <script type="module" src="js/gallery.js"></script>
+</body>
+</html>

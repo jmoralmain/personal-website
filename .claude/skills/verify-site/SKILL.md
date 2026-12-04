@@ -34,7 +34,7 @@ Port 8899 is the harness default (`BASE_URL` overrides).
 
 ```bash
 node verify/browser/structural.mjs   # suites from verify/checks/ — expect "ALL CHECKS PASSED"
-node verify/browser/smoke.mjs        # runtime smoke — expect "9/9 checks passed"
+node verify/browser/smoke.mjs        # runtime smoke — expect "13/13 checks passed"
 ```
 
 Both exit non-zero on any failure, so `&&`-chain them in scripts — but if
@@ -44,7 +44,8 @@ don't pipe. A crash ends with a bare `Node.js vXX` line — treat that as RED.
 Also confirm the static server is still up (`curl -s -o /dev/null -w
 '%{http_code}' http://localhost:8899/index.html` → 200) before trusting a
 run; background servers don't survive container restarts. The smoke
-test writes `/tmp/shot-globe.png` and `/tmp/shot-lightbox.png` — look at them.
+test writes `/tmp/shot-globe.png`, `/tmp/shot-lightbox.png`,
+`/tmp/shot-gallery.png` and `/tmp/shot-gallery-mobile.png` — look at them.
 Caveat from docs/TESTING.md: headless SwiftShader under-lights the globe, so
 judge composition in the screenshots, never lighting or final color.
 

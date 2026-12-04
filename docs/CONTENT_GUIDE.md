@@ -106,7 +106,7 @@ Two mitigations are in place / available:
 
 **Required:** `file` — must match the exact filename in R2 (case-sensitive).
 **Optional:** `title`, `caption`, `body`, `icon`
-**Auto-generated:** `preview`
+**Auto-generated:** `preview`, `preview_v`, `w`, `h`
 
 The Action writes `{ "file": "..." }` for every photo automatically. A photo
 **shows on the globe and opens full-screen even with no title or caption.** If
@@ -132,6 +132,13 @@ format-version stamp (also auto-generated): when the preview spec changes,
 the script bumps `PREVIEW_VERSION` and stale previews regenerate on the next
 run instead of being preserved.
 
+`w` / `h` are the photo's displayed pixel size (EXIF rotation applied, so a
+sideways-stored phone portrait records as tall), also auto-generated and
+preserved. The gallery page (`gallery.html`) uses them to reserve each photo's
+space before it loads, so the page doesn't jump. Entries written before this
+field existed are backfilled on the next refresh without regenerating their
+previews; until then those photos simply take their space as they load.
+
 ## To add a new region
 
 1. Add one object to `REGIONS` in `js/content/manifest.js`:
@@ -153,6 +160,16 @@ run instead of being preserved.
    globe marker, tile loading, and scatter all derive from the manifest entry
 
 ## To add a new photo
+
+**Privacy first:** photos are served exactly as uploaded, and phone photos
+carry GPS coordinates in their metadata. Strip it before uploading (keeping
+the orientation tag so photos stay upright):
+
+```bash
+exiftool -all= -tagsfromfile @ -Orientation -overwrite_original *.JPG
+```
+
+`exiftool -gps:all <file>` printing nothing confirms it's gone.
 
 1. Upload the photo to the correct folder in R2 (e.g. `Climbing/`)
 2. That's it. The Action regenerates the index and the photo appears on the

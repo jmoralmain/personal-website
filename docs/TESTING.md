@@ -57,9 +57,13 @@ This is what caught the real bugs (CORS, then the texture-size
   built from the manifest;
 - the **lightbox** opens on a photo, closes on `Esc`, and **shows the photo even
   with no title/caption**;
-- there are **no WebGL texture warnings** (`GL_INVALID_VALUE` / `texSubImage2D`).
+- there are **no WebGL texture warnings** (`GL_INVALID_VALUE` / `texSubImage2D`);
+- the **gallery page** (`gallery.html`) has one labelled section per non-empty
+  region and every indexed photo (counts derived from `r2-indexes/`), scrolls,
+  and doesn't overflow at 375px.
 
-It screenshots `/tmp/shot-globe.png` and `/tmp/shot-lightbox.png` so you can eye
+It screenshots `/tmp/shot-globe.png`, `/tmp/shot-lightbox.png`,
+`/tmp/shot-gallery.png` and `/tmp/shot-gallery-mobile.png` so you can eye
 the result. It exits non-zero if any check fails.
 
 ### Why it stubs two things
@@ -129,10 +133,13 @@ harness resolves it from there, so it doesn't need to live in the repo. Expected
 output ends with:
 
 ```
-9/9 checks passed
+13/13 checks passed
 ```
 
-Then open `/tmp/shot-globe.png` and `/tmp/shot-lightbox.png` to confirm the look.
+Then open `/tmp/shot-globe.png`, `/tmp/shot-lightbox.png`,
+`/tmp/shot-gallery.png` and `/tmp/shot-gallery-mobile.png` (375px) to confirm
+the look. The gallery checks derive their expected section/photo counts from
+`r2-indexes/*/index.json`, so adding photos never breaks them.
 
 ### Notes / gotchas
 

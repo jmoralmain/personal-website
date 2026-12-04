@@ -243,12 +243,17 @@ ui/panel.js             → region detail overlay
 ui/tooltip.js           → hover label
 ui/regionNav.js         → region jump bar + return-to-orbit (from manifest)
 ui/coords.js            → location label (names the region in view)
+ui/about.js             → about overlay (reads content/about.js)
+ui/gallery.js           → gallery page view: one photo per screen, label per region
 main.js                 → thin wiring: load manifest → build → start loop
+gallery.js              → second entry (gallery.html): load index → render; no Three.js
 ```
 
 **Dependency direction:** `content`, `core/coords`, and `core/theme` depend on
 nothing; `tiles` depend on `core` + `content`; `interaction`/`ui` depend on
-`tiles`; `main` depends on all. No cycles.
+`tiles`, and `ui` may also read `content` directly (`ui/about.js`,
+`ui/coords.js` — `content` imports nothing, so this can't cycle); `main` and `gallery.js` (the two page entries) depend on whatever
+they wire. No cycles.
 
 > `core/theme.js` and `core/coords.js` are **foundational leaves** (no project
 > imports of their own), so any layer may import them — they carry shared

@@ -241,6 +241,7 @@ Run the verify suite (headless: `verify-site` skill) to confirm. Done.
 | Change region jump bar / location label | `js/ui/regionNav.js` `js/ui/coords.js` |
 | Change hover/click behaviour          | `js/interaction/picker.js`        |
 | Change the detail panel               | `js/ui/panel.js` + `css/style.css`|
+| Change the gallery page               | `js/ui/gallery.js` + `gallery.html` (`docs/GALLERY_PLAN.md`) |
 | Change colors, type, spacing          | `css/style.css` `:root`           |
 | Understand the full build order       | `docs/CODEBASE_GUIDE.md`          |
 | Check what's next                     | `docs/FEATURE_MAP.md`             |

@@ -111,3 +111,25 @@ All local content assets are relative to the repo root:
 
 The `assets/` directory does not exist yet — it is created when real
 content is added in Phase 2.
+
+---
+
+## Hosting
+
+| Piece        | Where                                   | Notes                                              |
+| ------------ | --------------------------------------- | -------------------------------------------------- |
+| Site         | GitHub Pages, served from `main`        | Every merge to `main` is a deploy. No build step.  |
+| Domain       | `jeffreymorales.fyi` (Cloudflare Registrar, DNS on Cloudflare) | Prepaid 3 years — renewal is manual. |
+| Domain link  | `CNAME` file at the repo root           | Must contain exactly `jeffreymorales.fyi`. Don't delete it — Pages drops the custom domain without it. |
+| Photos       | Cloudflare R2, base URL = `R2_BASE` in `js/content/manifest.js` | Planned custom domain: `cdn.jeffreymorales.fyi` (see `CONTENT_GUIDE.md` → "Serving photos reliably"). |
+
+DNS records (Cloudflare → `jeffreymorales.fyi` → DNS), all **DNS only**
+(grey cloud) so GitHub can issue the HTTPS certificate:
+
+| Type  | Name  | Value                 |
+| ----- | ----- | --------------------- |
+| A     | `@`   | `185.199.108.153`     |
+| A     | `@`   | `185.199.109.153`     |
+| A     | `@`   | `185.199.110.153`     |
+| A     | `@`   | `185.199.111.153`     |
+| CNAME | `www` | `jmoralmain.github.io` |

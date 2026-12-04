@@ -16,7 +16,7 @@
 // requests at once gets most of them throttled (see docs/CONTENT_GUIDE.md →
 // "Serving photos reliably"). For production, connect a custom domain to the
 // bucket in the Cloudflare dashboard and swap this one line to it, e.g.
-//   export const R2_BASE = 'https://cdn.jeffreymoral.com';
+//   export const R2_BASE = 'https://cdn.jeffreymorales.fyi';
 export const R2_BASE = 'https://pub-32f646c68df74615a84d9be9717511f2.r2.dev';
 
 export const REGIONS = [

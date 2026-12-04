@@ -81,7 +81,10 @@ radial light-bloom over a vertical cove on `body`:
 The floating HUD (wordmark, hero, coords) and the floating controls (region
 chips, orbit button) sit **directly** on the room, so they use `--ink` /
 `--ink-dim`, never `--text`. Modal chrome (panels, tooltip, lightbox) stays dark
-and keeps `--text`. Keep the room warm/organic — never clinical `#ffffff`.
+and keeps `--text`. The about overlay is the exception: it is a full page, not
+a sheet, so like the gallery it sits in the room — flat opaque `--room-light`,
+`--ink` type, `--room-line` hairlines, lime only on the location dot. Keep the
+room warm/organic — never clinical `#ffffff`.
 
 ### 2.2 Terrain palette (WebGL only)
 

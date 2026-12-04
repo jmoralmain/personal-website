@@ -546,11 +546,13 @@ body.at-surface #orbit-btn {
 #lightbox-close:hover { opacity: 1; }
 
 /* ── About overlay ──────────────────────────────────────────────────────────── */
+/* A full page, not a sheet — so it lives in the white room like the gallery:
+   flat opaque --room-light, ink type, room hairlines. Lime only on the dot. */
 #about {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: var(--panel-bg);
+  background: var(--room-light);
   overflow-y: auto;
   overscroll-behavior: contain;
   /* Closed: collapsed to top-left corner (where the trigger button lives) */
@@ -572,7 +574,7 @@ body.at-surface #orbit-btn {
   right: var(--sp-6);
   background: none;
   border: none;
-  color: var(--text-faint);
+  color: var(--ink-dim);
   font-size: 2rem;
   line-height: 1;
   cursor: pointer;
@@ -580,7 +582,8 @@ body.at-surface #orbit-btn {
   transition: opacity 0.2s, color 0.2s;
   z-index: 1;
 }
-#about-close:hover { color: var(--text); opacity: 1; }
+#about-close:hover { color: var(--ink); opacity: 1; }
+#about-close:focus-visible { outline-color: var(--ink); }
 
 #about-inner {
   max-width: 640px;
@@ -596,7 +599,7 @@ body.at-surface #orbit-btn {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: normal;
-  color: var(--text-faint);
+  color: var(--ink-dim);
   display: flex;
   align-items: center;
   gap: var(--sp-2);
@@ -617,26 +620,26 @@ body.at-surface #orbit-btn {
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: var(--track-display);
-  color: var(--text);
+  color: var(--ink);
 }
 
 #about-tagline {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: normal;
-  color: var(--accent);
+  color: var(--ink-dim);
 }
 
 #about-bio p {
   font-size: var(--fs-body);
   line-height: 1.62;
-  color: var(--text-dim);
+  color: var(--ink);
 }
 #about-bio p + p { margin-top: var(--sp-4); }
 
 #about-craft {
   list-style: none;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--room-line);
 }
 .about-craft-item {
   display: flex;
@@ -644,13 +647,13 @@ body.at-surface #orbit-btn {
   align-items: baseline;
   gap: var(--sp-4);
   padding: var(--sp-3) 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--room-line);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: normal;
 }
-.about-craft-label  { color: var(--text); }
-.about-craft-detail { color: var(--text-faint); text-align: right; }
+.about-craft-label  { color: var(--ink); }
+.about-craft-detail { color: var(--ink-dim); text-align: right; }
 
 #about-links {
   display: flex;
@@ -662,20 +665,21 @@ body.at-surface #orbit-btn {
 .about-link {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--room-line);
   border-radius: var(--r-sm);
   padding: var(--sp-2) var(--sp-3);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: normal;
-  color: var(--text-dim);
+  color: var(--ink-dim);
   text-decoration: none;
   transition: border-color 0.2s, color 0.2s;
 }
 .about-link:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--ink);
+  color: var(--ink);
 }
+.about-link:focus-visible { outline-color: var(--ink); }
 
 /* ── Gallery page (gallery/index.html) ────────────────────────────────────────────── */
 /* Every photo, one column, one at a time (docs/GALLERY_PLAN.md). The globe

@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <!-- JAM monogram. Colors mirror the dark surface and lime accent tokens in css/style.css; an icon cannot read CSS variables. -->
-  <rect width="48" height="48" rx="9" fill="#13140e"/>
-  <g fill="none" stroke="#ebfc72" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14.5 16v11c0 3.3-2 5-4.3 5s-4.2-1.6-4.2-4"/>
-    <path d="M17.5 32l5.5-16 5.5 16M19.6 26.5h6.8"/>
-    <path d="M31.5 32V16l5.25 9.5L42 16v16"/>
-  </g>
+  <!-- JAM monogram, letters outlined from Liberation Serif (SIL OFL; metric match for Times New Roman). Text color mirrors the obsidian-loam token in css/style.css; the background is plain white on purpose. -->
+  <rect width="48" height="48" rx="9" fill="#ffffff"/>
+  <path fill="#13140e" d="M6.51 17.49 4.63 17.2V16.62H10.27V17.2L8.61 17.49V26.56Q8.61 28.02 8.16 29.12Q7.71 30.22 6.8 30.86Q5.89 31.5 4.76 31.5Q3.36 31.5 2.5 31.17V28.5H3.22L3.55 30.02Q3.76 30.27 4.14 30.42Q4.52 30.56 4.98 30.56Q6.51 30.56 6.51 28.48ZM15.45 30.7V31.28H10.63V30.7L12.29 30.41L17.29 16.5H19.37L24.56 30.41L26.42 30.7V31.28H20.22V30.7L22.19 30.41L20.73 26.18H14.96L13.49 30.41ZM17.8 18.08 15.29 25.19H20.39ZM35.67 31.28H35.29L29.92 18.68V30.41L31.89 30.7V31.28H26.9V30.7L28.78 30.41V17.49L26.9 17.2V16.62H31.33L36.1 27.77L41.3 16.62H45.5V17.2L43.62 17.49V30.41L45.5 30.7V31.28H39.55V30.7L41.52 30.41V18.68Z"/>
 </svg>

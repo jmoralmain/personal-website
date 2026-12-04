@@ -24,6 +24,8 @@
      --room-light (246,246,243), never clinical pure white. */
   --ctrl-bg:       rgba(246, 246, 243, 0.78);
   --ctrl-bg-hover: rgba(246, 246, 243, 0.98);
+  /* About page — the room, slightly see-through so the globe stays present. */
+  --about-bg:      rgba(246, 246, 243, 0.9);
   /* Modal backdrop — near-opaque loam behind the lightbox photo. */
   --backdrop:      rgba(19, 20, 14, 0.97);
 
@@ -547,12 +549,13 @@ body.at-surface #orbit-btn {
 
 /* ── About overlay ──────────────────────────────────────────────────────────── */
 /* A full page, not a sheet — so it lives in the white room like the gallery:
-   flat opaque --room-light, ink type, room hairlines. Lime only on the dot. */
+   flat --room-light at 90% (--about-bg), ink type, room hairlines. Lime only
+   on the dot. */
 #about {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: var(--room-light);
+  background: var(--about-bg);
   overflow-y: auto;
   overscroll-behavior: contain;
   /* Closed: collapsed to top-left corner (where the trigger button lives) */
@@ -566,6 +569,12 @@ body.at-surface #orbit-btn {
   clip-path: inset(0 0% 0% 0);
   opacity: 1;
   pointer-events: auto;
+}
+/* The globe shows through the about page; its text HUD doesn't, so the two
+   layers of type never collide. (:has() is newer than our browser floor —
+   older browsers just keep the HUD faintly visible behind.) */
+body:has(#about.open) :is(#topnav, #intro, #region-bar, #orbit-btn) {
+  visibility: hidden;
 }
 
 #about-close {
@@ -624,15 +633,16 @@ body.at-surface #orbit-btn {
 }
 
 #about-tagline {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: normal;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: var(--track-display);
   color: var(--ink-dim);
 }
 
 #about-bio p {
-  font-size: var(--fs-body);
-  line-height: 1.62;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  letter-spacing: var(--track-display);
   color: var(--ink);
 }
 #about-bio p + p { margin-top: var(--sp-4); }
@@ -648,9 +658,8 @@ body.at-surface #orbit-btn {
   gap: var(--sp-4);
   padding: var(--sp-3) 0;
   border-bottom: 1px solid var(--room-line);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: normal;
+  font-size: var(--fs-body);
+  letter-spacing: var(--track-display);
 }
 .about-craft-label  { color: var(--ink); }
 .about-craft-detail { color: var(--ink-dim); text-align: right; }

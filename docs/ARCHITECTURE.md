@@ -238,17 +238,23 @@ tiles/types/substack.js → substack handler      ┘
 interaction/controls.js → drag, inertia, idle spin, touch (altitude-scaled)
 interaction/picker.js   → raycasting: hover (tooltip + lights blaze) + click (open)
 interaction/flyTo.js    → altitude model: fly-to-region, descend/orbit camera
-ui/lightbox.js          → full-screen photo view
+ui/lightbox.js          → full-screen photo view (globe + gallery; refocuses opener on close)
 ui/panel.js             → region detail overlay
 ui/tooltip.js           → hover label
 ui/regionNav.js         → region jump bar + return-to-orbit (from manifest)
 ui/coords.js            → location label (names the region in view)
+ui/about.js             → about overlay (reads content/about.js)
+ui/gallery.js           → gallery page view: sections + justified photo rows
 main.js                 → thin wiring: load manifest → build → start loop
+gallery.js              → second entry (gallery.html): load index → render; no Three.js
 ```
 
 **Dependency direction:** `content`, `core/coords`, and `core/theme` depend on
 nothing; `tiles` depend on `core` + `content`; `interaction`/`ui` depend on
-`tiles`; `main` depends on all. No cycles.
+`tiles`, and `ui` may also read `content` directly (`ui/about.js`,
+`ui/coords.js`, `ui/gallery.js` — `content` imports nothing, so this can't
+cycle); `main` and `gallery.js` (the two page entries) depend on whatever
+they wire. No cycles.
 
 > `core/theme.js` and `core/coords.js` are **foundational leaves** (no project
 > imports of their own), so any layer may import them — they carry shared

@@ -91,9 +91,12 @@ ui/panel.js                  ← open/close the detail panel
 ui/lightbox.js               ← full-screen photo view
 ui/regionNav.js              ← region jump bar + return-to-orbit button
 ui/coords.js                 ← location label (names the region in view)
+ui/gallery.js                ← gallery page view (sections + justified rows)
        │
        ▼
-main.js                      ← wires all of the above together
+main.js                      ← globe entry: wires all of the above together
+gallery.js                   ← second entry (gallery.html): content → ui/gallery.js;
+                               no Three.js, no tiles/ or interaction/
 ```
 
 Arrows mean "depends on." The key rule: **arrows only point downward**.

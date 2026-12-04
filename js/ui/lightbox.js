@@ -7,9 +7,11 @@ const captionEl = document.getElementById('lightbox-caption');
 const closeBtn = document.getElementById('lightbox-close');
 
 let srcDropTimer = null;
+let opener = null;   // element focused when the lightbox opened; refocused on close
 
 export function openLightbox({ src, title, caption }) {
   document.getElementById('about')?.classList.remove('open');
+  opener = document.activeElement;
   clearTimeout(srcDropTimer);
   // Clear any previous photo before assigning: reopening within the 500ms
   // src-drop window must not show the OLD photo while the new one downloads.
@@ -26,6 +28,10 @@ export function openLightbox({ src, title, caption }) {
 
 export function closeLightbox() {
   lightbox.classList.add('hidden');
+  // Keyboard users land back on the photo they opened (gallery page); on the
+  // globe the opener is the body/canvas and this is a harmless no-op.
+  opener?.focus?.({ preventScroll: true });
+  opener = null;
   // Drop the src so a large image isn't held in memory while closed — but only
   // after the 0.45s fade-out finishes, so the photo doesn't blank mid-fade.
   clearTimeout(srcDropTimer);

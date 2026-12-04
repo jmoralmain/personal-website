@@ -1,7 +1,7 @@
 // Headless browser smoke test — drives the real site in Chrome and checks the
 // things that only show up at runtime: the scene builds, no page errors, the
 // ocean theme is applied, and the photo lightbox opens/closes and shows a photo
-// even with no caption.
+// even with no caption. Also drives the gallery page (gallery.html).
 //
 // This exists because the unit/structural checks in verify/checks/ can't prove
 // the page actually renders. See docs/TESTING.md for setup and how to run it.
@@ -131,6 +131,53 @@ record('Photo shows with no title/caption', await page.evaluate(() => {
   const img = document.getElementById('lightbox-img');
   return img.complete && img.naturalWidth > 0;
 }));
+
+// ── Gallery page (gallery.html) — same data, plain scrolling page, no WebGL.
+// Expected counts come from the repo's own index files, so adding photos
+// never breaks this check.
+const indexCounts = Object.fromEntries(fs.readdirSync('r2-indexes').map(folder =>
+  [folder, JSON.parse(fs.readFileSync(`r2-indexes/${folder}/index.json`, 'utf8')).length]));
+const expectedPhotos   = Object.values(indexCounts).reduce((a, b) => a + b, 0);
+const expectedSections = Object.values(indexCounts).filter(n => n > 0).length;
+
+await page.goto(`${BASE_URL}/gallery.html`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(800);
+const gal = await page.evaluate(() => ({
+  sections: document.querySelectorAll('.gallery-section').length,
+  links:    document.querySelectorAll('#gallery-nav .region-jump').length,
+  photos:   document.querySelectorAll('.gallery-photo').length,
+  scrolls:  document.documentElement.scrollHeight > innerHeight
+            && getComputedStyle(document.body).overflowY !== 'hidden',
+  // Tallest photo vs the row height: a stretched lone last-row photo fails this.
+  maxH:     Math.max(...[...document.querySelectorAll('.gallery-photo')].map(p => p.offsetHeight)),
+}));
+record('Gallery: one section + jump link per non-empty region',
+  gal.sections === expectedSections && gal.links === expectedSections,
+  `sections ${gal.sections}, links ${gal.links}, expected ${expectedSections}`);
+record('Gallery: every indexed photo shown', gal.photos === expectedPhotos,
+  `found ${gal.photos}, expected ${expectedPhotos}`);
+record('Gallery: page scrolls', gal.scrolls);
+record('Gallery: no stretched photos (last-row spacer works)', gal.maxH <= 260 * 1.6,
+  `tallest photo ${gal.maxH}px`);
+await page.screenshot({ path: '/tmp/shot-gallery.png' });
+
+await page.focus('.gallery-photo');
+await page.keyboard.press('Enter');
+await page.waitForTimeout(600);
+record('Gallery: photo opens the lightbox', await page.evaluate(() =>
+  !document.getElementById('lightbox').classList.contains('hidden')
+  && document.getElementById('lightbox-img').naturalWidth > 0));
+await page.keyboard.press('Escape');
+await page.waitForTimeout(400);
+record('Gallery: Esc closes and focus returns to the photo', await page.evaluate(() =>
+  document.getElementById('lightbox').classList.contains('hidden')
+  && document.activeElement?.classList.contains('gallery-photo')));
+
+await page.setViewportSize({ width: 375, height: 812 });
+await page.waitForTimeout(300);
+record('Gallery: no horizontal overflow at 375px', await page.evaluate(() =>
+  document.documentElement.scrollWidth <= innerWidth));
+await page.screenshot({ path: '/tmp/shot-gallery-mobile.png' });
 
 record('No page errors', errors.length === 0, errors.join(' | '));
 record('No WebGL texture warnings', warnings.length === 0, warnings.join(' | '));

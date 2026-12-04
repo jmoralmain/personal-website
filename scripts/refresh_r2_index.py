@@ -13,8 +13,10 @@ exist — so manual captions survive a refresh.
 
 Also generates a tiny "preview" field per image: a 24x18 blur-up thumbnail
 (cover-cropped to 4:3, JPEG, base64 data URI) embedded directly in the index
-so the site can paint a preview before the full photo loads. Previews are
-computed once and preserved across refreshes just like hand-written titles.
+so the site can paint a preview before the full photo loads, plus the photo's
+displayed pixel size ("w"/"h", EXIF rotation applied) so the gallery page can
+lay photos out before they load. Both are computed once and preserved across
+refreshes just like hand-written titles.
 
 Environment variables (set as GitHub Actions secrets):
   R2_ACCESS_KEY_ID      — R2 S3 API access key id
@@ -44,6 +46,8 @@ PREVIEW_QUALITY = 60
 # "preview_v" differs are regenerated on the next run instead of preserved.
 # v1 (24×18 q45, unversioned) upscaled too blocky on real tiles.
 PREVIEW_VERSION = 2
+
+EXIF_ORIENTATION = 0x0112   # EXIF tag id for image orientation
 
 
 def get_client():
@@ -121,18 +125,39 @@ def make_preview(image_bytes):
     return f"data:image/jpeg;base64,{b64}"
 
 
-def fetch_preview(client, bucket, folder, filename):
-    """Download one image from R2 and build its preview data URI.
+def image_size(image_bytes):
+    """Displayed (w, h) of an image, as a browser will show it.
 
-    Never raises — a single unreadable/corrupt/unsupported image must not
-    fail the whole run. Logs a warning to stderr and returns None instead.
+    Phone JPEGs are often stored sideways with an EXIF Orientation tag the
+    browser applies; Pillow's .size is the stored size, so swap it for the
+    rotated orientations (5-8). Only reads the header — no full decode.
     """
+    img = Image.open(BytesIO(image_bytes))
+    w, h = img.size
+    if img.getexif().get(EXIF_ORIENTATION) in (5, 6, 7, 8):
+        w, h = h, w
+    return w, h
+
+
+def fetch_image(client, bucket, folder, filename):
+    """Download one image from R2. Never raises — logs and returns None."""
     try:
         obj = client.get_object(Bucket=bucket, Key=f"{folder}/{filename}")
-        image_bytes = obj["Body"].read()
-        return make_preview(image_bytes)
+        return obj["Body"].read()
+    except Exception as exc:  # noqa: BLE001 - one bad file must not fail the run
+        print(f"  WARNING: download failed for {folder}/{filename}: {exc}", file=sys.stderr)
+        return None
+
+
+def safely(fn, image_bytes, what, folder, filename):
+    """Run fn(image_bytes); a corrupt/unsupported image logs and yields None.
+
+    Never raises — a single unreadable image must not fail the whole run.
+    """
+    try:
+        return fn(image_bytes)
     except Exception as exc:  # noqa: BLE001 - deliberately broad, see docstring
-        print(f"  WARNING: preview failed for {folder}/{filename}: {exc}", file=sys.stderr)
+        print(f"  WARNING: {what} failed for {folder}/{filename}: {exc}", file=sys.stderr)
         return None
 
 
@@ -161,14 +186,31 @@ def write_index(client, bucket, folder, files, existing):
         # Auto-generated, preserved the same way — only computed once per
         # file so a refresh doesn't re-download the whole bucket every hour.
         # A PREVIEW_VERSION mismatch (format change) forces a regenerate.
-        if prev.get("preview") and prev.get("preview_v") == PREVIEW_VERSION:
+        # The image is downloaded at most once, and only if something is missing
+        # (so existing entries get w/h backfilled without a preview rebuild).
+        has_preview = prev.get("preview") and prev.get("preview_v") == PREVIEW_VERSION
+        has_size = isinstance(prev.get("w"), int) and isinstance(prev.get("h"), int)
+        image_bytes = None
+        if not (has_preview and has_size):
+            image_bytes = fetch_image(client, bucket, folder, f)
+
+        if has_preview:
             entry["preview"]   = prev["preview"]
             entry["preview_v"] = prev["preview_v"]
-        else:
-            preview = fetch_preview(client, bucket, folder, f)
+        elif image_bytes:
+            preview = safely(make_preview, image_bytes, "preview", folder, f)
             if preview:
                 entry["preview"]   = preview
                 entry["preview_v"] = PREVIEW_VERSION
+
+        # Displayed pixel size — the gallery page reserves each photo's shape
+        # from it before the photo loads (docs/GALLERY_PLAN.md).
+        if has_size:
+            entry["w"], entry["h"] = prev["w"], prev["h"]
+        elif image_bytes:
+            size = safely(image_size, image_bytes, "size probe", folder, f)
+            if size:
+                entry["w"], entry["h"] = size
         out.append(entry)
 
     folder_dir = INDEX_ROOT / folder

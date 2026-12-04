@@ -1,8 +1,11 @@
 # Gallery Page: Plan
 
-> Status: **draft spec, not built.** The open decisions in §9 need Jeffrey's
-> call before any code. Not yet on `FEATURE_MAP.md`; where it slots in is
-> decision D1.
+> Status: **v1 built.** The page is `gallery.html`, the entry is `js/gallery.js`,
+> the view is `js/ui/gallery.js`, and the styles are in the `Gallery` block of
+> `css/style.css`. The index generator (`scripts/refresh_r2_index.py`) now
+> records `w`/`h`. The spec was reviewed by three subagents (design, structure,
+> product/perf) before building. §"Review changes" lists what they changed.
+> Decisions D1–D7 were made at build time (below).
 
 ## The goal (in Jeffrey's words)
 
@@ -12,243 +15,158 @@
 The globe is the main experience: you explore it, find things, and lean in.
 The gallery is the opposite mode. It is a plain, quiet page that shows every
 photo at once, in order, by scrolling. It's for the visitor who wants to *see
-the work* rather than *explore a place*. It's also the page you'd send someone
-who just wants to see the portraits.
+the work* rather than *explore a place*.
 
 ## Why this doesn't violate "explore, don't scroll"
 
-The rule is that **the sphere is the UX**. The gallery is a secondary page you
-reach on purpose. It does not replace the globe. Three things keep it from
-diluting the globe:
+1. **The globe stays the landing page.** The gallery is a quiet mono `gallery`
+   link under `about` in the globe's top bar.
+2. **The globe stays free of gallery code.** It's a separate HTML page with no
+   Three.js. The only shared files touched are `ui/lightbox.js` (focus return
+   on close, which helps the globe too), `content/r2loader.js` (passes `w`/`h`
+   through, which the globe ignores), and one link in `index.html`.
+   Dragging can't get worse.
+3. **It fills gaps we already owe.** The cross-cutting requirements ask for a
+   keyboard path and all content reachable at 375px. Phase 4 asks for a
+   low-power fallback. This page meets all three.
 
-1. **The globe stays the landing page.** `index.html` is unchanged as the entry
-   point. The gallery is linked from the top bar, quietly, next to `about`.
-2. **The globe stays free of gallery code.** The gallery is a separate HTML page
-   with its own entry script and no Three.js. Nothing in `core/`,
-   `interaction/` or `tiles/` changes. "Keep navigation sacred" holds by
-   construction.
-3. **The gallery fills gaps we already owe.** `FEATURE_MAP.md`'s cross-cutting
-   requirements ask for a *keyboard navigation path* and say *all content
-   reachable on a 375px viewport*. Phase 4 asks for *low-power fallbacks*. One
-   static scrolling page meets all three. It also gives the `WebGL context lost`
-   row in `CLEAN_CODE.md` a better fallback than a static image: link here.
+## What v1 does
 
-## Scope
-
-**In (v1):**
-- A new page, `gallery.html`, that lists every photo from every region.
-- Sections by region, in `REGIONS` order, each headed by label + `body`.
-- A sticky region filter/jump row (mono, sentence case; lime = active).
-- A justified-row photo grid: rows of mixed widths with no cropping.
-- Click a photo to open the existing lightbox (`ui/lightbox.js`), reused as-is.
-- Blur-up loading from the `preview` data URI already in every index entry.
-- Deep link to a region: `gallery.html#climbing`.
-- Links both ways: globe top bar → `gallery`; gallery header → `← globe`.
-
-**Out (v1). Parked, not rejected:**
-- Prev/next arrows and swipe inside the lightbox (good v1.1; see D5).
-- Non-image types (PDF, Substack) in the gallery (they come with Phase 3; see D3).
-- Search, sort controls, infinite scroll, per-photo pages, EXIF display.
-- Sharing per-photo deep links (`?tile=`). That's already Phase 6.
+- One page, one section per region in `REGIONS` order (label, colored dot,
+  `body` blurb). Regions with 0 photos are hidden (Professional today).
+- A sticky region jump strip that reuses the globe's `.region-jump` style.
+  `gallery.html#climbing` deep-links to a section.
+- Justified rows with no cropping. Click or Enter opens the shared lightbox.
+  Esc closes it and returns focus to the photo.
+- Blur-up from the index's `preview` data URI, then a 350ms fade to the photo.
+  The swap is instant with reduced motion.
+- Photos only (D3). No captions in the grid. Title and caption show in the
+  lightbox, as on the globe.
 
 ## Content: zero new authoring
 
-The gallery must not create a second place to publish. It reads the **same
-data** as the globe:
+The gallery reads only shared data: `REGIONS` and `loadFolderTiles()`, the
+same calls the globe makes. Uploading a photo to R2 shows it in both places
+after the next index refresh. Pinned `TILES` (empty today, and positional by
+nature) are not shown in v1.
 
-- `REGIONS` from `js/content/manifest.js` → section order, labels, blurbs.
-- `loadFolderTiles()` from `js/content/r2loader.js` → photo entries (`src`,
-  `title`, `caption`, `preview`, `region`), exactly as the globe gets them.
-- `TILES` (pinned tiles), merged in by `region`, same as `loadTiles.js` does.
-
-Uploading a photo to R2 makes it appear on the globe *and* in the gallery after
-the next index refresh. Nothing else changes.
-
-**One proposed data addition (D2):** `scripts/refresh_r2_index.py` already
-downloads every image once to build its preview. At that point it can also
-record the pixel size: `"w": 4032, "h": 3024`. This is versioned and preserved
-the same way as `preview_v`. The gallery needs aspect ratios *before* images
-load. Without them, the justified layout can't reserve space, and the page
-jumps as photos arrive. `r2loader.js` passes `w`/`h` through when present.
+The index gained `w`/`h`, the **displayed** pixel size. The refresh script swaps
+them for EXIF orientations 5–8, because phone portraits are stored sideways. It
+reads only the header, with no full decode. Existing entries are backfilled on
+the next run without rebuilding their previews. The image is downloaded once,
+only if a field is missing.
 
 ## Layout
 
-**Justified rows, pure CSS.** Each photo is a flex item whose grow factor is
-its aspect ratio:
+Each photo is a flex item with grow and basis proportional to its aspect ratio
+(`--ar = w / h`). The leftover width on a line is shared so that every photo on
+that line ends up the same height. There is no layout JS:
 
 ```css
-.gallery-row   { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.gallery-photo { flex: var(--ar) 1 calc(var(--ar) * var(--row-h));
-                 aspect-ratio: var(--ar); }
+.gallery-grid  { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.gallery-grid::after { content: ''; flex: 999999 1 0; }  /* soaks up last-line slack */
+.gallery-photo { flex: var(--ar) 1 calc(var(--ar) * var(--row-h)); aspect-ratio: var(--ar); }
 ```
 
-`--ar` is set inline per photo from `w / h`. Rows fill the width, heights stay
-roughly even (`--row-h` ≈ 260px desktop, 160px at ≤600px), and nothing is
-cropped. Photographers care about crops, and the globe already forces 4:3. No
-layout JS and no resize listener. When `w`/`h` are missing (older index or
-failed probe), fall back to `--ar: 4/3` with `object-fit: cover`. The photo
-still shows, just cropped.
+`--row-h` is 260px on desktop and 120px at ≤600px, which puts two photos per
+row on a phone. If an entry has no `w`/`h`, the cell starts at 4:3 and takes
+the real shape when the photo loads.
 
-Alternatives considered:
-- **Uniform square grid**: simplest, but crops every portrait/landscape. Wrong
-  for a photography portfolio.
-- **CSS-column masonry**: no aspect data needed, but reading order runs *down*
-  columns, so sequences (a trip, a shoot) scramble. Native CSS masonry isn't
-  shippable across browsers yet (see `ENVIRONMENT.md` targets).
+## Loading
 
-**Page structure:**
-
-```
-header   Jeffrey Morales            ← globe   about
-nav      all · climbing · landscape · music · portrait      (sticky)
-section  Climbing
-         Adventures on rock — routes, trips, and the stories behind them.
-         [ photo ][   photo   ][ photo ]
-         [    photo    ][ photo ][ photo ]
-section  Landscape
-         …
-```
-
-No captions in the grid. The photos carry the page, and many entries have only
-a filename-derived title. Title + caption appear in the lightbox, as on the
-globe. That also follows the "content reveals progressively" principle.
-
-## Design
-
-All from `DESIGN.md`. No new tokens expected.
-
-- **Room:** the warm near-white studio background, flat here (no globe bloom
-  to sit behind). Dark ink (`#13140e` via token) type. Never `#fff` or `#000`.
-- **Type:** section headings in Inter 400, `-0.03em`. Region blurbs in Inter
-  body. Filter row, header links and counts in JetBrains Mono, sentence case.
-- **Photos:** square corners, no border, no shadow. The feathered-edge exception
-  (§4.2) is for objects *on the globe* only, so it doesn't apply here.
-- **Region color:** a small dot or hairline next to each section heading, only.
-  Lime marks the active filter chip, nothing else.
-- **Motion:** a 350ms opacity fade from blur-up to photo, matching the globe
-  tile's swap. `prefers-reduced-motion` → instant swap, `scroll-behavior: auto`
-  for jump links.
-- **Z-index:** sticky filter row at HUD (15), lightbox stays Modal (40).
-
-## Loading & performance
-
-This is the riskiest part of the spec.
-
-- **The full-size originals are the only images.** R2 holds only phone and camera
-  originals, often several MB each. A scrolling grid of ~44 originals is
-  heavy, and it will get worse as content grows. Today's mitigations:
-  - Only load what's near the viewport (`IntersectionObserver`, ~1 screen
-    `rootMargin`).
-  - Load through `core/imageLoader.js`, not raw `<img loading="lazy">`, so the
-    gallery gets the same 4-wide concurrency pool + retry/backoff that protects
-    the rate-limited `pub-*.r2.dev` endpoint. A fast scroll would otherwise
-    burst and get throttled, the exact failure that module was built for.
-  - Paint the `preview` data URI as the placeholder immediately (it's already
-    in the index, costing zero requests).
-- **The real fix is thumbnails (D4).** The refresh script could also write a
-  ~1200px-long-edge JPEG to `R2/<Folder>/_thumbs/` and record `thumb` in the
-  index. The grid would use thumbs and the lightbox would use originals. This
-  is the Phase 5 "responsive thumbnails" item pulled forward. The globe would
-  benefit too, since its 512px tile textures currently decode full originals.
+The page uses native `<img loading="lazy" decoding="async">` with
+`width`/`height` attributes. A failed photo gets 2 spaced retries (1.2s, then
+2.4s) to ride out `r2.dev` throttling. Then it shows the "unavailable" state.
+The globe's `core/imageLoader.js` pool was considered and rejected (see review
+changes).
 
 ## Module placement
 
-Respects `ARCHITECTURE.md §5`. No new dependency directions:
-
 ```
-gallery.html
-js/gallery.js         → thin entry (like main.js): load → render → wire. ≤ 50 lines
-js/ui/gallery.js      → builds sections, rows, filter row; IntersectionObserver
-  ├─ content/manifest.js, content/r2loader.js   (data)
-  ├─ core/imageLoader.js                        (foundational leaf)
-  └─ ui/lightbox.js                             (reused unchanged)
-css/style.css         → a `/* Gallery */` block, tokens only
+gallery.html   → own entry; same #lightbox markup as index.html (lightbox.js binds ids at import)
+js/gallery.js  → wiring only: REGIONS → loadFolderTiles → renderGallery
+js/ui/gallery.js → DOM build + per-photo load/retry/failure; imports ui/lightbox.js
 ```
 
-`ui/gallery.js` importing `content/` directly adds a new edge
-(`ui → content`). Today `ui` reaches content only through `tiles/`.
-`content/` depends on nothing, so no cycle is possible, but the map in §5 must
-gain this line in the same commit. The alternative, routing through
-`tiles/loadTiles.js`, would pull Three.js into a page that has no WebGL. That's
-worse.
-
-**The registry rule:** v1 renders only what `loadFolderTiles` returns, which
-is all `type: 'image'`. There must be no `if (type === 'image')` in
-`ui/gallery.js`. When Phase 3 adds PDF/Substack, D3 decides how they appear.
-
-`lightbox.js` binds to DOM ids at import, so `gallery.html` includes the same
-`#lightbox` markup. That's acceptable duplication of five lines of HTML, not
-logic.
+`ui → content` was already an existing edge (`ui/about.js`, `ui/coords.js`).
+`ARCHITECTURE.md §5` now documents it, along with the second entry point.
+`content/` imports nothing, so no cycle is possible. `ui/gallery.js` has no
+per-type branching.
 
 ## Degradation contract
 
-These rows get added to `CLEAN_CODE.md` when this is built:
-
-| Failure | What the user sees | Console |
-| --- | --- | --- |
-| Photo still loading | Blur-up `preview` at full cell size (quiet sand swatch if none) | — |
-| Photo load error (retries exhausted) | Cell keeps its size, flat gray, "image unavailable" in mono; still not clickable | `[gallery warn] photo failed: <src>` |
-| Entry missing `w`/`h` | 4:3 cell, photo `object-fit: cover` | — (expected for older indexes) |
-| Region index 404 / bad JSON | That section omitted; others render | existing `[r2loader]` warning |
-| Region has 0 photos (Professional today) | Section and its filter chip hidden | — |
-| Every region fails | "Photos couldn't load. Try the globe →" message | `[gallery error] no photos loaded` |
-| Unknown `#hash` | Page opens at top, "all" active | — |
+The rows are in `CLEAN_CODE.md`, under "Gallery …". The closed lightbox is
+`visibility: hidden` after its fade, so its × button leaves the tab order. The cases are: loading,
+failed after retries, no `w`/`h`, empty region, no photos at all, and unknown
+hash.
 
 ## Verification
 
-- `verify/checks/`: a gallery check that `ui/gallery.js` doesn't import from
-  `core/sceneSetup`, `tiles/` or `three`, and `js/gallery.js` ≤ 50 lines.
-- `verify/browser/smoke.mjs`: load `gallery.html` headless with R2 stubbed.
-  Assert one section per non-empty region and photo count = index entries.
-  Assert clicking a photo opens `#lightbox`. Assert no page errors at 375px
-  and 1280px widths.
-- Manual: Lighthouse on `gallery.html` (LCP and CLS ≈ 0 are the point of
-  `w`/`h`), plus keyboard-only: tab to a photo, Enter opens, Esc closes and
-  focus returns to the photo.
+`verify/browser/smoke.mjs` drives `gallery.html`. It checks for one section and
+one link per non-empty region, and that the photo count equals the number of
+index entries (both derived from `r2-indexes/`). It also checks that the page
+scrolls and that no photo is taller than 1.6× the row height (the last-row
+spacer). Enter opens the lightbox, and Esc closes it with focus returned. At
+375px there must be no horizontal overflow. The screenshots are
+`/tmp/shot-gallery.png` and `/tmp/shot-gallery-mobile.png`.
 
-## Accessibility
+## Decisions (made at build time)
 
-- Each photo is a `<button>` wrapping an `<img alt="{title}">`. That makes it
-  focusable and Enter/Space opens it.
-- Filter row is a `<nav>` of anchor links to section ids. They work with JS off
-  for jumping, though photos still need JS to load.
-- The lightbox returns focus to the opening photo on close. This is a small
-  addition to `lightbox.js`, and the globe benefits too.
+- **D1: Roadmap slot.** This is a Phase 4 item, built now as a side task. It
+  touches no Phase 2 files.
+- **D2: `w`/`h` in the index.** Yes, with EXIF orientation handled.
+- **D3: Photos only.** Future PDFs and essays won't appear here. If they need a
+  list view, that's a separate "writing" page.
+- **D4: Thumbnails.** Later. The Action's R2 token scope for writes is unknown
+  and can't be seen from the repo. Doing this needs: a write-scoped token, a
+  `_thumbs/` prefix (already skipped by the `Delimiter="/"` listing), `thumb`
+  preserved across refreshes, a `ContentType` on upload, and pruning thumbs of
+  deleted originals. Until then, the cheapest big win is the custom domain
+  already documented in `CONTENT_GUIDE.md`, which removes the `r2.dev` rate
+  limit.
+- **D5: Lightbox prev/next.** Deferred to v1.1 (unchecked on `FEATURE_MAP.md`).
+- **D6: Order.** Index order (filename) for now. When it's wanted: the script
+  stores a `taken` field (EXIF DateTimeOriginal, falling back to filename), and
+  **only the gallery sorts by it**. Re-sorting `index.json` itself would
+  rearrange the globe, because `scatter.js` places photos in index order.
+- **D7: One page with sections.** Yes, with hash links.
 
-## 9. Open decisions (for Jeffrey)
+## Review changes (what the subagent review caught)
 
-- **D1: Roadmap slot.** This isn't on the feature map. Options: (a) slot it now
-  as a side task before Phase 2 finishes (it touches none of Phase 2's files);
-  (b) make it a Phase 4 item (it covers that phase's mobile / low-power /
-  accessibility exit criteria); (c) park it in Phase 6. *Recommend (a) or
-  (b).* It's small and independent, and it raises the floor on mobile now.
-- **D2: Add `w`/`h` to the index via the refresh script?** *Recommend yes.*
-  Without it the layout either jumps or crops.
-- **D3: Non-photo content later.** When PDFs and essays exist, do they appear
-  in the gallery (as cover cards, via a DOM `renderCard` on each registry
-  handler)? Or is the gallery photos-only, with essays getting their own
-  "writing" list? *Recommend photos-only.* A gallery is for looking. This changes
-  how "gallery" should be named in the UI.
-- **D4: Generate thumbnails now or later?** *Recommend now, if R2 write access
-  from the Action is fine.* Otherwise ship v1 with lazy originals and revisit.
-- **D5: Lightbox prev/next in v1?** Arrow keys + swipe through the current
-  region (or the whole gallery) is what "traditional gallery" usually implies.
-  *Recommend v1.1*, right after, to keep v1 small.
-- **D6: Order within a region.** Today it's index order (filename, roughly).
-  Options: filename / upload date / EXIF date-taken (the script can read it) /
-  a hand-set `order` field. *Recommend EXIF date-taken, newest first.* It's
-  automatic, so authoring stays data-entry.
-- **D7: One page with sections, or one page per region?** *Recommend one page
-  with sections + hash links.* It's simplest, and with ~44 photos it's not long.
+1. **The page couldn't scroll.** The globe locks `body` to one viewport
+   (`overflow:hidden`, `100dvh`) and paints its bloom there.
+   `body.gallery` / `html.gallery-page` undo that and use the flat
+   `--room-light`.
+2. **The last row stretched.** A lone final photo grew to full width. Fixed
+   with the `::after` spacer and `align-items: flex-start`.
+3. **EXIF orientation.** Pillow's `.size` is the stored size, not the displayed
+   one, so the swap above is needed. The existing *preview* generator has the
+   same issue: blur-ups of rotated photos are cropped sideways. That's
+   pre-existing and not fixed here. Fixing it means applying the orientation in
+   `make_preview` and bumping `PREVIEW_VERSION`.
+4. **Backfill.** Tying `w`/`h` to the preview check would never fill existing
+   entries, because all are at `preview_v` 2. The size now has its own "missing?"
+   check.
+5. **Loader.** `core/imageLoader.js` has no cancel, so a fast scroll would queue
+   every multi-MB original you passed. It also returns a CORS-mode image that
+   can double-download when copied into a plain `<img>`. Native lazy loading
+   plus a small retry is simpler.
+6. **Design tokens.** Text uses `--ink`/`--ink-dim` (not `#13140e`), hairlines
+   use `--room-line`, and focus rings use `--ink`, because lime is invisible on
+   the room. The active-chip lime question went away: hash links have no
+   active state.
+7. **The spec was wrong about the code.** `ui → content` already existed, and
+   `loadTiles.js` concatenates pinned tiles rather than merging them by
+   region.
 
-## Self-critique: the three weakest points
+## Known gaps / next
 
-1. **Image weight.** Without D4, this page downloads every original as you
-   scroll. Lazy loading only spreads the cost out. This is the main risk to
-   "feels good", and the strongest argument for doing thumbnails now.
-2. **Two surfaces to keep in sync.** Every future content type now has two
-   presentations to consider. Mitigation: the gallery reads only shared data,
-   and D3 limits it to photos on purpose.
-3. **It could become the default.** If the gallery is too easy to reach,
-   visitors may skip the globe. Mitigation: it's a quiet mono link in the top
-   bar, not an entry choice on the intro screen. Revisit with analytics (Phase 6).
+- **Image weight (biggest).** Every photo is a full original. See D4, and
+  switch `R2_BASE` to a custom domain.
+- **Region color drift (pre-existing).** `--region-*` and the manifest colors
+  (`#e26b34`, …) are more saturated than the muted hues in `CLAUDE.md`'s region
+  table (`#c48468`, …). The gallery uses `--region-*` like the globe's jump
+  bar, so it matches the globe. The docs and tokens need reconciling
+  separately.
+- **Background scroll.** The page behind an open lightbox still scrolls on
+  wheel. That's minor, and could be handled in v1.1 alongside prev/next.

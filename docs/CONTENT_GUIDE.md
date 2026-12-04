@@ -106,7 +106,7 @@ Two mitigations are in place / available:
 
 **Required:** `file` — must match the exact filename in R2 (case-sensitive).
 **Optional:** `title`, `caption`, `body`, `icon`
-**Auto-generated:** `preview`
+**Auto-generated:** `preview`, `preview_v`, `w`, `h`
 
 The Action writes `{ "file": "..." }` for every photo automatically. A photo
 **shows on the globe and opens full-screen even with no title or caption.** If
@@ -131,6 +131,14 @@ normally, it just skips the blur-up. The companion `preview_v` field is a
 format-version stamp (also auto-generated): when the preview spec changes,
 the script bumps `PREVIEW_VERSION` and stale previews regenerate on the next
 run instead of being preserved.
+
+`w` / `h` are the photo's displayed pixel size (EXIF rotation applied, so a
+sideways-stored phone portrait records as tall), also auto-generated and
+preserved. The gallery page (`gallery.html`) uses them to reserve each photo's
+shape before it loads, so the page doesn't jump. Entries written before this
+field existed are backfilled on the next refresh without regenerating their
+previews; until then the gallery shows them at 4:3 and corrects the shape
+once the photo loads.
 
 ## To add a new region
 

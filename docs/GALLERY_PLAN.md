@@ -1,6 +1,6 @@
 # Gallery Page
 
-> Status: **built**. The page is `gallery.html`, the entry is `js/gallery.js`,
+> Status: **built**. The page is `gallery/index.html` (URL `/gallery/`), the entry is `js/gallery.js`,
 > the view is `js/ui/gallery.js`, and the styles are in the `Gallery` block of
 > `css/style.css`. The index generator (`scripts/refresh_r2_index.py`) records
 > `w`/`h`.
@@ -17,9 +17,11 @@
 
 - One centered column of photos. Each photo is as large as fits, up to `90vh`,
   so you see one at a time as you scroll. Photos are never cropped.
-- Regions appear in `REGIONS` order. Each starts with a small centered mono
-  label (e.g. `Climbing`) with extra space above it. That label is the only
-  section distinction. Regions with 0 photos are omitted.
+- Landscape comes first, then the other regions in `REGIONS` order
+  (`LEAD_REGION` in `js/ui/gallery.js`; the globe's order is unaffected).
+  Each starts with a small centered mono label (e.g. `Landscape`) with extra
+  space above it (except the first, which sits just under `← globe`). That
+  label is the only section distinction. Regions with 0 photos are omitted.
 - The only other thing on the page is a mono `← globe` link. There are no
   captions, blurbs, nav strip or lightbox, and the photos aren't clickable.
 - The globe's top bar has a quiet `gallery` link under `about`.
@@ -56,7 +58,7 @@ then replaced by "image unavailable".
 ## Module placement
 
 ```
-gallery.html     → own entry; no Three.js
+gallery/index.html → own entry; no Three.js
 js/gallery.js    → wiring only: REGIONS → loadFolderTiles → renderGallery
 js/ui/gallery.js → builds the sections + photos; load retry / failure
 ```
@@ -71,7 +73,7 @@ The rows are in `CLEAN_CODE.md`, under "Gallery …".
 
 ## Verification
 
-`verify/browser/smoke.mjs` loads `gallery.html` and checks that:
+`verify/browser/smoke.mjs` loads `/gallery/` and checks that:
 - there is one labelled section per non-empty region;
 - the photo count equals the number of index entries (both counts derived
   from `r2-indexes/`);

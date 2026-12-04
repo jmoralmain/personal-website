@@ -246,7 +246,7 @@ ui/coords.js            → location label (names the region in view)
 ui/about.js             → about overlay (reads content/about.js)
 ui/gallery.js           → gallery page view: one photo per screen, label per region
 main.js                 → thin wiring: load manifest → build → start loop
-gallery.js              → second entry (gallery.html): load index → render; no Three.js
+gallery.js              → second entry (gallery/index.html): load index → render; no Three.js
 ```
 
 **Dependency direction:** `content`, `core/coords`, and `core/theme` depend on

@@ -1,5 +1,6 @@
 // Gallery view — every photo, one at a time in a single column, grouped by
-// region in REGIONS order with a small label between regions (gallery.html).
+// region with a small label between regions (gallery/index.html). Regions run
+// in REGIONS order, except LEAD_REGION comes first.
 // Reads the same entries the globe does, so a photo uploaded to R2 shows up
 // here with no extra authoring. Photos only — no per-type branching here.
 
@@ -12,10 +13,18 @@ const statusEl = document.getElementById('gallery-status');
 const RETRY_LIMIT   = 2;
 const RETRY_BASE_MS = 1200;   // 1.2s, then 2.4s
 
+// The gallery opens on this region; the globe's own order is untouched.
+const LEAD_REGION = 'landscape';
+
 export function renderGallery(regions, photos) {
   let shown = 0;
 
-  regions.forEach(region => {
+  const ordered = [
+    ...regions.filter(r => r.id === LEAD_REGION),
+    ...regions.filter(r => r.id !== LEAD_REGION),
+  ];
+
+  ordered.forEach(region => {
     const regionPhotos = photos.filter(p => p.region === region.id);
     if (regionPhotos.length === 0) return;   // empty region: no section
     shown += regionPhotos.length;

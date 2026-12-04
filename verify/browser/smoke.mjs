@@ -1,7 +1,7 @@
 // Headless browser smoke test — drives the real site in Chrome and checks the
 // things that only show up at runtime: the scene builds, no page errors, the
 // ocean theme is applied, and the photo lightbox opens/closes and shows a photo
-// even with no caption. Also drives the gallery page (gallery.html).
+// even with no caption. Also drives the gallery page (gallery/index.html).
 //
 // This exists because the unit/structural checks in verify/checks/ can't prove
 // the page actually renders. See docs/TESTING.md for setup and how to run it.
@@ -132,7 +132,7 @@ record('Photo shows with no title/caption', await page.evaluate(() => {
   return img.complete && img.naturalWidth > 0;
 }));
 
-// ── Gallery page (gallery.html) — same data, plain scrolling page, no WebGL.
+// ── Gallery page (gallery/index.html) — same data, plain scrolling page, no WebGL.
 // Expected counts come from the repo's own index files, so adding photos
 // never breaks this check.
 const indexCounts = Object.fromEntries(fs.readdirSync('r2-indexes').map(folder =>
@@ -140,11 +140,12 @@ const indexCounts = Object.fromEntries(fs.readdirSync('r2-indexes').map(folder =
 const expectedPhotos   = Object.values(indexCounts).reduce((a, b) => a + b, 0);
 const expectedSections = Object.values(indexCounts).filter(n => n > 0).length;
 
-await page.goto(`${BASE_URL}/gallery.html`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE_URL}/gallery/`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);
 const gal = await page.evaluate(() => ({
   sections: document.querySelectorAll('.gallery-section').length,
   photos:   document.querySelectorAll('.gallery-photo').length,
+  first:    document.querySelector('.gallery-label')?.textContent,
   scrolls:  document.documentElement.scrollHeight > innerHeight
             && getComputedStyle(document.body).overflowY !== 'hidden',
 }));
@@ -153,6 +154,7 @@ record('Gallery: one labelled section per non-empty region', gal.sections === ex
 record('Gallery: every indexed photo shown', gal.photos === expectedPhotos,
   `found ${gal.photos}, expected ${expectedPhotos}`);
 record('Gallery: page scrolls', gal.scrolls);
+record('Gallery: Landscape section comes first', gal.first === 'Landscape', `first is ${gal.first}`);
 await page.screenshot({ path: '/tmp/shot-gallery.png' });
 
 await page.setViewportSize({ width: 375, height: 812 });

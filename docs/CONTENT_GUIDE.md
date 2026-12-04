@@ -161,6 +161,16 @@ previews; until then those photos simply take their space as they load.
 
 ## To add a new photo
 
+**Privacy first:** photos are served exactly as uploaded, and phone photos
+carry GPS coordinates in their metadata. Strip it before uploading (keeping
+the orientation tag so photos stay upright):
+
+```bash
+exiftool -all= -tagsfromfile @ -Orientation -overwrite_original *.JPG
+```
+
+`exiftool -gps:all <file>` printing nothing confirms it's gone.
+
 1. Upload the photo to the correct folder in R2 (e.g. `Climbing/`)
 2. That's it. The Action regenerates the index and the photo appears on the
    globe. Trigger "Run workflow" in the Actions tab if you don't want to wait

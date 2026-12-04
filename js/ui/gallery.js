@@ -32,6 +32,11 @@ export function renderGallery(regions, photos) {
     return;
   }
   statusEl.remove();
+
+  // The first photo is the page's largest paint: fetch it now, at high priority.
+  const first = mainEl.querySelector('.gallery-photo');
+  first.loading = 'eager';
+  first.fetchPriority = 'high';
 }
 
 function photoEl(photo) {

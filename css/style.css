@@ -722,6 +722,20 @@ body.gallery {
 /* With a known size (w/h from the index), take the final width up front —
    width:auto alone would leave an unloaded photo 0px tall. */
 .gallery-photo[width] { width: min(100%, calc(90vh * var(--ar))); }
+/* svh = the viewport with mobile browser toolbars showing, so a photo never
+   overflows the visible screen on iOS. Browsers without svh keep the vh rules. */
+.gallery-photo         { max-height: 90svh; }
+.gallery-photo[width]  { width: min(100%, calc(90svh * var(--ar))); }
+
+/* Visually hidden, still read by screen readers (the gallery's page h1). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .gallery-unavailable { text-align: center; margin-bottom: var(--sp-6); }
 .gallery-status { margin-top: var(--sp-8); text-align: center; }
 

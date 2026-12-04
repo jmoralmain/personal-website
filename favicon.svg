@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- JAM monogram. Colors mirror the dark surface and lime accent tokens in css/style.css; an icon cannot read CSS variables. -->
+  <rect width="48" height="48" rx="9" fill="#13140e"/>
+  <g fill="none" stroke="#ebfc72" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 16v11c0 3.3-2 5-4.3 5s-4.2-1.6-4.2-4"/>
+    <path d="M17.5 32l5.5-16 5.5 16M19.6 26.5h6.8"/>
+    <path d="M31.5 32V16l5.25 9.5L42 16v16"/>
+  </g>
+</svg>

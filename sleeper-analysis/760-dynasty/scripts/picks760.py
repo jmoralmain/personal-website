@@ -14,6 +14,17 @@ J = lambda f: json.load(open(f'{D}/{f}'))
 users = {u['user_id']: u for u in J(f'{L}/users.json')}
 rosters = {r['roster_id']: r for r in J(f'{L}/rosters.json')}
 owner = {rid: users.get(r['owner_id'], {}).get('display_name', '?') for rid, r in rosters.items()}
+# fold in a week Sleeper has scored in matchups but not yet added to the rosters' records
+import os
+LAST = J(f'league_{L}.json')['settings'].get('last_scored_leg', 0)
+WK = int(os.environ.get('FOLD_WEEK', 0))
+if WK and LAST < WK:
+    by = collections.defaultdict(list)
+    for m in J(f'{L}/mu_{WK}.json'): by[m['matchup_id']].append(m)
+    for x, y in by.values():
+        w, l = (x, y) if x['points'] > y['points'] else (y, x)
+        rosters[w['roster_id']]['settings']['wins'] += 1; rosters[l['roster_id']]['settings']['losses'] += 1
+        for t in (x, y): rosters[t['roster_id']]['settings']['fpts'] += t['points']
 rk = json.load(open(RK25))
 curve = rk.get('curve') or {}
 a = curve.get('a', 105.63); b = curve.get('b', -29.94)

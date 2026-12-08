@@ -121,23 +121,23 @@
  },
  {
   "rank": 13,
-  "name": "Trinidad Chambliss",
-  "pos": "QB",
-  "school": "Ole Miss",
-  "value": 2222,
-  "slot": "2.01",
-  "src": "SF Mock #7 2.01",
-  "bb_rank": null
- },
- {
-  "rank": 14,
   "name": "Dante Moore",
   "pos": "QB",
   "school": "Oregon",
+  "value": 2222,
+  "slot": "2.01",
+  "src": "QB tiers 12/3",
+  "bb_rank": 2
+ },
+ {
+  "rank": 14,
+  "name": "Trinidad Chambliss",
+  "pos": "QB",
+  "school": "Ole Miss",
   "value": 2110,
   "slot": "2.02",
-  "src": "SF Mock #7 2.02",
-  "bb_rank": 2
+  "src": "QB tiers 12/3",
+  "bb_rank": null
  },
  {
   "rank": 15,
@@ -231,23 +231,23 @@
  },
  {
   "rank": 24,
-  "name": "Darian Mensah",
-  "pos": "QB",
-  "school": "Miami (FL)",
-  "value": 1407,
-  "slot": "2.12",
-  "src": "SF Mock #7 2.12",
-  "bb_rank": 5
- },
- {
-  "rank": 25,
   "name": "Brendan Sorsby",
   "pos": "QB",
   "school": "Cincinnati",
+  "value": 1407,
+  "slot": "2.12",
+  "src": "QB tiers 12/3",
+  "bb_rank": 36
+ },
+ {
+  "rank": 25,
+  "name": "Darian Mensah",
+  "pos": "QB",
+  "school": "Miami (FL)",
   "value": 1361,
   "slot": "3.01",
-  "src": "QB rankings 11/26 (after Mensah)",
-  "bb_rank": 36
+  "src": "QB tiers 12/3",
+  "bb_rank": 5
  },
  {
   "rank": 26,
@@ -461,23 +461,23 @@
  },
  {
   "rank": 47,
-  "name": "Jayden Maiava",
-  "pos": "QB",
-  "school": "USC",
-  "value": 781,
-  "slot": "4.11",
-  "src": "Big Board v2.0 QB9",
-  "bb_rank": 16
- },
- {
-  "rank": 48,
   "name": "Caden Veltkamp",
   "pos": "QB",
   "school": "Florida Atlantic",
+  "value": 781,
+  "slot": "4.11",
+  "src": "QB tiers 12/3",
+  "bb_rank": null
+ },
+ {
+  "rank": 48,
+  "name": "Jayden Maiava",
+  "pos": "QB",
+  "school": "USC",
   "value": 766,
   "slot": "4.12",
-  "src": "QB rankings 11/26 (after Maiava)",
-  "bb_rank": null
+  "src": "QB tiers 12/3",
+  "bb_rank": 16
  },
  {
   "rank": 49,

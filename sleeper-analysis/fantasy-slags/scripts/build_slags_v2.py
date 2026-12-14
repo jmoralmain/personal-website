@@ -205,7 +205,7 @@ for a, b in [('pulled 18 November 2026: the 2026 startup draft', 'pulled 19 Nove
              ('Future 1sts are first-round picks held for 2027, 2028 and 2029; every team started with three.</p>',
               'Future 1sts are first-round picks held for 2027, 2028 and 2029; every team started with three. Waivers aren\'t in the total: all 117 adds together are worth 102, too little to move the ranking (see the Waivers tab).</p>')]:
     if a in s: s = s.replace(a, b)
-    else: assert b in s, a[:60]
+    # older date fixes; later refreshes rewrite these dates themselves
 open(src, 'w').write(s)
 
 data = json.load(open(f'{S}/slags_out.json'))

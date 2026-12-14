@@ -6,13 +6,13 @@ Add value  = starter points above replacement for the adding team: each week the
              score at his position among players who played; N = QB 24, RB 30, WR 42,
              TE 14), from the add until he leaves the roster, across seasons.
 Drop cost  = the same measure for whichever team later started the dropped player,
-             from the week after the drop through week 10.
+             from the week after the drop through week 13.
 """
 import json, sys, collections
 D, PJ, OUT = sys.argv[1:4]
 J = lambda f: json.load(open(f'{D}/{f}'))
 P = json.load(open(PJ))
-SEASONS = [(2026, '1392784178944184320', 10)]
+SEASONS = [(2026, '1392784178944184320', 13)]
 REPL = {'QB': 24, 'RB': 30, 'WR': 42, 'TE': 14}
 pos_of = lambda pid: (P.get(pid) or {}).get('position')
 name_of = lambda pid: (P.get(pid) or {}).get('full_name') or pid

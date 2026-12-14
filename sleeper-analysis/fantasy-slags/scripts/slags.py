@@ -15,7 +15,7 @@ Units: points above replacement (PAR) everywhere.
 """
 import json, sys, math, collections, statistics as st, datetime
 D, SD, PJ, OUT = sys.argv[1:5]
-L, DRAFT, LAST = '1392784178944184320', '1392784180957417472', 10
+L, DRAFT, LAST = '1392784178944184320', '1392784180957417472', 13
 J = lambda f: json.load(open(f'{D}/{f}'))
 P = json.load(open(PJ))
 lg = J(f'league_{L}.json'); SC = lg['scoring_settings']

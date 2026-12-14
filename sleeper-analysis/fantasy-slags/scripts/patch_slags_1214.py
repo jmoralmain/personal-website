@@ -1,0 +1,111 @@
+"""Fantasy Slags page, 14 December 2026: copy and chart ranges for data through week 13 (21 trades)."""
+import sys, json, math
+S = sys.argv[1]; f = f'{S}/page6/slags.src.html'; s = open(f).read()
+r = lambda v: math.floor(v + 0.5)
+d = json.load(open(f'{S}/slags_out.json')); T = {t['owner']: t for t in d['teams']}
+assert len(d['trades']) == 21 and r(T['radumanea']['total']) == 299 and r(T['drewbagel11']['total']) == -222 and r(T['jpmarlowe']['draft_voe']) == 308
+assert r(T['butingwantsbuckets']['draft_voe']) == -263 and r(T['Nemdawg1']['tr_net']) == 104 and r(T['kyleavery']['tr_net']) == -63
+R = [
+ # overall
+ ('Sleeper · Fantasy Slags · 2026 startup season · through week 10', 'Sleeper · Fantasy Slags · 2026 startup season · through week 13'),
+ ("The league's first season, ten weeks in. Every pick of the startup draft and all 20 trades are measured in points above replacement, with traded future picks at their expected value, then added up into one ranking. Ten weeks is a short sample, so read every grade here as a first look.",
+  "The league's first regular season, thirteen weeks in with one to play. Every pick of the startup draft and all 21 trades are measured in points above replacement, with traded future picks at their expected value, then added up into one ranking. It's still one season, so read every grade here as a first-year verdict."),
+ ('<li><strong>+226 from its decisions,</strong> the most in the league, 2 ahead of jpmarlowe.</li>', '<li><strong>+299 from its decisions,</strong> the most in the league, 28 ahead of jpmarlowe.</li>'),
+ ('<li><strong>A strong draft (+173)</strong> led by Christian McCaffrey in round 3. Its trades add +53: the players it bought have produced 155, and the future picks it paid are worth 102.</li>',
+  '<li><strong>A strong draft (+235)</strong> led by Christian McCaffrey in round 3 (+108) and Jordan Love in round 6 (+78). Its trades add +64: the players it bought have out-produced what it sent by 166, and the future picks it paid are worth 102.</li>'),
+ ('<li><strong>7-3 with the most points in the league,</strong> 1,382.</li>', '<li><strong>10-3 with the most points in the league,</strong> 1,740.</li>'),
+ ('<li><strong>−206 from its decisions,</strong> last in the league.</li>', '<li><strong>−222 from its decisions,</strong> last in the league, just behind kyleavery (−219).</li>'),
+ ('<li><strong>The second-weakest startup draft (−163).</strong> Only 7 of its 22 picks are above replacement.</li>',
+  '<li><strong>The second-weakest startup draft (−183).</strong> Only 8 of its 22 picks are above replacement; Jeremiyah Love at #14 and Rashee Rice in round 5 have produced nothing above it.</li>'),
+ ('<li><strong>Its one trade sent its 2027 first, projected 1.04, to ryandoerr</strong> for Quinshon Judkins (−42). It is 4-6.</li>',
+  '<li><strong>Its one trade sent its 2027 first, projected 1.05, to ryandoerr</strong> for Quinshon Judkins (−40). It is 6-7.</li>'),
+ ("<p>+278 over slot, led by Jaxon Smith-Njigba at #8, Joe Burrow in round 2 and Kirk Cousins in round 21. It's 8-2 after one trade.</p>",
+  "<p>+308 over slot, led by Joe Burrow in round 2, Bucky Irving in round 4, Jaxon Smith-Njigba at #8 and Kirk Cousins in round 21. It's 10-3 after one trade.</p>"),
+ ("<p>11 trades, nearly all selling players for future picks. It now holds 8 of the league's 36 first-round picks for 2027–29. On production alone its trades are −282; the picks it got back are worth 316 at expected value, so they net +33.</p>",
+  "<p>12 trades, nearly all selling players for future picks. It now holds 8 of the league's 36 first-round picks for 2027–29. On production alone its trades are −379; the picks it got back are worth 316 at expected value, so they net −63.</p>"),
+ ("<p>Draft value plus what traded players have produced lines up with this year's wins at a correlation of 0.89, and with points scored at 0.96. The draft alone gets 0.69.</p>",
+  "<p>Draft value plus what traded players have produced lines up with this year's wins at a correlation of 0.92, and with points scored at 0.96. The draft alone gets 0.70.</p>"),
+ ('Roughly 90 points of decision value has been worth one win in ten weeks.', 'Roughly 90 points of decision value has been worth one win over 13 weeks.'),
+ ('Decision value vs. wins, weeks 1–10', 'Decision value vs. wins, weeks 1–13'),
+ ('Waivers aren\'t in the total: all 117 adds together are worth 102, too little', 'Waivers aren\'t in the total: all 142 adds together are worth 195, too little'),
+ ("Future picks come from Sleeper's traded-picks list for the league on 19 November 2026.", "Future picks come from Sleeper's traded-picks list for the league on 14 December 2026."),
+ ('pulled 19 November 2026: the 2026 startup draft', 'pulled 14 December 2026: the 2026 startup draft'),
+ ("every player's weekly stats for weeks 1–10,", "every player's weekly stats for weeks 1–13,"),
+ # draft
+ ('Sleeper · Fantasy Slags · 2026 startup draft · through week 10', 'Sleeper · Fantasy Slags · 2026 startup draft · through week 13'),
+ ('graded on what each player has produced in ten weeks against', 'graded on what each player has produced in thirteen weeks against'),
+ ('<li><strong>+278 over its draft slots,</strong> the most in the league, and +299 from its first five rounds alone.</li>', '<li><strong>+308 over its draft slots,</strong> the most in the league, and +362 from its first five rounds alone.</li>'),
+ ('<li><strong>Jaxon Smith-Njigba at #8 (+87)</strong> is the best pick of the draft. Joe Burrow at #17 added +73.</li>',
+  '<li><strong>Joe Burrow at #17 (+98) and Bucky Irving at #44 (+83)</strong> lead its picks. Jaxon Smith-Njigba at #8 added +74.</li>'),
+ ('<li><strong>Kirk Cousins in round 21 (+83)</strong> is the best late pick of all 264.</li>',
+  '<li><strong>Kirk Cousins in round 21 (+110)</strong> is the second-best pick of all 264, behind only Chuba Hubbard in round 10 (+138).</li>'),
+ ('<li><strong>−186 against its slots,</strong> last in the league', '<li><strong>−263 against its slots,</strong> last in the league'),
+ ('Emeka Egbuka and TreVeyon Henderson, have produced nothing above replacement.</li>', 'Emeka Egbuka and TreVeyon Henderson, have still produced nothing above replacement.</li>'),
+ ('A pick is worth its <strong>points above replacement</strong> through week 10.', 'A pick is worth its <strong>points above replacement</strong> through week 13.'),
+ ('The curve expects about 112 at #1, 65 at #10, 51 at #20 and 19 at the end of round 8, reaching zero around pick 240,', 'The curve expects about 140 at #1, 82 at #10, 64 at #20 and 24 at the end of round 8, reaching zero around pick 253,'),
+ ("<p>Many of the worst early picks are injured players rather than busts. Lamar Jackson, Jalen Hurts, Jaxson Dart, De'Von Achane and Jeremiyah Love are all on IR, and their grades will move once they're back.</p>",
+  "<p>The five worst picks all came in the first two rounds: Lamar Jackson at #5 (−99), De'Von Achane at #13, Jeremiyah Love at #14 and Drake Maye at #1 (about −74 each), and Jaxson Dart at #24 (−59).</p>"),
+ # trades
+ ('Sleeper · Fantasy Slags · every trade through week 10', 'Sleeper · Fantasy Slags · every trade through week 13'),
+ ('<p class="lede prose">All 20 trades so far,', '<p class="lede prose">All 21 trades so far,'),
+ ('<span class="eyebrow">Best traders so far</span>\n          <div class="name">Nemdawg1 · butingwantsbuckets</div>', '<span class="eyebrow">Best trader so far</span>\n          <div class="name">Nemdawg1</div>'),
+ ('<li><strong>+79 each,</strong> the top two totals, from opposite directions.</li>', '<li><strong>+104 from 4 trades,</strong> the top total, 40 ahead of radumanea and 47 ahead of butingwantsbuckets.</li>'),
+ ('<li><strong>Nemdawg1 bought players and won on both:</strong> Dak Prescott for a 2027 first and second (+28, #5), and Chris Olave to jpmarlowe for Tre Tucker, Brian Thomas Jr., a 2027 first and a 2028 second (+54, #18).</li>',
+  '<li><strong>Dak Prescott for a 2027 first and second (+74, #5):</strong> Prescott has produced 152 for it; the first now projects 1.03.</li>'),
+ ("<li><strong>butingwantsbuckets sold:</strong> its best deal got kyleavery's 2027 first, 2028 second and 2028 third for RJ Harvey and TreVeyon Henderson (+75, #17).</li>",
+  "<li><strong>Chris Olave to jpmarlowe</strong> for Tre Tucker, Brian Thomas Jr., a 2027 first and a 2028 second (+37, #18).</li>"),
+ ('<li><strong>−93 net from 2 trades,</strong> the lowest total. Both bought players with picks.</li>', '<li><strong>−63 net from 3 trades,</strong> the lowest total, with ryandoerr and mynameisuser within two points.</li>'),
+ ('<li><strong>Its 2027 first, projected 1.06, plus a 2028 second and third</strong> went to butingwantsbuckets for RJ Harvey and TreVeyon Henderson (−75, #17).</li>',
+  '<li><strong>Its 2027 first, projected 1.06, plus a 2028 second and third</strong> went to butingwantsbuckets for RJ Harvey and TreVeyon Henderson (−66, #17).</li>'),
+ ('<li><strong>A 2029 second</strong> went to ryandoerr for Joe Fagnano and Gardner Minshew II (−19, #20). None of the four players has produced above replacement in its lineup.</li>',
+  '<li><strong>A 2029 second</strong> went to ryandoerr for Joe Fagnano and Gardner Minshew II (−19, #20). Its one gain: Joe Milton for $40 of FAAB in week 11 (+22, #21).</li>'),
+ ("raduminea's pick", "radumanea's pick"),
+ ("radumanea's pick became Bryce Young (+72); the other became Ty Simpson, who hasn't played.</p>", "radumanea's pick became Bryce Young (+82); the other became Ty Simpson, who hasn't produced.</p>"),
+ ("<p>Counting their picks, both come out ahead: +33 and +79. On production alone their trades are −282 and −142. Between them they hold 14 of the league's 36 future first-round picks.</p>",
+  "<p>Counting their picks they come out at −63 and +57. On production alone their trades are −379 and −163. Between them they hold 14 of the league's 36 future first-round picks.</p>"),
+ ("<p>11 of the league's 20 trades, buying future picks in 9 of them.", "<p>12 of the league's 21 trades, buying future picks in 9 of them."),
+ ('One trade moved $1 of FAAB, which isn\'t valued.', 'Two trades moved FAAB ($1 and $40), which isn\'t valued.'),
+ # waivers
+ ('Sleeper · Fantasy Slags · every add and drop through week 10', 'Sleeper · Fantasy Slags · every add and drop through week 13'),
+ ("163 waiver claims and free-agent moves, judged on what each added player produced in the adding team's starting lineup. So far the wire has barely mattered: all 117 adds together are worth 102 points above replacement, less than one good startup pick.",
+  "196 waiver claims and free-agent moves, judged on what each added player produced in the adding team's starting lineup. The wire has barely mattered: all 142 adds together are worth 195 points above replacement, less than two good startup picks."),
+ ('<div class="name">drewbagel11</div>\n          <ul>\n            <li><strong>+16 net from 13 adds,</strong> the top total, without dropping anyone who helped another team.</li>',
+  '<div class="name">Nemdawg1</div>\n          <ul>\n            <li><strong>+27 net from 19 adds,</strong> the top total.</li>'),
+ ('<li><strong>Small, steady hits:</strong> Kyle McCord, Mack Hollins and Pat Freiermuth each made a start above replacement.</li>',
+  '<li><strong>Two real hits:</strong> T.J. Hockenson (16 above replacement in 6 starts) and Drew Lock (12 in 2), both free.</li>'),
+ ('<li><strong>Only $15 of FAAB spent.</strong> jpmarlowe (+14, Aaron Rodgers) and Nemdawg1 (+14) are right behind.</li>',
+  '<li><strong>$57 of FAAB spent.</strong> jpmarlowe (+25, Aaron Rodgers) and drewbagel11 (+22) are right behind.</li>'),
+ ('<li><strong>−11 net,</strong> the lowest in the league.</li>', '<li><strong>−20 net,</strong> the lowest in the league.</li>'),
+ ('jpmarlowe picked him up for free and got 14 above replacement from two starts.</li>', 'jpmarlowe picked him up for free and got 23 above replacement from three starts.</li>'),
+ ('<li><strong>Its five adds have produced 3,</strong> all from Elic Ayomanor.</li>', '<li><strong>Its eight adds have produced 6,</strong> nearly all from Elic Ayomanor.</li>'),
+ ('<b>$362 spent, nothing back</b><p>No player bought with FAAB has produced a point above replacement in a starting lineup yet. The biggest bid, $75 on Gardner Minshew II, hasn\'t been started.</p>',
+  '<b>$491 spent, 8 points back</b><p>Players bought with FAAB have produced 8 above replacement in starting lineups, all season. The biggest bid, $75 on Gardner Minshew II, produced nothing.</p>'),
+ ('<p>QBs are 25 of the 117 adds but 56 of the 102 points. In superflex, a streaming QB is the one move that has paid.</p>', '<p>QBs are 31 of the 142 adds but 102 of the 195 points. In superflex, a streaming QB is the one move that has paid.</p>'),
+ ('<b>70 of 117 never started</b><p>Only 3 adds have reached 10 above replacement: Aaron Rodgers, Emanuel Wilson and Drew Lock.</p>',
+  '<b>84 of 142 never started</b><p>Only 7 adds have reached 10 above replacement: Aaron Rodgers, Tommy DeVito, Chris Rodriguez Jr., T.J. Hockenson, Emanuel Wilson, Drew Lock and Kedon Slovis.</p>'),
+ ('Every drop that went on to produce for another team. These are the only nine.', 'Every drop that went on to produce for another team. These are the only twelve.'),
+ ('Every completed waiver claim and free-agent add, weeks 1–11 (one week-11 move so far, too new to have produced).', 'Every completed waiver claim and free-agent add through week 13.'),
+ # picks
+ ('<li><strong>17 picks, 8 of them firsts,</strong> worth 592, more than twice the 235 every team started with.</li>', '<li><strong>17 picks, 8 of them firsts,</strong> worth 608, more than twice the 276 every team started with.</li>'),
+ ('<li><strong>Five of the twelve 2027 first-rounders,</strong> projected 1.02, 1.04, 1.05, 1.09 and 1.10.</li>', '<li><strong>Five of the twelve 2027 first-rounders,</strong> projected 1.02, 1.03, 1.05, 1.08 and 1.12.</li>'),
+ ('<li><strong>Worth 105 and 114,</strong> each about 100 below where they started.</li>', '<li><strong>Worth 105 and 111,</strong> each about 100 below where they started.</li>'),
+ ('<li><strong>Both are 6-4 or better,</strong> so they spent picks to win now.</li>', '<li><strong>Both are 8-5 or better,</strong> so they spent picks to win now.</li>'),
+ ('<p>0-10 and still holding its own 2027 first, plus two more (1.06 and 1.08). 19 picks in all, the most in the league.</p>', '<p>0-13 and still holding its own 2027 first, plus two more (1.06 and 1.09). 19 picks in all, the most in the league.</p>'),
+ ('<b>Six teams</b><p>drewbagel11, kyleavery, mynameisuser, lomesinurmouth, radumanea and jpmarlowe have all traded theirs.</p>',
+  '<b>Seven teams</b><p>drewbagel11, kyleavery, mynameisuser, lomesinurmouth, radumanea, jpmarlowe and Nemdawg1 have all traded theirs.</p>'),
+ ("<p>The only team that hasn't moved a future pick: its own nine, worth 261.</p>", "<p>The only team that hasn't moved a future pick: its own nine, worth 249.</p>"),
+ ("Pick ownership from Sleeper's traded-picks list for the league, pulled 19 November 2026.", "Pick ownership from Sleeper's traded-picks list for the league, pulled 14 December 2026."),
+ # charts
+ ('const x = v => m.l + iw * (v + 400) / 800, y = v => m.t + ih * (1 - v / 10);', 'const x = v => m.l + iw * (v + 500) / 1000, y = v => m.t + ih * (1 - v / 13);'),
+ ('[0, 2, 4, 6, 8, 10].forEach(v => { el(\'line\', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v) }, g); txt(svg, m.l - 8, y(v) + 4, v, { \'text-anchor\': \'end\' }); });',
+  '[0, 3, 6, 9, 12].forEach(v => { el(\'line\', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v) }, g); txt(svg, m.l - 8, y(v) + 4, v, { \'text-anchor\': \'end\' }); });'),
+ ("el('line', { x1: x(-400), x2: x(400), y1: y(Math.max(0, f(-400))), y2: y(Math.min(10, f(400))),", "el('line', { x1: x(-500), x2: x(500), y1: y(Math.max(0, f(-500))), y2: y(Math.min(13, f(500))),"),
+ ('const x = v => m.l + iw * (v - 600) / 850, y = v => m.t + ih * (1 - v / 9);', 'const x = v => m.l + iw * (v - 850) / 1000, y = v => m.t + ih * (1 - v / 9);'),
+ ('[700, 900, 1100, 1300].forEach(v =>', '[1000, 1200, 1400, 1600, 1800].forEach(v =>'),
+]
+miss = []
+for a, b in R:
+    if a in s: s = s.replace(a, b)
+    elif b not in s and not a.startswith("radumin"): miss.append(a[:90])
+open(f, 'w').write(s)
+print('missing:', miss)

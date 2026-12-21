@@ -3,7 +3,7 @@ Usage: python3 -I mock2027.py <dyn_dir> <players_json> <picks760_json> <prospect
 
 Roster need, per team and position, from the current (2026) roster:
   strength = average 2026 points-above-replacement per game of the team's best k players
-             at the position (k: QB 2 for superflex, RB 3, WR 3, TE 1), weeks 1-10;
+             at the position (k: QB 2 for superflex, RB 3, WR 3, TE 1), weeks 1-14;
   age      = average age of those players;
   need     = how far strength sits below the league average (in standard deviations),
              plus 0.5 if those starters are old for the position (QB 32+, RB 27+, WR 29+, TE 30+).
@@ -27,14 +27,14 @@ pos_of = lambda pid: (P.get(pid) or {}).get('position')
 
 # 2026 season-to-date points and games
 pts, gp = collections.Counter(), collections.Counter()
-for w in range(1, 13):
+for w in range(1, 15):
     for pid, s in J(f'stats/2026_{w}.json').items():
         pts[pid] += sum(v * s.get(k, 0) for k, v in SC.items())
         if (s.get('gp') or 0) > 0: gp[pid] += 1
 repl = {}
 for p, n in REPL.items():
     vals = sorted((v for pid, v in pts.items() if pos_of(pid) == p), reverse=True)
-    repl[p] = vals[n - 1] / 12.0   # per-week replacement level
+    repl[p] = vals[n - 1] / 14.0   # per-week replacement level
 def par_pg(pid):
     p = pos_of(pid)
     if p not in REPL or not gp[pid]: return 0.0

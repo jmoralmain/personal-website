@@ -1,0 +1,4591 @@
+{
+ "mock": [
+  {
+   "pick": 1,
+   "round": 1,
+   "slot": 1,
+   "rid": 1,
+   "owner": "deathreaper439",
+   "orig": "deathreaper439",
+   "name": "Jeremiah Smith",
+   "pos": "WR",
+   "school": "Ohio State",
+   "bb_rank": 1,
+   "bb_slot": "1.01",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 0.93,
+   "pos_rank": 10,
+   "starters": [
+    {
+     "name": "Carnell Tate",
+     "age": 21,
+     "ppg": 15.2
+    },
+    {
+     "name": "Malik Nabers",
+     "age": 23,
+     "ppg": 14.3
+    },
+    {
+     "name": "Jayden Higgins",
+     "age": 24,
+     "ppg": 0.0
+    }
+   ],
+   "best_left": {
+    "name": "Jeremiah Smith",
+    "pos": "WR",
+    "rank": 1
+   }
+  },
+  {
+   "pick": 2,
+   "round": 1,
+   "slot": 2,
+   "rid": 12,
+   "owner": "mynameisuser",
+   "orig": "masonmay",
+   "name": "Charlie Becker",
+   "pos": "WR",
+   "school": "Indiana",
+   "bb_rank": 3,
+   "bb_slot": "1.03",
+   "alt_rank": null,
+   "src": null,
+   "reach": -1,
+   "why": "need",
+   "need": 1.26,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Luther Burden III",
+     "age": 23,
+     "ppg": 13.1
+    },
+    {
+     "name": "Ladd McConkey",
+     "age": 25,
+     "ppg": 11.3
+    },
+    {
+     "name": "Devaughn Vele",
+     "age": 29,
+     "ppg": 10.6
+    }
+   ],
+   "best_left": {
+    "name": "Darian Mensah",
+    "pos": "QB",
+    "rank": 2
+   }
+  },
+  {
+   "pick": 3,
+   "round": 1,
+   "slot": 3,
+   "rid": 12,
+   "owner": "mynameisuser",
+   "orig": "mynameisuser",
+   "name": "Darian Mensah",
+   "pos": "QB",
+   "school": "Miami",
+   "bb_rank": 2,
+   "bb_slot": "1.02",
+   "alt_rank": null,
+   "src": null,
+   "reach": 1,
+   "why": "best",
+   "need": -1.43,
+   "pos_rank": 2,
+   "starters": [
+    {
+     "name": "Brock Purdy",
+     "age": 26,
+     "ppg": 22.8
+    },
+    {
+     "name": "Cam Ward",
+     "age": 24,
+     "ppg": 16.5
+    }
+   ],
+   "best_left": {
+    "name": "Darian Mensah",
+    "pos": "QB",
+    "rank": 2
+   }
+  },
+  {
+   "pick": 4,
+   "round": 1,
+   "slot": 4,
+   "rid": 6,
+   "owner": "brookseleven",
+   "orig": "TannerMenning",
+   "name": "Drew Mestemaker",
+   "pos": "QB",
+   "school": "Oklahoma State",
+   "bb_rank": 4,
+   "bb_slot": "1.04",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 0.95,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Dak Prescott",
+     "age": 33,
+     "ppg": 20.9
+    },
+    {
+     "name": "Will Howard",
+     "age": 25,
+     "ppg": 0.0
+    }
+   ],
+   "best_left": {
+    "name": "Drew Mestemaker",
+    "pos": "QB",
+    "rank": 4
+   }
+  },
+  {
+   "pick": 5,
+   "round": 1,
+   "slot": 5,
+   "rid": 3,
+   "owner": "Bengraz03",
+   "orig": "DrKnockerzz",
+   "name": "C.J. Carr",
+   "pos": "QB",
+   "school": "Notre Dame",
+   "bb_rank": 5,
+   "bb_slot": "1.05",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": -0.65,
+   "pos_rank": 4,
+   "starters": [
+    {
+     "name": "Bryce Young",
+     "age": 25,
+     "ppg": 18.4
+    },
+    {
+     "name": "Patrick Mahomes",
+     "age": 31,
+     "ppg": 18.2
+    }
+   ],
+   "best_left": {
+    "name": "C.J. Carr",
+    "pos": "QB",
+    "rank": 5
+   }
+  },
+  {
+   "pick": 6,
+   "round": 1,
+   "slot": 6,
+   "rid": 11,
+   "owner": "GAVINKIRK",
+   "orig": "GAVINKIRK",
+   "name": "Arch Manning",
+   "pos": "QB",
+   "school": "Texas",
+   "bb_rank": 6,
+   "bb_slot": "1.06",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 0.36,
+   "pos_rank": 7,
+   "starters": [
+    {
+     "name": "Caleb Williams",
+     "age": 25,
+     "ppg": 18.8
+    },
+    {
+     "name": "Sam Darnold",
+     "age": 29,
+     "ppg": 14.3
+    }
+   ],
+   "best_left": {
+    "name": "Arch Manning",
+    "pos": "QB",
+    "rank": 6
+   }
+  },
+  {
+   "pick": 7,
+   "round": 1,
+   "slot": 7,
+   "rid": 6,
+   "owner": "brookseleven",
+   "orig": "brookseleven",
+   "name": "Jadan Baugh",
+   "pos": "RB",
+   "school": "Florida",
+   "bb_rank": 7,
+   "bb_slot": "1.08",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 1.1,
+   "pos_rank": 10,
+   "starters": [
+    {
+     "name": "Chuba Hubbard",
+     "age": 27,
+     "ppg": 23.3
+    },
+    {
+     "name": "De'Von Achane",
+     "age": 25,
+     "ppg": 8.2
+    },
+    {
+     "name": "Adrian Peterson",
+     "age": 37,
+     "ppg": 0.0
+    }
+   ],
+   "best_left": {
+    "name": "Jadan Baugh",
+    "pos": "RB",
+    "rank": 7
+   }
+  },
+  {
+   "pick": 8,
+   "round": 1,
+   "slot": 8,
+   "rid": 7,
+   "owner": "KoleDempster",
+   "orig": "KoleDempster",
+   "name": "Nick Marsh",
+   "pos": "WR",
+   "school": "Indiana",
+   "bb_rank": 8,
+   "bb_slot": "1.09",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": -0.89,
+   "pos_rank": 3,
+   "starters": [
+    {
+     "name": "Christian Watson",
+     "age": 27,
+     "ppg": 18.2
+    },
+    {
+     "name": "Tee Higgins",
+     "age": 27,
+     "ppg": 17.4
+    },
+    {
+     "name": "Justin Jefferson",
+     "age": 27,
+     "ppg": 16.4
+    }
+   ],
+   "best_left": {
+    "name": "Nick Marsh",
+    "pos": "WR",
+    "rank": 8
+   }
+  },
+  {
+   "pick": 9,
+   "round": 1,
+   "slot": 9,
+   "rid": 1,
+   "owner": "deathreaper439",
+   "orig": "djklotzshotz",
+   "name": "KJ Duff",
+   "pos": "WR",
+   "school": "Rutgers",
+   "bb_rank": 9,
+   "bb_slot": "1.10",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": -0.07,
+   "pos_rank": 10,
+   "starters": [
+    {
+     "name": "Carnell Tate",
+     "age": 21,
+     "ppg": 15.2
+    },
+    {
+     "name": "Malik Nabers",
+     "age": 23,
+     "ppg": 14.3
+    },
+    {
+     "name": "Jayden Higgins",
+     "age": 24,
+     "ppg": 0.0
+    }
+   ],
+   "best_left": {
+    "name": "KJ Duff",
+    "pos": "WR",
+    "rank": 9
+   }
+  },
+  {
+   "pick": 10,
+   "round": 1,
+   "slot": 10,
+   "rid": 10,
+   "owner": "ryanoleson5",
+   "orig": "ryanoleson5",
+   "name": "Cam Coleman",
+   "pos": "WR",
+   "school": "Texas",
+   "bb_rank": 10,
+   "bb_slot": "1.11",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": -0.93,
+   "pos_rank": 2,
+   "starters": [
+    {
+     "name": "CeeDee Lamb",
+     "age": 27,
+     "ppg": 22.6
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "age": 23,
+     "ppg": 15.7
+    },
+    {
+     "name": "Jameson Williams",
+     "age": 25,
+     "ppg": 14.1
+    }
+   ],
+   "best_left": {
+    "name": "Cam Coleman",
+    "pos": "WR",
+    "rank": 10
+   }
+  },
+  {
+   "pick": 11,
+   "round": 1,
+   "slot": 11,
+   "rid": 12,
+   "owner": "mynameisuser",
+   "orig": "Bengraz03",
+   "name": "Nate Frazier",
+   "pos": "RB",
+   "school": "Georgia",
+   "bb_rank": 12,
+   "bb_slot": "2.01",
+   "alt_rank": null,
+   "src": null,
+   "reach": -1,
+   "why": "need",
+   "need": 1.61,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Quinshon Judkins",
+     "age": 23,
+     "ppg": 11.6
+    },
+    {
+     "name": "Ollie Gordon II",
+     "age": 22,
+     "ppg": 10.6
+    },
+    {
+     "name": "Jeremiyah Love",
+     "age": 21,
+     "ppg": 8.9
+    }
+   ],
+   "best_left": {
+    "name": "Ryan Coleman-Williams",
+    "pos": "WR",
+    "rank": 11
+   }
+  },
+  {
+   "pick": 12,
+   "round": 1,
+   "slot": 12,
+   "rid": 9,
+   "owner": "DrKnockerzz",
+   "orig": "Perriconejp",
+   "name": "Ryan Coleman-Williams",
+   "pos": "WR",
+   "school": "Alabama",
+   "bb_rank": 11,
+   "bb_slot": "1.12",
+   "alt_rank": null,
+   "src": null,
+   "reach": 1,
+   "why": "best",
+   "need": 0.62,
+   "pos_rank": 7,
+   "starters": [
+    {
+     "name": "Davante Adams",
+     "age": 33,
+     "ppg": 17.0
+    },
+    {
+     "name": "Deebo Samuel Sr.",
+     "age": 30,
+     "ppg": 13.9
+    },
+    {
+     "name": "Garrett Wilson",
+     "age": 26,
+     "ppg": 13.1
+    }
+   ],
+   "best_left": {
+    "name": "Ryan Coleman-Williams",
+    "pos": "WR",
+    "rank": 11
+   }
+  },
+  {
+   "pick": 13,
+   "round": 2,
+   "slot": 1,
+   "rid": 6,
+   "owner": "brookseleven",
+   "orig": "deathreaper439",
+   "name": "Ahmad Hardy",
+   "pos": "RB",
+   "school": "Missouri",
+   "bb_rank": 13,
+   "bb_slot": "2.02",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 0.1,
+   "pos_rank": 10,
+   "starters": [
+    {
+     "name": "Chuba Hubbard",
+     "age": 27,
+     "ppg": 23.3
+    },
+    {
+     "name": "De'Von Achane",
+     "age": 25,
+     "ppg": 8.2
+    },
+    {
+     "name": "Adrian Peterson",
+     "age": 37,
+     "ppg": 0.0
+    }
+   ],
+   "best_left": {
+    "name": "Ahmad Hardy",
+    "pos": "RB",
+    "rank": 13
+   }
+  },
+  {
+   "pick": 14,
+   "round": 2,
+   "slot": 2,
+   "rid": 2,
+   "owner": "masonmay",
+   "orig": "masonmay",
+   "name": "Kewan Lacy",
+   "pos": "RB",
+   "school": "Ole Miss",
+   "bb_rank": 14,
+   "bb_slot": "2.03",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 1.65,
+   "pos_rank": 12,
+   "starters": [
+    {
+     "name": "Kyle Monangai",
+     "age": 24,
+     "ppg": 12.6
+    },
+    {
+     "name": "Saquon Barkley",
+     "age": 29,
+     "ppg": 9.3
+    },
+    {
+     "name": "Brian Robinson Jr.",
+     "age": 27,
+     "ppg": 8.8
+    }
+   ],
+   "best_left": {
+    "name": "Kewan Lacy",
+    "pos": "RB",
+    "rank": 14
+   }
+  },
+  {
+   "pick": 15,
+   "round": 2,
+   "slot": 3,
+   "rid": 6,
+   "owner": "brookseleven",
+   "orig": "mynameisuser",
+   "name": "Julian Sayin",
+   "pos": "QB",
+   "school": "Ohio State",
+   "bb_rank": 15,
+   "bb_slot": "2.05",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": -0.05,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Dak Prescott",
+     "age": 33,
+     "ppg": 20.9
+    },
+    {
+     "name": "Will Howard",
+     "age": 25,
+     "ppg": 0.0
+    }
+   ],
+   "best_left": {
+    "name": "Julian Sayin",
+    "pos": "QB",
+    "rank": 15
+   }
+  },
+  {
+   "pick": 16,
+   "round": 2,
+   "slot": 4,
+   "rid": 5,
+   "owner": "TannerMenning",
+   "orig": "TannerMenning",
+   "name": "Mario Craver",
+   "pos": "WR",
+   "school": "Texas A&M",
+   "bb_rank": 19,
+   "bb_slot": "2.09",
+   "alt_rank": null,
+   "src": null,
+   "reach": -3,
+   "why": "need",
+   "need": 1.93,
+   "pos_rank": 12,
+   "starters": [
+    {
+     "name": "Rome Odunze",
+     "age": 24,
+     "ppg": 12.6
+    },
+    {
+     "name": "Dontayvion Wicks",
+     "age": 25,
+     "ppg": 8.9
+    },
+    {
+     "name": "Jayden Reed",
+     "age": 26,
+     "ppg": 3.2
+    }
+   ],
+   "best_left": {
+    "name": "Mark Fletcher Jr.",
+    "pos": "RB",
+    "rank": 16
+   }
+  },
+  {
+   "pick": 17,
+   "round": 2,
+   "slot": 5,
+   "rid": 9,
+   "owner": "DrKnockerzz",
+   "orig": "DrKnockerzz",
+   "name": "Mark Fletcher Jr.",
+   "pos": "RB",
+   "school": "Miami",
+   "bb_rank": 16,
+   "bb_slot": "2.06",
+   "alt_rank": null,
+   "src": null,
+   "reach": 1,
+   "why": "best",
+   "need": -0.02,
+   "pos_rank": 7,
+   "starters": [
+    {
+     "name": "Javonte Williams",
+     "age": 26,
+     "ppg": 17.9
+    },
+    {
+     "name": "Chase Brown",
+     "age": 26,
+     "ppg": 13.4
+    },
+    {
+     "name": "RJ Harvey",
+     "age": 25,
+     "ppg": 12.5
+    }
+   ],
+   "best_left": {
+    "name": "Mark Fletcher Jr.",
+    "pos": "RB",
+    "rank": 16
+   }
+  },
+  {
+   "pick": 18,
+   "round": 2,
+   "slot": 6,
+   "rid": 11,
+   "owner": "GAVINKIRK",
+   "orig": "GAVINKIRK",
+   "name": "Isaac Brown",
+   "pos": "RB",
+   "school": "Louisville",
+   "bb_rank": 17,
+   "bb_slot": "2.07",
+   "alt_rank": null,
+   "src": null,
+   "reach": 1,
+   "why": "best",
+   "need": 0.42,
+   "pos_rank": 9,
+   "starters": [
+    {
+     "name": "Bijan Robinson",
+     "age": 24,
+     "ppg": 19.5
+    },
+    {
+     "name": "Jacory Croskey-Merritt",
+     "age": 25,
+     "ppg": 11.4
+    },
+    {
+     "name": "David Montgomery",
+     "age": 29,
+     "ppg": 9.5
+    }
+   ],
+   "best_left": {
+    "name": "Isaac Brown",
+    "pos": "RB",
+    "rank": 17
+   }
+  },
+  {
+   "pick": 19,
+   "round": 2,
+   "slot": 7,
+   "rid": 11,
+   "owner": "GAVINKIRK",
+   "orig": "brookseleven",
+   "name": "Jayden Maiava",
+   "pos": "QB",
+   "school": "USC",
+   "bb_rank": 18,
+   "bb_slot": "2.08",
+   "alt_rank": null,
+   "src": null,
+   "reach": 1,
+   "why": "best",
+   "need": -0.64,
+   "pos_rank": 7,
+   "starters": [
+    {
+     "name": "Caleb Williams",
+     "age": 25,
+     "ppg": 18.8
+    },
+    {
+     "name": "Sam Darnold",
+     "age": 29,
+     "ppg": 14.3
+    }
+   ],
+   "best_left": {
+    "name": "Jayden Maiava",
+    "pos": "QB",
+    "rank": 18
+   }
+  },
+  {
+   "pick": 20,
+   "round": 2,
+   "slot": 8,
+   "rid": 12,
+   "owner": "mynameisuser",
+   "orig": "KoleDempster",
+   "name": "Hollywood Smothers",
+   "pos": "RB",
+   "school": "Texas",
+   "bb_rank": 20,
+   "bb_slot": "2.10",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 0.61,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Quinshon Judkins",
+     "age": 23,
+     "ppg": 11.6
+    },
+    {
+     "name": "Ollie Gordon II",
+     "age": 22,
+     "ppg": 10.6
+    },
+    {
+     "name": "Jeremiyah Love",
+     "age": 21,
+     "ppg": 8.9
+    }
+   ],
+   "best_left": {
+    "name": "Hollywood Smothers",
+    "pos": "RB",
+    "rank": 20
+   }
+  },
+  {
+   "pick": 21,
+   "round": 2,
+   "slot": 9,
+   "rid": 8,
+   "owner": "djklotzshotz",
+   "orig": "djklotzshotz",
+   "name": "Justice Haynes",
+   "pos": "RB",
+   "school": "Georgia Tech",
+   "bb_rank": 21,
+   "bb_slot": "2.11",
+   "alt_rank": null,
+   "src": null,
+   "reach": 0,
+   "why": "best",
+   "need": 0.4,
+   "pos_rank": 5,
+   "starters": [
+    {
+     "name": "D'Andre Swift",
+     "age": 27,
+     "ppg": 16.5
+    },
+    {
+     "name": "Jaylen Warren",
+     "age": 28,
+     "ppg": 14.0
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "age": 28,
+     "ppg": 13.9
+    }
+   ],
+   "best_left": {
+    "name": "Justice Haynes",
+    "pos": "RB",
+    "rank": 21
+   }
+  },
+  {
+   "pick": 22,
+   "round": 2,
+   "slot": 10,
+   "rid": 10,
+   "owner": "ryanoleson5",
+   "orig": "ryanoleson5",
+   "name": "Trey'Dez Green",
+   "pos": "TE",
+   "school": "LSU",
+   "bb_rank": 24,
+   "bb_slot": "3.02",
+   "alt_rank": null,
+   "src": null,
+   "reach": -2,
+   "why": "need",
+   "need": 0.94,
+   "pos_rank": 9,
+   "starters": [
+    {
+     "name": "Colston Loveland",
+     "age": 22,
+     "ppg": 8.6
+    }
+   ],
+   "best_left": {
+    "name": "J'Koby Williams",
+    "pos": "RB",
+    "rank": 22
+   }
+  },
+  {
+   "pick": 23,
+   "round": 2,
+   "slot": 11,
+   "rid": 6,
+   "owner": "brookseleven",
+   "orig": "Bengraz03",
+   "name": "J'Koby Williams",
+   "pos": "RB",
+   "school": "Texas Tech",
+   "bb_rank": 22,
+   "bb_slot": "2.12",
+   "alt_rank": null,
+   "src": null,
+   "reach": 1,
+   "why": "best",
+   "need": -0.9,
+   "pos_rank": 10,
+   "starters": [
+    {
+     "name": "Chuba Hubbard",
+     "age": 27,
+     "ppg": 23.3
+    },
+    {
+     "name": "De'Von Achane",
+     "age": 25,
+     "ppg": 8.2
+    },
+    {
+     "name": "Adrian Peterson",
+     "age": 37,
+     "ppg": 0.0
+    }
+   ],
+   "best_left": {
+    "name": "J'Koby Williams",
+    "pos": "RB",
+    "rank": 22
+   }
+  },
+  {
+   "pick": 24,
+   "round": 2,
+   "slot": 12,
+   "rid": 1,
+   "owner": "deathreaper439",
+   "orig": "Perriconejp",
+   "name": "Jamari Johnson",
+   "pos": "TE",
+   "school": "Oregon",
+   "bb_rank": 26,
+   "bb_slot": "3.04",
+   "alt_rank": null,
+   "src": null,
+   "reach": -2,
+   "why": "need",
+   "need": 1.12,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Brenton Strange",
+     "age": 25,
+     "ppg": 8.0
+    }
+   ],
+   "best_left": {
+    "name": "Jahiem White",
+    "pos": "RB",
+    "rank": 23
+   }
+  },
+  {
+   "pick": 25,
+   "round": 3,
+   "slot": 1,
+   "rid": 1,
+   "owner": "deathreaper439",
+   "orig": "deathreaper439",
+   "name": "Jahiem White",
+   "pos": "RB",
+   "school": "North Texas",
+   "bb_rank": 23,
+   "bb_slot": "3.01",
+   "alt_rank": null,
+   "src": null,
+   "reach": 2,
+   "why": "best",
+   "need": 0.25,
+   "pos_rank": 8,
+   "starters": [
+    {
+     "name": "Jonah Coleman",
+     "age": 23,
+     "ppg": 15.6
+    },
+    {
+     "name": "Zach Charbonnet",
+     "age": 25,
+     "ppg": 13.0
+    },
+    {
+     "name": "Blake Corum",
+     "age": 26,
+     "ppg": 13.0
+    }
+   ],
+   "best_left": {
+    "name": "Jahiem White",
+    "pos": "RB",
+    "rank": 23
+   }
+  },
+  {
+   "pick": 26,
+   "round": 3,
+   "slot": 2,
+   "rid": 2,
+   "owner": "masonmay",
+   "orig": "masonmay",
+   "name": "John Mateer",
+   "pos": "QB",
+   "school": "Oklahoma",
+   "bb_rank": 28,
+   "bb_slot": "3.06",
+   "alt_rank": null,
+   "src": null,
+   "reach": -2,
+   "why": "need",
+   "need": 1.89,
+   "pos_rank": 12,
+   "starters": [
+    {
+     "name": "Kedon Slovis",
+     "age": 25,
+     "ppg": 14.1
+    },
+    {
+     "name": "Jaxson Dart",
+     "age": 23,
+     "ppg": 13.7
+    }
+   ],
+   "best_left": {
+    "name": "DeSean Bishop",
+    "pos": "RB",
+    "rank": 25
+   }
+  },
+  {
+   "pick": 27,
+   "round": 3,
+   "slot": 3,
+   "rid": 12,
+   "owner": "mynameisuser",
+   "orig": "mynameisuser",
+   "name": "DeSean Bishop",
+   "pos": "RB",
+   "school": "Tennessee",
+   "bb_rank": 25,
+   "bb_slot": "3.03",
+   "alt_rank": null,
+   "src": null,
+   "reach": 2,
+   "why": "best",
+   "need": -0.39,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Quinshon Judkins",
+     "age": 23,
+     "ppg": 11.6
+    },
+    {
+     "name": "Ollie Gordon II",
+     "age": 22,
+     "ppg": 10.6
+    },
+    {
+     "name": "Jeremiyah Love",
+     "age": 21,
+     "ppg": 8.9
+    }
+   ],
+   "best_left": {
+    "name": "DeSean Bishop",
+    "pos": "RB",
+    "rank": 25
+   }
+  },
+  {
+   "pick": 28,
+   "round": 3,
+   "slot": 4,
+   "rid": 5,
+   "owner": "TannerMenning",
+   "orig": "TannerMenning",
+   "name": "Ryan Wingo",
+   "pos": "WR",
+   "school": "Texas",
+   "bb_rank": 29,
+   "bb_slot": "3.07",
+   "alt_rank": null,
+   "src": null,
+   "reach": -1,
+   "why": "need",
+   "need": 0.93,
+   "pos_rank": 12,
+   "starters": [
+    {
+     "name": "Rome Odunze",
+     "age": 24,
+     "ppg": 12.6
+    },
+    {
+     "name": "Dontayvion Wicks",
+     "age": 25,
+     "ppg": 8.9
+    },
+    {
+     "name": "Jayden Reed",
+     "age": 26,
+     "ppg": 3.2
+    }
+   ],
+   "best_left": {
+    "name": "LJ Martin",
+    "pos": "RB",
+    "rank": 27
+   }
+  },
+  {
+   "pick": 29,
+   "round": 3,
+   "slot": 5,
+   "rid": 9,
+   "owner": "DrKnockerzz",
+   "orig": "DrKnockerzz",
+   "name": "Sam Leavitt",
+   "pos": "QB",
+   "school": "LSU",
+   "bb_rank": 34,
+   "bb_slot": "3.12",
+   "alt_rank": null,
+   "src": null,
+   "reach": -5,
+   "why": "value",
+   "need": 0.49,
+   "pos_rank": 9,
+   "starters": [
+    {
+     "name": "Tyler Shough",
+     "age": 27,
+     "ppg": 16.6
+    },
+    {
+     "name": "Jalen Hurts",
+     "age": 28,
+     "ppg": 16.0
+    }
+   ],
+   "best_left": {
+    "name": "LJ Martin",
+    "pos": "RB",
+    "rank": 27
+   }
+  },
+  {
+   "pick": 30,
+   "round": 3,
+   "slot": 6,
+   "rid": 11,
+   "owner": "GAVINKIRK",
+   "orig": "GAVINKIRK",
+   "name": "Ian Strong",
+   "pos": "WR",
+   "school": "California",
+   "bb_rank": 31,
+   "bb_slot": "3.09",
+   "alt_rank": null,
+   "src": null,
+   "reach": -1,
+   "why": "value",
+   "need": 0.41,
+   "pos_rank": 8,
+   "starters": [
+    {
+     "name": "Chris Olave",
+     "age": 26,
+     "ppg": 16.6
+    },
+    {
+     "name": "Nico Collins",
+     "age": 27,
+     "ppg": 15.2
+    },
+    {
+     "name": "DK Metcalf",
+     "age": 29,
+     "ppg": 9.9
+    }
+   ],
+   "best_left": {
+    "name": "LJ Martin",
+    "pos": "RB",
+    "rank": 27
+   }
+  },
+  {
+   "pick": 31,
+   "round": 3,
+   "slot": 7,
+   "rid": 6,
+   "owner": "brookseleven",
+   "orig": "brookseleven",
+   "name": "Duce Robinson",
+   "pos": "WR",
+   "school": "Florida State",
+   "bb_rank": 35,
+   "bb_slot": "4.01",
+   "alt_rank": null,
+   "src": null,
+   "reach": -4,
+   "why": "need",
+   "need": 0.68,
+   "pos_rank": 9,
+   "starters": [
+    {
+     "name": "Zay Flowers",
+     "age": 26,
+     "ppg": 16.3
+    },
+    {
+     "name": "DJ Moore",
+     "age": 29,
+     "ppg": 12.1
+    },
+    {
+     "name": "Emeka Egbuka",
+     "age": 24,
+     "ppg": 11.1
+    }
+   ],
+   "best_left": {
+    "name": "LJ Martin",
+    "pos": "RB",
+    "rank": 27
+   }
+  },
+  {
+   "pick": 32,
+   "round": 3,
+   "slot": 8,
+   "rid": 5,
+   "owner": "TannerMenning",
+   "orig": "KoleDempster",
+   "name": "LJ Martin",
+   "pos": "RB",
+   "school": "BYU",
+   "bb_rank": 27,
+   "bb_slot": "3.05",
+   "alt_rank": null,
+   "src": null,
+   "reach": 5,
+   "why": "best",
+   "need": -1.4,
+   "pos_rank": 2,
+   "starters": [
+    {
+     "name": "Jahmyr Gibbs",
+     "age": 24,
+     "ppg": 29.4
+    },
+    {
+     "name": "Ashton Jeanty",
+     "age": 23,
+     "ppg": 15.7
+    },
+    {
+     "name": "Emanuel Wilson",
+     "age": 27,
+     "ppg": 9.3
+    }
+   ],
+   "best_left": {
+    "name": "LJ Martin",
+    "pos": "RB",
+    "rank": 27
+   }
+  },
+  {
+   "pick": 33,
+   "round": 3,
+   "slot": 9,
+   "rid": 8,
+   "owner": "djklotzshotz",
+   "orig": "djklotzshotz",
+   "name": "Raleek Brown",
+   "pos": "RB",
+   "school": "Texas",
+   "bb_rank": 30,
+   "bb_slot": "3.08",
+   "alt_rank": null,
+   "src": null,
+   "reach": 3,
+   "why": "best",
+   "need": -0.6,
+   "pos_rank": 5,
+   "starters": [
+    {
+     "name": "D'Andre Swift",
+     "age": 27,
+     "ppg": 16.5
+    },
+    {
+     "name": "Jaylen Warren",
+     "age": 28,
+     "ppg": 14.0
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "age": 28,
+     "ppg": 13.9
+    }
+   ],
+   "best_left": {
+    "name": "Raleek Brown",
+    "pos": "RB",
+    "rank": 30
+   }
+  },
+  {
+   "pick": 34,
+   "round": 3,
+   "slot": 10,
+   "rid": 12,
+   "owner": "mynameisuser",
+   "orig": "ryanoleson5",
+   "name": "Isaiah Sategna III",
+   "pos": "WR",
+   "school": "Oklahoma",
+   "bb_rank": 38,
+   "bb_slot": "4.04",
+   "alt_rank": null,
+   "src": null,
+   "reach": -4,
+   "why": "value",
+   "need": 0.26,
+   "pos_rank": 11,
+   "starters": [
+    {
+     "name": "Luther Burden III",
+     "age": 23,
+     "ppg": 13.1
+    },
+    {
+     "name": "Ladd McConkey",
+     "age": 25,
+     "ppg": 11.3
+    },
+    {
+     "name": "Devaughn Vele",
+     "age": 29,
+     "ppg": 10.6
+    }
+   ],
+   "best_left": {
+    "name": "Quintrevion Wisner",
+    "pos": "RB",
+    "rank": 32
+   }
+  },
+  {
+   "pick": 35,
+   "round": 3,
+   "slot": 11,
+   "rid": 11,
+   "owner": "GAVINKIRK",
+   "orig": "Bengraz03",
+   "name": "Quintrevion Wisner",
+   "pos": "RB",
+   "school": "Florida State",
+   "bb_rank": 32,
+   "bb_slot": "3.10",
+   "alt_rank": null,
+   "src": null,
+   "reach": 3,
+   "why": "best",
+   "need": -0.58,
+   "pos_rank": 9,
+   "starters": [
+    {
+     "name": "Bijan Robinson",
+     "age": 24,
+     "ppg": 19.5
+    },
+    {
+     "name": "Jacory Croskey-Merritt",
+     "age": 25,
+     "ppg": 11.4
+    },
+    {
+     "name": "David Montgomery",
+     "age": 29,
+     "ppg": 9.5
+    }
+   ],
+   "best_left": {
+    "name": "Quintrevion Wisner",
+    "pos": "RB",
+    "rank": 32
+   }
+  },
+  {
+   "pick": 36,
+   "round": 3,
+   "slot": 12,
+   "rid": 4,
+   "owner": "Perriconejp",
+   "orig": "Perriconejp",
+   "name": "CJ Baxter",
+   "pos": "RB",
+   "school": "Kentucky",
+   "bb_rank": 33,
+   "bb_slot": "3.11",
+   "alt_rank": null,
+   "src": null,
+   "reach": 3,
+   "why": "best",
+   "need": 0.43,
+   "pos_rank": 6,
+   "starters": [
+    {
+     "name": "Derrick Henry",
+     "age": 32,
+     "ppg": 15.3
+    },
+    {
+     "name": "Josh Jacobs",
+     "age": 28,
+     "ppg": 14.5
+    },
+    {
+     "name": "Kyren Williams",
+     "age": 26,
+     "ppg": 14.4
+    }
+   ],
+   "best_left": {
+    "name": "CJ Baxter",
+    "pos": "RB",
+    "rank": 33
+   }
+  }
+ ],
+ "teams": [
+  {
+   "rid": 1,
+   "owner": "deathreaper439",
+   "me": false,
+   "w": 2,
+   "l": 12,
+   "need": {
+    "QB": 0.47,
+    "RB": 0.25,
+    "WR": 0.93,
+    "TE": 1.12
+   },
+   "strength": {
+    "QB": 6.14,
+    "RB": 6.48,
+    "WR": 4.43,
+    "TE": 0.25
+   },
+   "rank": {
+    "QB": 8,
+    "RB": 8,
+    "WR": 10,
+    "TE": 11
+   },
+   "age": {
+    "QB": 26,
+    "RB": 24.7,
+    "WR": 22.7,
+    "TE": 25
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "C.J. Stroud",
+      "age": 25,
+      "ppg": 19.6
+     },
+     {
+      "name": "Malik Willis",
+      "age": 27,
+      "ppg": 13.1
+     }
+    ],
+    "RB": [
+     {
+      "name": "Jonah Coleman",
+      "age": 23,
+      "ppg": 15.6
+     },
+     {
+      "name": "Zach Charbonnet",
+      "age": 25,
+      "ppg": 13.0
+     },
+     {
+      "name": "Blake Corum",
+      "age": 26,
+      "ppg": 13.0
+     }
+    ],
+    "WR": [
+     {
+      "name": "Carnell Tate",
+      "age": 21,
+      "ppg": 15.2
+     },
+     {
+      "name": "Malik Nabers",
+      "age": 23,
+      "ppg": 14.3
+     },
+     {
+      "name": "Jayden Higgins",
+      "age": 24,
+      "ppg": 0.0
+     }
+    ],
+    "TE": [
+     {
+      "name": "Brenton Strange",
+      "age": 25,
+      "ppg": 8.0
+     }
+    ]
+   },
+   "top_need": "TE",
+   "picks": [
+    {
+     "pick": 1,
+     "round": 1,
+     "slot": 1,
+     "rid": 1,
+     "owner": "deathreaper439",
+     "orig": "deathreaper439",
+     "name": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State",
+     "bb_rank": 1,
+     "bb_slot": "1.01",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 0.93,
+     "pos_rank": 10,
+     "starters": [
+      {
+       "name": "Carnell Tate",
+       "age": 21,
+       "ppg": 15.2
+      },
+      {
+       "name": "Malik Nabers",
+       "age": 23,
+       "ppg": 14.3
+      },
+      {
+       "name": "Jayden Higgins",
+       "age": 24,
+       "ppg": 0.0
+      }
+     ],
+     "best_left": {
+      "name": "Jeremiah Smith",
+      "pos": "WR",
+      "rank": 1
+     }
+    },
+    {
+     "pick": 9,
+     "round": 1,
+     "slot": 9,
+     "rid": 1,
+     "owner": "deathreaper439",
+     "orig": "djklotzshotz",
+     "name": "KJ Duff",
+     "pos": "WR",
+     "school": "Rutgers",
+     "bb_rank": 9,
+     "bb_slot": "1.10",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": -0.07,
+     "pos_rank": 10,
+     "starters": [
+      {
+       "name": "Carnell Tate",
+       "age": 21,
+       "ppg": 15.2
+      },
+      {
+       "name": "Malik Nabers",
+       "age": 23,
+       "ppg": 14.3
+      },
+      {
+       "name": "Jayden Higgins",
+       "age": 24,
+       "ppg": 0.0
+      }
+     ],
+     "best_left": {
+      "name": "KJ Duff",
+      "pos": "WR",
+      "rank": 9
+     }
+    },
+    {
+     "pick": 24,
+     "round": 2,
+     "slot": 12,
+     "rid": 1,
+     "owner": "deathreaper439",
+     "orig": "Perriconejp",
+     "name": "Jamari Johnson",
+     "pos": "TE",
+     "school": "Oregon",
+     "bb_rank": 26,
+     "bb_slot": "3.04",
+     "alt_rank": null,
+     "src": null,
+     "reach": -2,
+     "why": "need",
+     "need": 1.12,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Brenton Strange",
+       "age": 25,
+       "ppg": 8.0
+      }
+     ],
+     "best_left": {
+      "name": "Jahiem White",
+      "pos": "RB",
+      "rank": 23
+     }
+    },
+    {
+     "pick": 25,
+     "round": 3,
+     "slot": 1,
+     "rid": 1,
+     "owner": "deathreaper439",
+     "orig": "deathreaper439",
+     "name": "Jahiem White",
+     "pos": "RB",
+     "school": "North Texas",
+     "bb_rank": 23,
+     "bb_slot": "3.01",
+     "alt_rank": null,
+     "src": null,
+     "reach": 2,
+     "why": "best",
+     "need": 0.25,
+     "pos_rank": 8,
+     "starters": [
+      {
+       "name": "Jonah Coleman",
+       "age": 23,
+       "ppg": 15.6
+      },
+      {
+       "name": "Zach Charbonnet",
+       "age": 25,
+       "ppg": 13.0
+      },
+      {
+       "name": "Blake Corum",
+       "age": 26,
+       "ppg": 13.0
+      }
+     ],
+     "best_left": {
+      "name": "Jahiem White",
+      "pos": "RB",
+      "rank": 23
+     }
+    }
+   ]
+  },
+  {
+   "rid": 2,
+   "owner": "masonmay",
+   "me": false,
+   "w": 3,
+   "l": 11,
+   "need": {
+    "QB": 1.89,
+    "RB": 1.65,
+    "WR": -0.39,
+    "TE": 0.52
+   },
+   "strength": {
+    "QB": 3.68,
+    "RB": 2.87,
+    "WR": 9.25,
+    "TE": 2.29
+   },
+   "rank": {
+    "QB": 12,
+    "RB": 12,
+    "WR": 4,
+    "TE": 7
+   },
+   "age": {
+    "QB": 24,
+    "RB": 26.7,
+    "WR": 29,
+    "TE": 25
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Kedon Slovis",
+      "age": 25,
+      "ppg": 14.1
+     },
+     {
+      "name": "Jaxson Dart",
+      "age": 23,
+      "ppg": 13.7
+     }
+    ],
+    "RB": [
+     {
+      "name": "Kyle Monangai",
+      "age": 24,
+      "ppg": 12.6
+     },
+     {
+      "name": "Saquon Barkley",
+      "age": 29,
+      "ppg": 9.3
+     },
+     {
+      "name": "Brian Robinson Jr.",
+      "age": 27,
+      "ppg": 8.8
+     }
+    ],
+    "WR": [
+     {
+      "name": "Puka Nacua",
+      "age": 25,
+      "ppg": 24.8
+     },
+     {
+      "name": "DeVonta Smith",
+      "age": 28,
+      "ppg": 17.1
+     },
+     {
+      "name": "Keenan Allen",
+      "age": 34,
+      "ppg": 10.1
+     }
+    ],
+    "TE": [
+     {
+      "name": "Sam LaPorta",
+      "age": 25,
+      "ppg": 10.0
+     }
+    ]
+   },
+   "top_need": "QB",
+   "picks": [
+    {
+     "pick": 14,
+     "round": 2,
+     "slot": 2,
+     "rid": 2,
+     "owner": "masonmay",
+     "orig": "masonmay",
+     "name": "Kewan Lacy",
+     "pos": "RB",
+     "school": "Ole Miss",
+     "bb_rank": 14,
+     "bb_slot": "2.03",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 1.65,
+     "pos_rank": 12,
+     "starters": [
+      {
+       "name": "Kyle Monangai",
+       "age": 24,
+       "ppg": 12.6
+      },
+      {
+       "name": "Saquon Barkley",
+       "age": 29,
+       "ppg": 9.3
+      },
+      {
+       "name": "Brian Robinson Jr.",
+       "age": 27,
+       "ppg": 8.8
+      }
+     ],
+     "best_left": {
+      "name": "Kewan Lacy",
+      "pos": "RB",
+      "rank": 14
+     }
+    },
+    {
+     "pick": 26,
+     "round": 3,
+     "slot": 2,
+     "rid": 2,
+     "owner": "masonmay",
+     "orig": "masonmay",
+     "name": "John Mateer",
+     "pos": "QB",
+     "school": "Oklahoma",
+     "bb_rank": 28,
+     "bb_slot": "3.06",
+     "alt_rank": null,
+     "src": null,
+     "reach": -2,
+     "why": "need",
+     "need": 1.89,
+     "pos_rank": 12,
+     "starters": [
+      {
+       "name": "Kedon Slovis",
+       "age": 25,
+       "ppg": 14.1
+      },
+      {
+       "name": "Jaxson Dart",
+       "age": 23,
+       "ppg": 13.7
+      }
+     ],
+     "best_left": {
+      "name": "DeSean Bishop",
+      "pos": "RB",
+      "rank": 25
+     }
+    }
+   ]
+  },
+  {
+   "rid": 3,
+   "owner": "Bengraz03",
+   "me": false,
+   "w": 11,
+   "l": 3,
+   "need": {
+    "QB": -0.65,
+    "RB": -1.74,
+    "WR": -0.42,
+    "TE": -1.11
+   },
+   "strength": {
+    "QB": 8.09,
+    "RB": 11.63,
+    "WR": 7.99,
+    "TE": 7.9
+   },
+   "rank": {
+    "QB": 4,
+    "RB": 1,
+    "WR": 6,
+    "TE": 3
+   },
+   "age": {
+    "QB": 28,
+    "RB": 25.3,
+    "WR": 25.7,
+    "TE": 26
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Bryce Young",
+      "age": 25,
+      "ppg": 18.4
+     },
+     {
+      "name": "Patrick Mahomes",
+      "age": 31,
+      "ppg": 18.2
+     }
+    ],
+    "RB": [
+     {
+      "name": "Kenneth Walker III",
+      "age": 26,
+      "ppg": 22.6
+     },
+     {
+      "name": "James Cook III",
+      "age": 27,
+      "ppg": 19.1
+     },
+     {
+      "name": "Bhayshul Tuten",
+      "age": 23,
+      "ppg": 15.4
+     }
+    ],
+    "WR": [
+     {
+      "name": "Ja'Marr Chase",
+      "age": 26,
+      "ppg": 19.1
+     },
+     {
+      "name": "George Pickens",
+      "age": 25,
+      "ppg": 15.7
+     },
+     {
+      "name": "Michael Wilson",
+      "age": 26,
+      "ppg": 13.4
+     }
+    ],
+    "TE": [
+     {
+      "name": "Isaiah Likely",
+      "age": 26,
+      "ppg": 15.6
+     }
+    ]
+   },
+   "top_need": "WR",
+   "picks": [
+    {
+     "pick": 5,
+     "round": 1,
+     "slot": 5,
+     "rid": 3,
+     "owner": "Bengraz03",
+     "orig": "DrKnockerzz",
+     "name": "C.J. Carr",
+     "pos": "QB",
+     "school": "Notre Dame",
+     "bb_rank": 5,
+     "bb_slot": "1.05",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": -0.65,
+     "pos_rank": 4,
+     "starters": [
+      {
+       "name": "Bryce Young",
+       "age": 25,
+       "ppg": 18.4
+      },
+      {
+       "name": "Patrick Mahomes",
+       "age": 31,
+       "ppg": 18.2
+      }
+     ],
+     "best_left": {
+      "name": "C.J. Carr",
+      "pos": "QB",
+      "rank": 5
+     }
+    }
+   ]
+  },
+  {
+   "rid": 4,
+   "owner": "Perriconejp",
+   "me": false,
+   "w": 11,
+   "l": 3,
+   "need": {
+    "QB": -1.24,
+    "RB": 0.43,
+    "WR": -1.4,
+    "TE": 0.13
+   },
+   "strength": {
+    "QB": 9.12,
+    "RB": 7.32,
+    "WR": 10.6,
+    "TE": 5.35
+   },
+   "rank": {
+    "QB": 3,
+    "RB": 6,
+    "WR": 1,
+    "TE": 5
+   },
+   "age": {
+    "QB": 28,
+    "RB": 28.7,
+    "WR": 26.7,
+    "TE": 37
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Josh Allen",
+      "age": 30,
+      "ppg": 22.7
+     },
+     {
+      "name": "Jayden Daniels",
+      "age": 26,
+      "ppg": 15.9
+     }
+    ],
+    "RB": [
+     {
+      "name": "Derrick Henry",
+      "age": 32,
+      "ppg": 15.3
+     },
+     {
+      "name": "Josh Jacobs",
+      "age": 28,
+      "ppg": 14.5
+     },
+     {
+      "name": "Kyren Williams",
+      "age": 26,
+      "ppg": 14.4
+     }
+    ],
+    "WR": [
+     {
+      "name": "Jaxon Smith-Njigba",
+      "age": 24,
+      "ppg": 25.9
+     },
+     {
+      "name": "Matthew Golden",
+      "age": 23,
+      "ppg": 17.8
+     },
+     {
+      "name": "Stefon Diggs",
+      "age": 33,
+      "ppg": 12.3
+     }
+    ],
+    "TE": [
+     {
+      "name": "Travis Kelce",
+      "age": 37,
+      "ppg": 13.1
+     }
+    ]
+   },
+   "top_need": "RB",
+   "picks": [
+    {
+     "pick": 36,
+     "round": 3,
+     "slot": 12,
+     "rid": 4,
+     "owner": "Perriconejp",
+     "orig": "Perriconejp",
+     "name": "CJ Baxter",
+     "pos": "RB",
+     "school": "Kentucky",
+     "bb_rank": 33,
+     "bb_slot": "3.11",
+     "alt_rank": null,
+     "src": null,
+     "reach": 3,
+     "why": "best",
+     "need": 0.43,
+     "pos_rank": 6,
+     "starters": [
+      {
+       "name": "Derrick Henry",
+       "age": 32,
+       "ppg": 15.3
+      },
+      {
+       "name": "Josh Jacobs",
+       "age": 28,
+       "ppg": 14.5
+      },
+      {
+       "name": "Kyren Williams",
+       "age": 26,
+       "ppg": 14.4
+      }
+     ],
+     "best_left": {
+      "name": "CJ Baxter",
+      "pos": "RB",
+      "rank": 33
+     }
+    }
+   ]
+  },
+  {
+   "rid": 5,
+   "owner": "TannerMenning",
+   "me": false,
+   "w": 5,
+   "l": 9,
+   "need": {
+    "QB": 0.66,
+    "RB": -1.4,
+    "WR": 1.93,
+    "TE": 1.59
+   },
+   "strength": {
+    "QB": 5.82,
+    "RB": 10.74,
+    "WR": 1.78,
+    "TE": 0.33
+   },
+   "rank": {
+    "QB": 10,
+    "RB": 2,
+    "WR": 12,
+    "TE": 10
+   },
+   "age": {
+    "QB": 25.5,
+    "RB": 24.7,
+    "WR": 25,
+    "TE": 31
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Jordan Love",
+      "age": 28,
+      "ppg": 19.8
+     },
+     {
+      "name": "Fernando Mendoza",
+      "age": 23,
+      "ppg": 12.3
+     }
+    ],
+    "RB": [
+     {
+      "name": "Jahmyr Gibbs",
+      "age": 24,
+      "ppg": 29.4
+     },
+     {
+      "name": "Ashton Jeanty",
+      "age": 23,
+      "ppg": 15.7
+     },
+     {
+      "name": "Emanuel Wilson",
+      "age": 27,
+      "ppg": 9.3
+     }
+    ],
+    "WR": [
+     {
+      "name": "Rome Odunze",
+      "age": 24,
+      "ppg": 12.6
+     },
+     {
+      "name": "Dontayvion Wicks",
+      "age": 25,
+      "ppg": 8.9
+     },
+     {
+      "name": "Jayden Reed",
+      "age": 26,
+      "ppg": 3.2
+     }
+    ],
+    "TE": [
+     {
+      "name": "Mike Gesicki",
+      "age": 31,
+      "ppg": 8.1
+     }
+    ]
+   },
+   "top_need": "WR",
+   "picks": [
+    {
+     "pick": 16,
+     "round": 2,
+     "slot": 4,
+     "rid": 5,
+     "owner": "TannerMenning",
+     "orig": "TannerMenning",
+     "name": "Mario Craver",
+     "pos": "WR",
+     "school": "Texas A&M",
+     "bb_rank": 19,
+     "bb_slot": "2.09",
+     "alt_rank": null,
+     "src": null,
+     "reach": -3,
+     "why": "need",
+     "need": 1.93,
+     "pos_rank": 12,
+     "starters": [
+      {
+       "name": "Rome Odunze",
+       "age": 24,
+       "ppg": 12.6
+      },
+      {
+       "name": "Dontayvion Wicks",
+       "age": 25,
+       "ppg": 8.9
+      },
+      {
+       "name": "Jayden Reed",
+       "age": 26,
+       "ppg": 3.2
+      }
+     ],
+     "best_left": {
+      "name": "Mark Fletcher Jr.",
+      "pos": "RB",
+      "rank": 16
+     }
+    },
+    {
+     "pick": 28,
+     "round": 3,
+     "slot": 4,
+     "rid": 5,
+     "owner": "TannerMenning",
+     "orig": "TannerMenning",
+     "name": "Ryan Wingo",
+     "pos": "WR",
+     "school": "Texas",
+     "bb_rank": 29,
+     "bb_slot": "3.07",
+     "alt_rank": null,
+     "src": null,
+     "reach": -1,
+     "why": "need",
+     "need": 0.93,
+     "pos_rank": 12,
+     "starters": [
+      {
+       "name": "Rome Odunze",
+       "age": 24,
+       "ppg": 12.6
+      },
+      {
+       "name": "Dontayvion Wicks",
+       "age": 25,
+       "ppg": 8.9
+      },
+      {
+       "name": "Jayden Reed",
+       "age": 26,
+       "ppg": 3.2
+      }
+     ],
+     "best_left": {
+      "name": "LJ Martin",
+      "pos": "RB",
+      "rank": 27
+     }
+    },
+    {
+     "pick": 32,
+     "round": 3,
+     "slot": 8,
+     "rid": 5,
+     "owner": "TannerMenning",
+     "orig": "KoleDempster",
+     "name": "LJ Martin",
+     "pos": "RB",
+     "school": "BYU",
+     "bb_rank": 27,
+     "bb_slot": "3.05",
+     "alt_rank": null,
+     "src": null,
+     "reach": 5,
+     "why": "best",
+     "need": -1.4,
+     "pos_rank": 2,
+     "starters": [
+      {
+       "name": "Jahmyr Gibbs",
+       "age": 24,
+       "ppg": 29.4
+      },
+      {
+       "name": "Ashton Jeanty",
+       "age": 23,
+       "ppg": 15.7
+      },
+      {
+       "name": "Emanuel Wilson",
+       "age": 27,
+       "ppg": 9.3
+      }
+     ],
+     "best_left": {
+      "name": "LJ Martin",
+      "pos": "RB",
+      "rank": 27
+     }
+    }
+   ]
+  },
+  {
+   "rid": 6,
+   "owner": "brookseleven",
+   "me": false,
+   "w": 7,
+   "l": 7,
+   "need": {
+    "QB": 0.95,
+    "RB": 1.1,
+    "WR": 0.68,
+    "TE": -0.21
+   },
+   "strength": {
+    "QB": 5.32,
+    "RB": 5.58,
+    "WR": 5.08,
+    "TE": 6.52
+   },
+   "rank": {
+    "QB": 11,
+    "RB": 10,
+    "WR": 9,
+    "TE": 4
+   },
+   "age": {
+    "QB": 29,
+    "RB": 29.7,
+    "WR": 26.3,
+    "TE": 33
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Dak Prescott",
+      "age": 33,
+      "ppg": 20.9
+     },
+     {
+      "name": "Will Howard",
+      "age": 25,
+      "ppg": 0.0
+     }
+    ],
+    "RB": [
+     {
+      "name": "Chuba Hubbard",
+      "age": 27,
+      "ppg": 23.3
+     },
+     {
+      "name": "De'Von Achane",
+      "age": 25,
+      "ppg": 8.2
+     },
+     {
+      "name": "Adrian Peterson",
+      "age": 37,
+      "ppg": 0.0
+     }
+    ],
+    "WR": [
+     {
+      "name": "Zay Flowers",
+      "age": 26,
+      "ppg": 16.3
+     },
+     {
+      "name": "DJ Moore",
+      "age": 29,
+      "ppg": 12.1
+     },
+     {
+      "name": "Emeka Egbuka",
+      "age": 24,
+      "ppg": 11.1
+     }
+    ],
+    "TE": [
+     {
+      "name": "George Kittle",
+      "age": 33,
+      "ppg": 14.3
+     }
+    ]
+   },
+   "top_need": "RB",
+   "picks": [
+    {
+     "pick": 4,
+     "round": 1,
+     "slot": 4,
+     "rid": 6,
+     "owner": "brookseleven",
+     "orig": "TannerMenning",
+     "name": "Drew Mestemaker",
+     "pos": "QB",
+     "school": "Oklahoma State",
+     "bb_rank": 4,
+     "bb_slot": "1.04",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 0.95,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Dak Prescott",
+       "age": 33,
+       "ppg": 20.9
+      },
+      {
+       "name": "Will Howard",
+       "age": 25,
+       "ppg": 0.0
+      }
+     ],
+     "best_left": {
+      "name": "Drew Mestemaker",
+      "pos": "QB",
+      "rank": 4
+     }
+    },
+    {
+     "pick": 7,
+     "round": 1,
+     "slot": 7,
+     "rid": 6,
+     "owner": "brookseleven",
+     "orig": "brookseleven",
+     "name": "Jadan Baugh",
+     "pos": "RB",
+     "school": "Florida",
+     "bb_rank": 7,
+     "bb_slot": "1.08",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 1.1,
+     "pos_rank": 10,
+     "starters": [
+      {
+       "name": "Chuba Hubbard",
+       "age": 27,
+       "ppg": 23.3
+      },
+      {
+       "name": "De'Von Achane",
+       "age": 25,
+       "ppg": 8.2
+      },
+      {
+       "name": "Adrian Peterson",
+       "age": 37,
+       "ppg": 0.0
+      }
+     ],
+     "best_left": {
+      "name": "Jadan Baugh",
+      "pos": "RB",
+      "rank": 7
+     }
+    },
+    {
+     "pick": 13,
+     "round": 2,
+     "slot": 1,
+     "rid": 6,
+     "owner": "brookseleven",
+     "orig": "deathreaper439",
+     "name": "Ahmad Hardy",
+     "pos": "RB",
+     "school": "Missouri",
+     "bb_rank": 13,
+     "bb_slot": "2.02",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 0.1,
+     "pos_rank": 10,
+     "starters": [
+      {
+       "name": "Chuba Hubbard",
+       "age": 27,
+       "ppg": 23.3
+      },
+      {
+       "name": "De'Von Achane",
+       "age": 25,
+       "ppg": 8.2
+      },
+      {
+       "name": "Adrian Peterson",
+       "age": 37,
+       "ppg": 0.0
+      }
+     ],
+     "best_left": {
+      "name": "Ahmad Hardy",
+      "pos": "RB",
+      "rank": 13
+     }
+    },
+    {
+     "pick": 15,
+     "round": 2,
+     "slot": 3,
+     "rid": 6,
+     "owner": "brookseleven",
+     "orig": "mynameisuser",
+     "name": "Julian Sayin",
+     "pos": "QB",
+     "school": "Ohio State",
+     "bb_rank": 15,
+     "bb_slot": "2.05",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": -0.05,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Dak Prescott",
+       "age": 33,
+       "ppg": 20.9
+      },
+      {
+       "name": "Will Howard",
+       "age": 25,
+       "ppg": 0.0
+      }
+     ],
+     "best_left": {
+      "name": "Julian Sayin",
+      "pos": "QB",
+      "rank": 15
+     }
+    },
+    {
+     "pick": 23,
+     "round": 2,
+     "slot": 11,
+     "rid": 6,
+     "owner": "brookseleven",
+     "orig": "Bengraz03",
+     "name": "J'Koby Williams",
+     "pos": "RB",
+     "school": "Texas Tech",
+     "bb_rank": 22,
+     "bb_slot": "2.12",
+     "alt_rank": null,
+     "src": null,
+     "reach": 1,
+     "why": "best",
+     "need": -0.9,
+     "pos_rank": 10,
+     "starters": [
+      {
+       "name": "Chuba Hubbard",
+       "age": 27,
+       "ppg": 23.3
+      },
+      {
+       "name": "De'Von Achane",
+       "age": 25,
+       "ppg": 8.2
+      },
+      {
+       "name": "Adrian Peterson",
+       "age": 37,
+       "ppg": 0.0
+      }
+     ],
+     "best_left": {
+      "name": "J'Koby Williams",
+      "pos": "RB",
+      "rank": 22
+     }
+    },
+    {
+     "pick": 31,
+     "round": 3,
+     "slot": 7,
+     "rid": 6,
+     "owner": "brookseleven",
+     "orig": "brookseleven",
+     "name": "Duce Robinson",
+     "pos": "WR",
+     "school": "Florida State",
+     "bb_rank": 35,
+     "bb_slot": "4.01",
+     "alt_rank": null,
+     "src": null,
+     "reach": -4,
+     "why": "need",
+     "need": 0.68,
+     "pos_rank": 9,
+     "starters": [
+      {
+       "name": "Zay Flowers",
+       "age": 26,
+       "ppg": 16.3
+      },
+      {
+       "name": "DJ Moore",
+       "age": 29,
+       "ppg": 12.1
+      },
+      {
+       "name": "Emeka Egbuka",
+       "age": 24,
+       "ppg": 11.1
+      }
+     ],
+     "best_left": {
+      "name": "LJ Martin",
+      "pos": "RB",
+      "rank": 27
+     }
+    }
+   ]
+  },
+  {
+   "rid": 7,
+   "owner": "KoleDempster",
+   "me": false,
+   "w": 8,
+   "l": 6,
+   "need": {
+    "QB": 0.68,
+    "RB": -0.17,
+    "WR": -0.89,
+    "TE": -1.45
+   },
+   "strength": {
+    "QB": 6.65,
+    "RB": 7.56,
+    "WR": 9.26,
+    "TE": 9.06
+   },
+   "rank": {
+    "QB": 6,
+    "RB": 4,
+    "WR": 3,
+    "TE": 2
+   },
+   "age": {
+    "QB": 37,
+    "RB": 26.3,
+    "WR": 27,
+    "TE": 27
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Jared Goff",
+      "age": 32,
+      "ppg": 18.9
+     },
+     {
+      "name": "Aaron Rodgers",
+      "age": 42,
+      "ppg": 14.9
+     }
+    ],
+    "RB": [
+     {
+      "name": "Christian McCaffrey",
+      "age": 30,
+      "ppg": 21.9
+     },
+     {
+      "name": "Breece Hall",
+      "age": 25,
+      "ppg": 12.4
+     },
+     {
+      "name": "Cam Skattebo",
+      "age": 24,
+      "ppg": 10.6
+     }
+    ],
+    "WR": [
+     {
+      "name": "Christian Watson",
+      "age": 27,
+      "ppg": 18.2
+     },
+     {
+      "name": "Tee Higgins",
+      "age": 27,
+      "ppg": 17.4
+     },
+     {
+      "name": "Justin Jefferson",
+      "age": 27,
+      "ppg": 16.4
+     }
+    ],
+    "TE": [
+     {
+      "name": "Trey McBride",
+      "age": 27,
+      "ppg": 16.8
+     }
+    ]
+   },
+   "top_need": "QB",
+   "picks": [
+    {
+     "pick": 8,
+     "round": 1,
+     "slot": 8,
+     "rid": 7,
+     "owner": "KoleDempster",
+     "orig": "KoleDempster",
+     "name": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana",
+     "bb_rank": 8,
+     "bb_slot": "1.09",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": -0.89,
+     "pos_rank": 3,
+     "starters": [
+      {
+       "name": "Christian Watson",
+       "age": 27,
+       "ppg": 18.2
+      },
+      {
+       "name": "Tee Higgins",
+       "age": 27,
+       "ppg": 17.4
+      },
+      {
+       "name": "Justin Jefferson",
+       "age": 27,
+       "ppg": 16.4
+      }
+     ],
+     "best_left": {
+      "name": "Nick Marsh",
+      "pos": "WR",
+      "rank": 8
+     }
+    }
+   ]
+  },
+  {
+   "rid": 8,
+   "owner": "djklotzshotz",
+   "me": false,
+   "w": 9,
+   "l": 5,
+   "need": {
+    "QB": -1.57,
+    "RB": 0.4,
+    "WR": -0.78,
+    "TE": 1.12
+   },
+   "strength": {
+    "QB": 9.68,
+    "RB": 7.39,
+    "WR": 8.95,
+    "TE": 0.23
+   },
+   "rank": {
+    "QB": 1,
+    "RB": 5,
+    "WR": 5,
+    "TE": 12
+   },
+   "age": {
+    "QB": 28.5,
+    "RB": 27.7,
+    "WR": 25.3,
+    "TE": 26
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Joe Burrow",
+      "age": 30,
+      "ppg": 22.8
+     },
+     {
+      "name": "Trevor Lawrence",
+      "age": 27,
+      "ppg": 17.0
+     }
+    ],
+    "RB": [
+     {
+      "name": "D'Andre Swift",
+      "age": 27,
+      "ppg": 16.5
+     },
+     {
+      "name": "Jaylen Warren",
+      "age": 28,
+      "ppg": 14.0
+     },
+     {
+      "name": "Rhamondre Stevenson",
+      "age": 28,
+      "ppg": 13.9
+     }
+    ],
+    "WR": [
+     {
+      "name": "Amon-Ra St. Brown",
+      "age": 27,
+      "ppg": 19.8
+     },
+     {
+      "name": "Drake London",
+      "age": 25,
+      "ppg": 15.7
+     },
+     {
+      "name": "Parker Washington",
+      "age": 24,
+      "ppg": 15.6
+     }
+    ],
+    "TE": [
+     {
+      "name": "Tommy Tremble",
+      "age": 26,
+      "ppg": 8.0
+     }
+    ]
+   },
+   "top_need": "TE",
+   "picks": [
+    {
+     "pick": 21,
+     "round": 2,
+     "slot": 9,
+     "rid": 8,
+     "owner": "djklotzshotz",
+     "orig": "djklotzshotz",
+     "name": "Justice Haynes",
+     "pos": "RB",
+     "school": "Georgia Tech",
+     "bb_rank": 21,
+     "bb_slot": "2.11",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 0.4,
+     "pos_rank": 5,
+     "starters": [
+      {
+       "name": "D'Andre Swift",
+       "age": 27,
+       "ppg": 16.5
+      },
+      {
+       "name": "Jaylen Warren",
+       "age": 28,
+       "ppg": 14.0
+      },
+      {
+       "name": "Rhamondre Stevenson",
+       "age": 28,
+       "ppg": 13.9
+      }
+     ],
+     "best_left": {
+      "name": "Justice Haynes",
+      "pos": "RB",
+      "rank": 21
+     }
+    },
+    {
+     "pick": 33,
+     "round": 3,
+     "slot": 9,
+     "rid": 8,
+     "owner": "djklotzshotz",
+     "orig": "djklotzshotz",
+     "name": "Raleek Brown",
+     "pos": "RB",
+     "school": "Texas",
+     "bb_rank": 30,
+     "bb_slot": "3.08",
+     "alt_rank": null,
+     "src": null,
+     "reach": 3,
+     "why": "best",
+     "need": -0.6,
+     "pos_rank": 5,
+     "starters": [
+      {
+       "name": "D'Andre Swift",
+       "age": 27,
+       "ppg": 16.5
+      },
+      {
+       "name": "Jaylen Warren",
+       "age": 28,
+       "ppg": 14.0
+      },
+      {
+       "name": "Rhamondre Stevenson",
+       "age": 28,
+       "ppg": 13.9
+      }
+     ],
+     "best_left": {
+      "name": "Raleek Brown",
+      "pos": "RB",
+      "rank": 30
+     }
+    }
+   ]
+  },
+  {
+   "rid": 9,
+   "owner": "DrKnockerzz",
+   "me": false,
+   "w": 6,
+   "l": 8,
+   "need": {
+    "QB": 0.49,
+    "RB": -0.02,
+    "WR": 0.62,
+    "TE": -1.68
+   },
+   "strength": {
+    "QB": 6.11,
+    "RB": 7.18,
+    "WR": 6.57,
+    "TE": 9.85
+   },
+   "rank": {
+    "QB": 9,
+    "RB": 7,
+    "WR": 7,
+    "TE": 1
+   },
+   "age": {
+    "QB": 27.5,
+    "RB": 25.7,
+    "WR": 29.7,
+    "TE": 24
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Tyler Shough",
+      "age": 27,
+      "ppg": 16.6
+     },
+     {
+      "name": "Jalen Hurts",
+      "age": 28,
+      "ppg": 16.0
+     }
+    ],
+    "RB": [
+     {
+      "name": "Javonte Williams",
+      "age": 26,
+      "ppg": 17.9
+     },
+     {
+      "name": "Chase Brown",
+      "age": 26,
+      "ppg": 13.4
+     },
+     {
+      "name": "RJ Harvey",
+      "age": 25,
+      "ppg": 12.5
+     }
+    ],
+    "WR": [
+     {
+      "name": "Davante Adams",
+      "age": 33,
+      "ppg": 17.0
+     },
+     {
+      "name": "Deebo Samuel Sr.",
+      "age": 30,
+      "ppg": 13.9
+     },
+     {
+      "name": "Garrett Wilson",
+      "age": 26,
+      "ppg": 13.1
+     }
+    ],
+    "TE": [
+     {
+      "name": "Brock Bowers",
+      "age": 24,
+      "ppg": 17.6
+     }
+    ]
+   },
+   "top_need": "WR",
+   "picks": [
+    {
+     "pick": 12,
+     "round": 1,
+     "slot": 12,
+     "rid": 9,
+     "owner": "DrKnockerzz",
+     "orig": "Perriconejp",
+     "name": "Ryan Coleman-Williams",
+     "pos": "WR",
+     "school": "Alabama",
+     "bb_rank": 11,
+     "bb_slot": "1.12",
+     "alt_rank": null,
+     "src": null,
+     "reach": 1,
+     "why": "best",
+     "need": 0.62,
+     "pos_rank": 7,
+     "starters": [
+      {
+       "name": "Davante Adams",
+       "age": 33,
+       "ppg": 17.0
+      },
+      {
+       "name": "Deebo Samuel Sr.",
+       "age": 30,
+       "ppg": 13.9
+      },
+      {
+       "name": "Garrett Wilson",
+       "age": 26,
+       "ppg": 13.1
+      }
+     ],
+     "best_left": {
+      "name": "Ryan Coleman-Williams",
+      "pos": "WR",
+      "rank": 11
+     }
+    },
+    {
+     "pick": 17,
+     "round": 2,
+     "slot": 5,
+     "rid": 9,
+     "owner": "DrKnockerzz",
+     "orig": "DrKnockerzz",
+     "name": "Mark Fletcher Jr.",
+     "pos": "RB",
+     "school": "Miami",
+     "bb_rank": 16,
+     "bb_slot": "2.06",
+     "alt_rank": null,
+     "src": null,
+     "reach": 1,
+     "why": "best",
+     "need": -0.02,
+     "pos_rank": 7,
+     "starters": [
+      {
+       "name": "Javonte Williams",
+       "age": 26,
+       "ppg": 17.9
+      },
+      {
+       "name": "Chase Brown",
+       "age": 26,
+       "ppg": 13.4
+      },
+      {
+       "name": "RJ Harvey",
+       "age": 25,
+       "ppg": 12.5
+      }
+     ],
+     "best_left": {
+      "name": "Mark Fletcher Jr.",
+      "pos": "RB",
+      "rank": 16
+     }
+    },
+    {
+     "pick": 29,
+     "round": 3,
+     "slot": 5,
+     "rid": 9,
+     "owner": "DrKnockerzz",
+     "orig": "DrKnockerzz",
+     "name": "Sam Leavitt",
+     "pos": "QB",
+     "school": "LSU",
+     "bb_rank": 34,
+     "bb_slot": "3.12",
+     "alt_rank": null,
+     "src": null,
+     "reach": -5,
+     "why": "value",
+     "need": 0.49,
+     "pos_rank": 9,
+     "starters": [
+      {
+       "name": "Tyler Shough",
+       "age": 27,
+       "ppg": 16.6
+      },
+      {
+       "name": "Jalen Hurts",
+       "age": 28,
+       "ppg": 16.0
+      }
+     ],
+     "best_left": {
+      "name": "LJ Martin",
+      "pos": "RB",
+      "rank": 27
+     }
+    }
+   ]
+  },
+  {
+   "rid": 10,
+   "owner": "ryanoleson5",
+   "me": false,
+   "w": 11,
+   "l": 3,
+   "need": {
+    "QB": -0.1,
+    "RB": -1.02,
+    "WR": -0.93,
+    "TE": 0.94
+   },
+   "strength": {
+    "QB": 7.13,
+    "RB": 9.77,
+    "WR": 9.36,
+    "TE": 0.87
+   },
+   "rank": {
+    "QB": 5,
+    "RB": 3,
+    "WR": 2,
+    "TE": 9
+   },
+   "age": {
+    "QB": 31,
+    "RB": 26.7,
+    "WR": 25,
+    "TE": 22
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Drake Maye",
+      "age": 24,
+      "ppg": 18.2
+     },
+     {
+      "name": "Kirk Cousins",
+      "age": 38,
+      "ppg": 16.5
+     }
+    ],
+    "RB": [
+     {
+      "name": "Bucky Irving",
+      "age": 24,
+      "ppg": 18.3
+     },
+     {
+      "name": "Jonathan Taylor",
+      "age": 27,
+      "ppg": 17.6
+     },
+     {
+      "name": "Tony Pollard",
+      "age": 29,
+      "ppg": 15.5
+     }
+    ],
+    "WR": [
+     {
+      "name": "CeeDee Lamb",
+      "age": 27,
+      "ppg": 22.6
+     },
+     {
+      "name": "Tetairoa McMillan",
+      "age": 23,
+      "ppg": 15.7
+     },
+     {
+      "name": "Jameson Williams",
+      "age": 25,
+      "ppg": 14.1
+     }
+    ],
+    "TE": [
+     {
+      "name": "Colston Loveland",
+      "age": 22,
+      "ppg": 8.6
+     }
+    ]
+   },
+   "top_need": "TE",
+   "picks": [
+    {
+     "pick": 10,
+     "round": 1,
+     "slot": 10,
+     "rid": 10,
+     "owner": "ryanoleson5",
+     "orig": "ryanoleson5",
+     "name": "Cam Coleman",
+     "pos": "WR",
+     "school": "Texas",
+     "bb_rank": 10,
+     "bb_slot": "1.11",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": -0.93,
+     "pos_rank": 2,
+     "starters": [
+      {
+       "name": "CeeDee Lamb",
+       "age": 27,
+       "ppg": 22.6
+      },
+      {
+       "name": "Tetairoa McMillan",
+       "age": 23,
+       "ppg": 15.7
+      },
+      {
+       "name": "Jameson Williams",
+       "age": 25,
+       "ppg": 14.1
+      }
+     ],
+     "best_left": {
+      "name": "Cam Coleman",
+      "pos": "WR",
+      "rank": 10
+     }
+    },
+    {
+     "pick": 22,
+     "round": 2,
+     "slot": 10,
+     "rid": 10,
+     "owner": "ryanoleson5",
+     "orig": "ryanoleson5",
+     "name": "Trey'Dez Green",
+     "pos": "TE",
+     "school": "LSU",
+     "bb_rank": 24,
+     "bb_slot": "3.02",
+     "alt_rank": null,
+     "src": null,
+     "reach": -2,
+     "why": "need",
+     "need": 0.94,
+     "pos_rank": 9,
+     "starters": [
+      {
+       "name": "Colston Loveland",
+       "age": 22,
+       "ppg": 8.6
+      }
+     ],
+     "best_left": {
+      "name": "J'Koby Williams",
+      "pos": "RB",
+      "rank": 22
+     }
+    }
+   ]
+  },
+  {
+   "rid": 11,
+   "owner": "GAVINKIRK",
+   "me": false,
+   "w": 7,
+   "l": 7,
+   "need": {
+    "QB": 0.36,
+    "RB": 0.42,
+    "WR": 0.41,
+    "TE": 0.58
+   },
+   "strength": {
+    "QB": 6.34,
+    "RB": 6.06,
+    "WR": 5.81,
+    "TE": 2.08
+   },
+   "rank": {
+    "QB": 7,
+    "RB": 9,
+    "WR": 8,
+    "TE": 8
+   },
+   "age": {
+    "QB": 27,
+    "RB": 26,
+    "WR": 27.3,
+    "TE": 27
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Caleb Williams",
+      "age": 25,
+      "ppg": 18.8
+     },
+     {
+      "name": "Sam Darnold",
+      "age": 29,
+      "ppg": 14.3
+     }
+    ],
+    "RB": [
+     {
+      "name": "Bijan Robinson",
+      "age": 24,
+      "ppg": 19.5
+     },
+     {
+      "name": "Jacory Croskey-Merritt",
+      "age": 25,
+      "ppg": 11.4
+     },
+     {
+      "name": "David Montgomery",
+      "age": 29,
+      "ppg": 9.5
+     }
+    ],
+    "WR": [
+     {
+      "name": "Chris Olave",
+      "age": 26,
+      "ppg": 16.6
+     },
+     {
+      "name": "Nico Collins",
+      "age": 27,
+      "ppg": 15.2
+     },
+     {
+      "name": "DK Metcalf",
+      "age": 29,
+      "ppg": 9.9
+     }
+    ],
+    "TE": [
+     {
+      "name": "Dalton Kincaid",
+      "age": 27,
+      "ppg": 9.8
+     }
+    ]
+   },
+   "top_need": "TE",
+   "picks": [
+    {
+     "pick": 6,
+     "round": 1,
+     "slot": 6,
+     "rid": 11,
+     "owner": "GAVINKIRK",
+     "orig": "GAVINKIRK",
+     "name": "Arch Manning",
+     "pos": "QB",
+     "school": "Texas",
+     "bb_rank": 6,
+     "bb_slot": "1.06",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 0.36,
+     "pos_rank": 7,
+     "starters": [
+      {
+       "name": "Caleb Williams",
+       "age": 25,
+       "ppg": 18.8
+      },
+      {
+       "name": "Sam Darnold",
+       "age": 29,
+       "ppg": 14.3
+      }
+     ],
+     "best_left": {
+      "name": "Arch Manning",
+      "pos": "QB",
+      "rank": 6
+     }
+    },
+    {
+     "pick": 18,
+     "round": 2,
+     "slot": 6,
+     "rid": 11,
+     "owner": "GAVINKIRK",
+     "orig": "GAVINKIRK",
+     "name": "Isaac Brown",
+     "pos": "RB",
+     "school": "Louisville",
+     "bb_rank": 17,
+     "bb_slot": "2.07",
+     "alt_rank": null,
+     "src": null,
+     "reach": 1,
+     "why": "best",
+     "need": 0.42,
+     "pos_rank": 9,
+     "starters": [
+      {
+       "name": "Bijan Robinson",
+       "age": 24,
+       "ppg": 19.5
+      },
+      {
+       "name": "Jacory Croskey-Merritt",
+       "age": 25,
+       "ppg": 11.4
+      },
+      {
+       "name": "David Montgomery",
+       "age": 29,
+       "ppg": 9.5
+      }
+     ],
+     "best_left": {
+      "name": "Isaac Brown",
+      "pos": "RB",
+      "rank": 17
+     }
+    },
+    {
+     "pick": 19,
+     "round": 2,
+     "slot": 7,
+     "rid": 11,
+     "owner": "GAVINKIRK",
+     "orig": "brookseleven",
+     "name": "Jayden Maiava",
+     "pos": "QB",
+     "school": "USC",
+     "bb_rank": 18,
+     "bb_slot": "2.08",
+     "alt_rank": null,
+     "src": null,
+     "reach": 1,
+     "why": "best",
+     "need": -0.64,
+     "pos_rank": 7,
+     "starters": [
+      {
+       "name": "Caleb Williams",
+       "age": 25,
+       "ppg": 18.8
+      },
+      {
+       "name": "Sam Darnold",
+       "age": 29,
+       "ppg": 14.3
+      }
+     ],
+     "best_left": {
+      "name": "Jayden Maiava",
+      "pos": "QB",
+      "rank": 18
+     }
+    },
+    {
+     "pick": 30,
+     "round": 3,
+     "slot": 6,
+     "rid": 11,
+     "owner": "GAVINKIRK",
+     "orig": "GAVINKIRK",
+     "name": "Ian Strong",
+     "pos": "WR",
+     "school": "California",
+     "bb_rank": 31,
+     "bb_slot": "3.09",
+     "alt_rank": null,
+     "src": null,
+     "reach": -1,
+     "why": "value",
+     "need": 0.41,
+     "pos_rank": 8,
+     "starters": [
+      {
+       "name": "Chris Olave",
+       "age": 26,
+       "ppg": 16.6
+      },
+      {
+       "name": "Nico Collins",
+       "age": 27,
+       "ppg": 15.2
+      },
+      {
+       "name": "DK Metcalf",
+       "age": 29,
+       "ppg": 9.9
+      }
+     ],
+     "best_left": {
+      "name": "LJ Martin",
+      "pos": "RB",
+      "rank": 27
+     }
+    },
+    {
+     "pick": 35,
+     "round": 3,
+     "slot": 11,
+     "rid": 11,
+     "owner": "GAVINKIRK",
+     "orig": "Bengraz03",
+     "name": "Quintrevion Wisner",
+     "pos": "RB",
+     "school": "Florida State",
+     "bb_rank": 32,
+     "bb_slot": "3.10",
+     "alt_rank": null,
+     "src": null,
+     "reach": 3,
+     "why": "best",
+     "need": -0.58,
+     "pos_rank": 9,
+     "starters": [
+      {
+       "name": "Bijan Robinson",
+       "age": 24,
+       "ppg": 19.5
+      },
+      {
+       "name": "Jacory Croskey-Merritt",
+       "age": 25,
+       "ppg": 11.4
+      },
+      {
+       "name": "David Montgomery",
+       "age": 29,
+       "ppg": 9.5
+      }
+     ],
+     "best_left": {
+      "name": "Quintrevion Wisner",
+      "pos": "RB",
+      "rank": 32
+     }
+    }
+   ]
+  },
+  {
+   "rid": 12,
+   "owner": "mynameisuser",
+   "me": false,
+   "w": 4,
+   "l": 10,
+   "need": {
+    "QB": -1.43,
+    "RB": 1.61,
+    "WR": 1.26,
+    "TE": -0.07
+   },
+   "strength": {
+    "QB": 9.43,
+    "RB": 2.97,
+    "WR": 3.56,
+    "TE": 4.33
+   },
+   "rank": {
+    "QB": 2,
+    "RB": 11,
+    "WR": 11,
+    "TE": 6
+   },
+   "age": {
+    "QB": 25,
+    "RB": 22,
+    "WR": 25.7,
+    "TE": 22
+   },
+   "starters": {
+    "QB": [
+     {
+      "name": "Brock Purdy",
+      "age": 26,
+      "ppg": 22.8
+     },
+     {
+      "name": "Cam Ward",
+      "age": 24,
+      "ppg": 16.5
+     }
+    ],
+    "RB": [
+     {
+      "name": "Quinshon Judkins",
+      "age": 23,
+      "ppg": 11.6
+     },
+     {
+      "name": "Ollie Gordon II",
+      "age": 22,
+      "ppg": 10.6
+     },
+     {
+      "name": "Jeremiyah Love",
+      "age": 21,
+      "ppg": 8.9
+     }
+    ],
+    "WR": [
+     {
+      "name": "Luther Burden III",
+      "age": 23,
+      "ppg": 13.1
+     },
+     {
+      "name": "Ladd McConkey",
+      "age": 25,
+      "ppg": 11.3
+     },
+     {
+      "name": "Devaughn Vele",
+      "age": 29,
+      "ppg": 10.6
+     }
+    ],
+    "TE": [
+     {
+      "name": "Harold Fannin Jr.",
+      "age": 22,
+      "ppg": 12.1
+     }
+    ]
+   },
+   "top_need": "RB",
+   "picks": [
+    {
+     "pick": 2,
+     "round": 1,
+     "slot": 2,
+     "rid": 12,
+     "owner": "mynameisuser",
+     "orig": "masonmay",
+     "name": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana",
+     "bb_rank": 3,
+     "bb_slot": "1.03",
+     "alt_rank": null,
+     "src": null,
+     "reach": -1,
+     "why": "need",
+     "need": 1.26,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Luther Burden III",
+       "age": 23,
+       "ppg": 13.1
+      },
+      {
+       "name": "Ladd McConkey",
+       "age": 25,
+       "ppg": 11.3
+      },
+      {
+       "name": "Devaughn Vele",
+       "age": 29,
+       "ppg": 10.6
+      }
+     ],
+     "best_left": {
+      "name": "Darian Mensah",
+      "pos": "QB",
+      "rank": 2
+     }
+    },
+    {
+     "pick": 3,
+     "round": 1,
+     "slot": 3,
+     "rid": 12,
+     "owner": "mynameisuser",
+     "orig": "mynameisuser",
+     "name": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami",
+     "bb_rank": 2,
+     "bb_slot": "1.02",
+     "alt_rank": null,
+     "src": null,
+     "reach": 1,
+     "why": "best",
+     "need": -1.43,
+     "pos_rank": 2,
+     "starters": [
+      {
+       "name": "Brock Purdy",
+       "age": 26,
+       "ppg": 22.8
+      },
+      {
+       "name": "Cam Ward",
+       "age": 24,
+       "ppg": 16.5
+      }
+     ],
+     "best_left": {
+      "name": "Darian Mensah",
+      "pos": "QB",
+      "rank": 2
+     }
+    },
+    {
+     "pick": 11,
+     "round": 1,
+     "slot": 11,
+     "rid": 12,
+     "owner": "mynameisuser",
+     "orig": "Bengraz03",
+     "name": "Nate Frazier",
+     "pos": "RB",
+     "school": "Georgia",
+     "bb_rank": 12,
+     "bb_slot": "2.01",
+     "alt_rank": null,
+     "src": null,
+     "reach": -1,
+     "why": "need",
+     "need": 1.61,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Quinshon Judkins",
+       "age": 23,
+       "ppg": 11.6
+      },
+      {
+       "name": "Ollie Gordon II",
+       "age": 22,
+       "ppg": 10.6
+      },
+      {
+       "name": "Jeremiyah Love",
+       "age": 21,
+       "ppg": 8.9
+      }
+     ],
+     "best_left": {
+      "name": "Ryan Coleman-Williams",
+      "pos": "WR",
+      "rank": 11
+     }
+    },
+    {
+     "pick": 20,
+     "round": 2,
+     "slot": 8,
+     "rid": 12,
+     "owner": "mynameisuser",
+     "orig": "KoleDempster",
+     "name": "Hollywood Smothers",
+     "pos": "RB",
+     "school": "Texas",
+     "bb_rank": 20,
+     "bb_slot": "2.10",
+     "alt_rank": null,
+     "src": null,
+     "reach": 0,
+     "why": "best",
+     "need": 0.61,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Quinshon Judkins",
+       "age": 23,
+       "ppg": 11.6
+      },
+      {
+       "name": "Ollie Gordon II",
+       "age": 22,
+       "ppg": 10.6
+      },
+      {
+       "name": "Jeremiyah Love",
+       "age": 21,
+       "ppg": 8.9
+      }
+     ],
+     "best_left": {
+      "name": "Hollywood Smothers",
+      "pos": "RB",
+      "rank": 20
+     }
+    },
+    {
+     "pick": 27,
+     "round": 3,
+     "slot": 3,
+     "rid": 12,
+     "owner": "mynameisuser",
+     "orig": "mynameisuser",
+     "name": "DeSean Bishop",
+     "pos": "RB",
+     "school": "Tennessee",
+     "bb_rank": 25,
+     "bb_slot": "3.03",
+     "alt_rank": null,
+     "src": null,
+     "reach": 2,
+     "why": "best",
+     "need": -0.39,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Quinshon Judkins",
+       "age": 23,
+       "ppg": 11.6
+      },
+      {
+       "name": "Ollie Gordon II",
+       "age": 22,
+       "ppg": 10.6
+      },
+      {
+       "name": "Jeremiyah Love",
+       "age": 21,
+       "ppg": 8.9
+      }
+     ],
+     "best_left": {
+      "name": "DeSean Bishop",
+      "pos": "RB",
+      "rank": 25
+     }
+    },
+    {
+     "pick": 34,
+     "round": 3,
+     "slot": 10,
+     "rid": 12,
+     "owner": "mynameisuser",
+     "orig": "ryanoleson5",
+     "name": "Isaiah Sategna III",
+     "pos": "WR",
+     "school": "Oklahoma",
+     "bb_rank": 38,
+     "bb_slot": "4.04",
+     "alt_rank": null,
+     "src": null,
+     "reach": -4,
+     "why": "value",
+     "need": 0.26,
+     "pos_rank": 11,
+     "starters": [
+      {
+       "name": "Luther Burden III",
+       "age": 23,
+       "ppg": 13.1
+      },
+      {
+       "name": "Ladd McConkey",
+       "age": 25,
+       "ppg": 11.3
+      },
+      {
+       "name": "Devaughn Vele",
+       "age": 29,
+       "ppg": 10.6
+      }
+     ],
+     "best_left": {
+      "name": "Quintrevion Wisner",
+      "pos": "RB",
+      "rank": 32
+     }
+    }
+   ]
+  }
+ ],
+ "prospects": [
+  {
+   "rank": 1,
+   "move": "\u2013",
+   "name": "Jeremiah Smith",
+   "pos": "WR",
+   "school": "Ohio State",
+   "slot": "1.01",
+   "value": 6082,
+   "nfl": "#1",
+   "notes": [
+    "Projected top-10 NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 1"
+   ]
+  },
+  {
+   "rank": 2,
+   "move": "\u2013",
+   "name": "Darian Mensah",
+   "pos": "QB",
+   "school": "Miami",
+   "slot": "1.02",
+   "value": 5479,
+   "nfl": "#6",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Strong college production",
+    "Quarterbacks are worth more in Superflex",
+    "Big season so far",
+    "Drafters here take him around pick 9"
+   ]
+  },
+  {
+   "rank": 3,
+   "move": "\u2013",
+   "name": "Charlie Becker",
+   "pos": "WR",
+   "school": "Indiana",
+   "slot": "1.03",
+   "value": 4935,
+   "nfl": "#5",
+   "notes": [
+    "Projected top-10 NFL pick",
+    "Big season so far",
+    "Drafters here take him around pick 17"
+   ]
+  },
+  {
+   "rank": 4,
+   "move": "\u2013",
+   "name": "Drew Mestemaker",
+   "pos": "QB",
+   "school": "Oklahoma State",
+   "slot": "1.04",
+   "value": 4446,
+   "nfl": "#4",
+   "notes": [
+    "Projected top-10 NFL pick",
+    "Quarterbacks are worth more in Superflex",
+    "Drafters here take him around pick 19"
+   ]
+  },
+  {
+   "rank": 5,
+   "move": "\u2013",
+   "name": "C.J. Carr",
+   "pos": "QB",
+   "school": "Notre Dame",
+   "slot": "1.05",
+   "value": 4005,
+   "nfl": "#9",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Quarterbacks are worth more in Superflex",
+    "Drafters here take him around pick 10"
+   ]
+  },
+  {
+   "rank": 6,
+   "move": "\u2013",
+   "name": "Arch Manning",
+   "pos": "QB",
+   "school": "Texas",
+   "slot": "1.06",
+   "value": 3608,
+   "nfl": "#17",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Quarterbacks are worth more in Superflex",
+    "Drafters here take him around pick 5"
+   ]
+  },
+  {
+   "rank": 7,
+   "move": "\u2013",
+   "name": "Jadan Baugh",
+   "pos": "RB",
+   "school": "Florida",
+   "slot": "1.08",
+   "value": 3131,
+   "nfl": "#19",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 6"
+   ]
+  },
+  {
+   "rank": 8,
+   "move": "\u2013",
+   "name": "Nick Marsh",
+   "pos": "WR",
+   "school": "Indiana",
+   "slot": "1.09",
+   "value": 2950,
+   "nfl": "#14",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Strong college production",
+    "Big season so far",
+    "Drafters here take him around pick 21"
+   ]
+  },
+  {
+   "rank": 9,
+   "move": "\u2013",
+   "name": "KJ Duff",
+   "pos": "WR",
+   "school": "Rutgers",
+   "slot": "1.10",
+   "value": 2780,
+   "nfl": "#20",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 14"
+   ]
+  },
+  {
+   "rank": 10,
+   "move": "\u2013",
+   "name": "Cam Coleman",
+   "pos": "WR",
+   "school": "Texas",
+   "slot": "1.11",
+   "value": 2633,
+   "nfl": "#32",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 7"
+   ]
+  },
+  {
+   "rank": 11,
+   "move": "\u2013",
+   "name": "Ryan Coleman-Williams",
+   "pos": "WR",
+   "school": "Alabama",
+   "slot": "1.12",
+   "value": 2507,
+   "nfl": "#33",
+   "notes": [
+    "Projected second-round NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 6"
+   ]
+  },
+  {
+   "rank": 12,
+   "move": "\u2013",
+   "name": "Nate Frazier",
+   "pos": "RB",
+   "school": "Georgia",
+   "slot": "2.01",
+   "value": 2387,
+   "nfl": "#65",
+   "notes": [
+    "Projected second-round NFL pick",
+    "Drafters love him",
+    "Drafters here take him around pick 7"
+   ]
+  },
+  {
+   "rank": 13,
+   "move": "\u2013",
+   "name": "Ahmad Hardy",
+   "pos": "RB",
+   "school": "Missouri",
+   "slot": "2.02",
+   "value": 2273,
+   "nfl": "#62",
+   "notes": [
+    "Projected second-round NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 11"
+   ]
+  },
+  {
+   "rank": 14,
+   "move": "\u2013",
+   "name": "Kewan Lacy",
+   "pos": "RB",
+   "school": "Ole Miss",
+   "slot": "2.03",
+   "value": 2173,
+   "nfl": "#63",
+   "notes": [
+    "Projected second-round NFL pick",
+    "Drafters here take him around pick 14"
+   ]
+  },
+  {
+   "rank": 15,
+   "move": "\u2013",
+   "name": "Julian Sayin",
+   "pos": "QB",
+   "school": "Ohio State",
+   "slot": "2.05",
+   "value": 2004,
+   "nfl": "#61",
+   "notes": [
+    "Projected second-round NFL pick",
+    "Quarterbacks are worth more in Superflex"
+   ]
+  },
+  {
+   "rank": 16,
+   "move": "\u2013",
+   "name": "Mark Fletcher Jr.",
+   "pos": "RB",
+   "school": "Miami",
+   "slot": "2.06",
+   "value": 1924,
+   "nfl": "#87",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Drafters love him",
+    "Drafters here take him around pick 13"
+   ]
+  },
+  {
+   "rank": 17,
+   "move": "\u2013",
+   "name": "Isaac Brown",
+   "pos": "RB",
+   "school": "Louisville",
+   "slot": "2.07",
+   "value": 1844,
+   "nfl": "#88",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 20"
+   ]
+  },
+  {
+   "rank": 18,
+   "move": "\u2013",
+   "name": "Jayden Maiava",
+   "pos": "QB",
+   "school": "USC",
+   "slot": "2.08",
+   "value": 1763,
+   "nfl": "#70",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Drafters love him",
+    "Quarterbacks are worth more in Superflex",
+    "Drafters here take him around pick 15"
+   ]
+  },
+  {
+   "rank": 19,
+   "move": "\u2013",
+   "name": "Mario Craver",
+   "pos": "WR",
+   "school": "Texas A&M",
+   "slot": "2.09",
+   "value": 1687,
+   "nfl": "#69",
+   "notes": [
+    "Projected second-round NFL pick",
+    "Drafters love him",
+    "Drafters here take him around pick 15"
+   ]
+  },
+  {
+   "rank": 20,
+   "move": "\u2013",
+   "name": "Hollywood Smothers",
+   "pos": "RB",
+   "school": "Texas",
+   "slot": "2.10",
+   "value": 1613,
+   "nfl": "#109",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Drafters here take him around pick 25"
+   ]
+  },
+  {
+   "rank": 21,
+   "move": "\u2013",
+   "name": "Justice Haynes",
+   "pos": "RB",
+   "school": "Georgia Tech",
+   "slot": "2.11",
+   "value": 1547,
+   "nfl": "#110",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Drafters here take him around pick 25"
+   ]
+  },
+  {
+   "rank": 22,
+   "move": "\u2013",
+   "name": "J'Koby Williams",
+   "pos": "RB",
+   "school": "Texas Tech",
+   "slot": "2.12",
+   "value": 1485,
+   "nfl": "#105",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Rising: more mocks take him earlier",
+    "Big season so far",
+    "Drafters here take him around pick 30"
+   ]
+  },
+  {
+   "rank": 23,
+   "move": "\u2013",
+   "name": "Jahiem White",
+   "pos": "RB",
+   "school": "North Texas",
+   "slot": "3.01",
+   "value": 1427,
+   "nfl": "#123",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Rising: more mocks take him earlier",
+    "Big season so far",
+    "Drafters here take him around pick 44"
+   ]
+  },
+  {
+   "rank": 24,
+   "move": "\u2013",
+   "name": "Trey'Dez Green",
+   "pos": "TE",
+   "school": "LSU",
+   "slot": "3.02",
+   "value": 1370,
+   "nfl": "#21",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Drafters here take him around pick 23"
+   ]
+  },
+  {
+   "rank": 25,
+   "move": "\u2013",
+   "name": "DeSean Bishop",
+   "pos": "RB",
+   "school": "Tennessee",
+   "slot": "3.03",
+   "value": 1318,
+   "nfl": "#137",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 37"
+   ]
+  },
+  {
+   "rank": 26,
+   "move": "\u2013",
+   "name": "Jamari Johnson",
+   "pos": "TE",
+   "school": "Oregon",
+   "slot": "3.04",
+   "value": 1271,
+   "nfl": "#25",
+   "notes": [
+    "Projected first-round NFL pick",
+    "Drafters here take him around pick 24"
+   ]
+  },
+  {
+   "rank": 27,
+   "move": "\u2013",
+   "name": "LJ Martin",
+   "pos": "RB",
+   "school": "BYU",
+   "slot": "3.05",
+   "value": 1225,
+   "nfl": "#159",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Strong college production",
+    "Drafters here take him around pick 31"
+   ]
+  },
+  {
+   "rank": 28,
+   "move": "\u2013",
+   "name": "John Mateer",
+   "pos": "QB",
+   "school": "Oklahoma",
+   "slot": "3.06",
+   "value": 1181,
+   "nfl": "#107",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Elite college production",
+    "Drafters here take him around pick 31"
+   ]
+  },
+  {
+   "rank": 29,
+   "move": "\u2013",
+   "name": "Ryan Wingo",
+   "pos": "WR",
+   "school": "Texas",
+   "slot": "3.07",
+   "value": 1142,
+   "nfl": "#101",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Drafters here take him around pick 32"
+   ]
+  },
+  {
+   "rank": 30,
+   "move": "\u2013",
+   "name": "Raleek Brown",
+   "pos": "RB",
+   "school": "Texas",
+   "slot": "3.08",
+   "value": 1109,
+   "nfl": "#168",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 34"
+   ]
+  },
+  {
+   "rank": 31,
+   "move": "\u2013",
+   "name": "Ian Strong",
+   "pos": "WR",
+   "school": "California",
+   "slot": "3.09",
+   "value": 1077,
+   "nfl": "#118",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Drafters here take him around pick 39"
+   ]
+  },
+  {
+   "rank": 32,
+   "move": "\u2013",
+   "name": "Quintrevion Wisner",
+   "pos": "RB",
+   "school": "Florida State",
+   "slot": "3.10",
+   "value": 1045,
+   "nfl": "#171",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 43"
+   ]
+  },
+  {
+   "rank": 33,
+   "move": "\u2013",
+   "name": "CJ Baxter",
+   "pos": "RB",
+   "school": "Kentucky",
+   "slot": "3.11",
+   "value": 1016,
+   "nfl": "#177",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 36"
+   ]
+  },
+  {
+   "rank": 34,
+   "move": "\u2013",
+   "name": "Sam Leavitt",
+   "pos": "QB",
+   "school": "LSU",
+   "slot": "3.12",
+   "value": 989,
+   "nfl": "#126",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 45"
+   ]
+  },
+  {
+   "rank": 35,
+   "move": "\u2013",
+   "name": "Duce Robinson",
+   "pos": "WR",
+   "school": "Florida State",
+   "slot": "4.01",
+   "value": 962,
+   "nfl": "#129",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Drafters here take him around pick 36"
+   ]
+  },
+  {
+   "rank": 36,
+   "move": "\u2013",
+   "name": "Brendan Sorsby",
+   "pos": "QB",
+   "school": "Texas Tech",
+   "slot": "4.02",
+   "value": 937,
+   "nfl": "#127",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 33"
+   ]
+  },
+  {
+   "rank": 37,
+   "move": "\u2013",
+   "name": "Dante Dowdell",
+   "pos": "RB",
+   "school": "Georgia",
+   "slot": "4.03",
+   "value": 912,
+   "nfl": "#194",
+   "notes": [
+    "Projected day-three NFL pick",
+    "College numbers trail his draft slot",
+    "Drafters here take him around pick 46"
+   ]
+  },
+  {
+   "rank": 38,
+   "move": "\u2013",
+   "name": "Isaiah Sategna III",
+   "pos": "WR",
+   "school": "Oklahoma",
+   "slot": "4.04",
+   "value": 890,
+   "nfl": "#132",
+   "notes": [
+    "Projected third-round NFL pick",
+    "College numbers trail his draft slot",
+    "Drafters here take him around pick 47"
+   ]
+  },
+  {
+   "rank": 39,
+   "move": "\u2013",
+   "name": "Bryant Wesco Jr.",
+   "pos": "WR",
+   "school": "Clemson",
+   "slot": "4.05",
+   "value": 867,
+   "nfl": "#140",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 40"
+   ]
+  },
+  {
+   "rank": 40,
+   "move": "\u2013",
+   "name": "Nyck Harbor",
+   "pos": "WR",
+   "school": "South Carolina",
+   "slot": "4.06",
+   "value": 846,
+   "nfl": "#141",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters here take him around pick 43"
+   ]
+  },
+  {
+   "rank": 41,
+   "move": "\u2013",
+   "name": "Terrance Carter Jr.",
+   "pos": "TE",
+   "school": "Texas Tech",
+   "slot": "4.07",
+   "value": 827,
+   "nfl": "#113",
+   "notes": [
+    "Projected third-round NFL pick",
+    "Elite college production",
+    "Drafters here take him around pick 42"
+   ]
+  },
+  {
+   "rank": 42,
+   "move": "\u2013",
+   "name": "Darius Taylor",
+   "pos": "RB",
+   "school": "Minnesota",
+   "slot": "4.08",
+   "value": 811,
+   "nfl": "#202",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Strong college production",
+    "Drafters love him",
+    "Struggling this year",
+    "Drafters here take him around pick 36"
+   ]
+  },
+  {
+   "rank": 43,
+   "move": "\u2013",
+   "name": "DJ Lagway",
+   "pos": "QB",
+   "school": "Baylor",
+   "slot": "4.09",
+   "value": 796,
+   "nfl": "#152",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters love him",
+    "Struggling this year",
+    "Drafters here take him around pick 33"
+   ]
+  },
+  {
+   "rank": 44,
+   "move": "\u2013",
+   "name": "Eric Singleton Jr.",
+   "pos": "WR",
+   "school": "Florida",
+   "slot": "4.10",
+   "value": 780,
+   "nfl": "#147",
+   "notes": [
+    "Projected day-three NFL pick",
+    "Drafters love him",
+    "Struggling this year",
+    "Drafters here take him around pick 35"
+   ]
+  },
+  {
+   "rank": 45,
+   "move": "\u2013",
+   "name": "A'Marion Peterson",
+   "pos": "RB",
+   "school": "UTSA",
+   "slot": "4.11",
+   "value": 766,
+   "nfl": "#210",
+   "notes": [
+    "Projected day-three NFL pick",
+    "College numbers trail his draft slot"
+   ]
+  },
+  {
+   "rank": 46,
+   "move": "\u2013",
+   "name": "Josh Hoover",
+   "pos": "QB",
+   "school": "Indiana",
+   "slot": "4.12",
+   "value": 751,
+   "nfl": "#155",
+   "notes": [
+    "Projected day-three NFL pick"
+   ]
+  }
+ ],
+ "source": {
+  "name": "x"
+ }
+}

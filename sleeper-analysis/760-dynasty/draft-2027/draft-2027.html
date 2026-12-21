@@ -74,12 +74,12 @@ p{margin:0}
     <div class="top">
       <div style="display:grid;gap:12px">
         <h1>760 Dynasty 2027 Draft</h1>
-        <p class="lede">The regular season is over, so the order is set: worst record picks first, ties broken by fewer points. Every pick in all three rounds, who holds it now, and what it's worth.</p>
+        <p class="lede">Final order: worst record first, ties by fewer points.</p>
       </div>
       <div class="facts" id="facts"></div>
     </div>
     <div class="scroll"><table class="board" id="board"></table></div>
-    <div class="legend"><span><b style="color:var(--gold)">Gold</b> = pick traded away from its original team</span><span>Value: expected points above replacement over a rookie's first season and a half at that pick, from this league's 2025 rookie draft.</span></div>
+    <div class="legend"><span><b style="color:var(--gold)">Gold</b> = traded pick</span><span>Value = expected rookie production at that slot</span></div>
   </div>
 </div>
 
@@ -87,15 +87,14 @@ p{margin:0}
   <div class="wrap cols">
     <section style="display:grid;gap:10px">
       <h2>Who holds the 2027 picks</h2>
-      <p class="lede" style="font-size:15px">All three rounds, valued at their final slots.</p>
-      <div id="holders"></div>
+            <div id="holders"></div>
     </section>
     <section style="display:grid;gap:12px">
-      <h2>Since the last update</h2>
+      <h2>News</h2>
       <div class="news">
-        <div><b>Two quarterbacks are going back to school</b><p>Dante Moore (Oregon) and LaNorris Sellers (South Carolina) have announced they're returning for 2027, so both are out of both mocks below.</p></div>
-        <div><b>Reed Harris has declared</b><p>He joins the official entrants, including Drew Mestemaker, Austin Simmons, Trinidad Chambliss, Ryan Coleman-Williams, Junior Sherrill and Trey'Dez Green. Jeremiah Smith, K.J. Duff, Charlie Becker and Nick Marsh are widely expected to follow.</p></div>
-        <div><b>Playoff teams pick by record</b><p>Slots 6–12 here follow regular-season record. If the league orders playoff teams by playoff finish instead, those seven picks will be reshuffled after the final.</p></div>
+        <div><b>Dante Moore and LaNorris Sellers are returning to school</b><p>Removed from both mocks.</p></div>
+        <div><b>Reed Harris declared</b><p>Smith, Duff, Becker and Marsh are expected to follow.</p></div>
+        <div><b>Slots 6–12 use record</b><p>They'd change if the league orders playoff teams by finish.</p></div>
       </div>
     </section>
   </div>
@@ -104,10 +103,10 @@ p{margin:0}
 <div class="band" style="padding-top:0">
   <div class="wrap">
     <h2>Team needs</h2>
-    <p class="lede" style="font-size:15px">Where each roster ranks at each position (1 = best of 12), from 2026 points above replacement per game over the full regular season. Older starting groups count as a bigger need. The mock below leans each pick toward the shaded position.</p>
+    <p class="lede" style="font-size:15px">Position rank, 1 = best. Shaded = biggest need.</p>
     <div class="scroll"><table class="mock needs" id="needs"></table></div>
     <h2 style="margin-top:28px">Three-round mock</h2>
-    <p class="lede" style="font-size:15px">The final order, with each team taking the best-ranked prospect left, nudged toward the position its roster is thinnest at. Switch between two superflex rankings.</p>
+    <p class="lede" style="font-size:15px">Best prospect left, nudged toward each team's need.</p>
     <div class="seg" role="tablist"><button id="b-main" role="tab" aria-selected="true">Superflex rankings</button><button id="b-bb" role="tab" aria-selected="false">The Big Board</button></div>
     <div class="scroll"><table class="mock" id="mock"></table></div>
     <p class="note" id="mnote"></p>
@@ -116,7 +115,7 @@ p{margin:0}
 
 <div class="band" style="padding-top:0">
   <div class="wrap">
-    <p class="note"><strong>How this was worked out.</strong> Data from the Sleeper API on 21 December 2026: final regular-season records and pick ownership from the league's traded-picks list. Pick values use the curve fitted to this league's 2025 rookie draft (about 106 at pick 1, falling with the log of the pick). Roster needs use 2026 points above replacement per game, weeks 1–14. The superflex rankings are the final regular-season superflex mock (8 December); The Big Board's list is its 17 December update.</p>
+    <p class="note">Sleeper data, 21 December 2026. Rankings: superflex mock (8 Dec), The Big Board (17 Dec).</p>
   </div>
 </div>
 
@@ -144,9 +143,9 @@ document.getElementById('needs').innerHTML = '<thead><tr><th>Team</th>' + POS.ma
   + D.needs.map(t => `<tr><td>${esc(t.owner)}</td>${POS.map(p => `<td class="n${p === t.top ? ' hi' : ''}">${t.rank[p]}</td>`).join('')}<td>${t.top}</td></tr>`).join('') + '</tbody>';
 const BOARDS = {
   main: {mock: D.mock, flag: new Set(['Sam Leavitt', 'Hollywood Smothers']),
-    note: 'Dante Moore is out (returning to Oregon). Flagged players may not be in the class: Hollywood Smothers missed the season injured. This ranking already leaves out Arch Manning and Sam Leavitt, who are expected to return to school.'},
+    note: 'Smothers (flagged) missed the season injured. Manning and Leavitt are left out as likely returners.'},
   bb: {mock: D.mockbb, flag: new Set(['Arch Manning', 'Julian Sayin', 'Sam Leavitt', 'Hollywood Smothers']),
-    note: "Dante Moore and LaNorris Sellers are out (both returning to school). The Big Board is still much higher on this QB class than most and ranks Arch Manning and Julian Sayin, who are widely projected to return (flagged); if they do, everyone behind them moves up."},
+    note: "Higher on QBs than most. Flagged players are likely to return to school."},
 };
 const WHY = {best: 'best available', need: 'fills a need', fit: 'roster fit', value: 'roster fit'};
 const show = k => { const B = BOARDS[k], FLAG = B.flag;
